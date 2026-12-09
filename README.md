@@ -12,6 +12,7 @@ Static HTML, served by GitHub Pages at [ajapros.com](https://ajapros.com) (see `
 | `/work/` | Our work |
 | `/work/vymo/` | Vymo case study |
 | `/work/netscore/` | Netscore case study |
+| `/assessment/` | Architecture Assessment |
 
 Shared files live in `assets/`: `css/site.css` (menu and shared rules), `css/case.css` (case-study pages), `js/site.js` (contact details and the phone menu), and `img/`.
 
@@ -23,6 +24,7 @@ The pages are generated from the design sources in the private `ajapros/ajapros-
 # from ajapros-growth
 node collateral/build-site.js collateral ../ajapros-website          # homepage and Our work
 python3 collateral/build-case-pages.py ../ajapros-website customers  # case-study pages
+python3 collateral/build-assessment-page.py ../ajapros-website        # Assessment page
 cp collateral/case.css ../ajapros-website/assets/css/case.css
 ```
 
@@ -30,7 +32,7 @@ Small text fixes can be made directly in the HTML, but they will be overwritten 
 
 ## Contact details
 
-The email address and phone number never appear in the page source. `assets/js/site.js` assembles them in the browser, so keep any new contact links in the same form (`class="js-mail"`, `js-email-text`, `js-tel`, `js-phone-text`).
+The email address and phone number never appear in the page source. `assets/js/site.js` assembles them in the browser, so keep any new contact links in the same form (`class="js-mail"`, `js-mail-subject`, `js-mail-assess`, `js-email-text`, `js-tel`, `js-phone-text`).
 
 ## Preview locally
 
@@ -39,3 +41,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Images
+
+`assets/img/assessment-layers.jpg` and `assets/img/reveal-light.jpg` were generated with Google Gemini and cropped for the site.
