@@ -114,3 +114,5 @@ h2{font-size:clamp(25px,3vw,34px);font-weight:600;line-height:1.2;margin-top:12p
 .notify .btn{border:0;cursor:pointer;align-self:flex-start;font-family:inherit}
 .fine{font-size:13px;color:#6f7a83;margin:10px 0 0}
 @media(max-width:900px){.notify-box{grid-template-columns:1fr;padding:28px 22px;gap:22px}}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{min-height:65px}

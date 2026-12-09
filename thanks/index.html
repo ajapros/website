@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you — Ajapro</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="/assessment/" style="color:#f2bf8a">Assessment</a>
+<a class="navlink" href="/#ways" >Rescue &amp; Modernise</a>
+<a class="navlink" href="/#chenile" >Build on Chenile</a>
+<a class="navlink" href="/work/" >Our work</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero" style="min-height:58vh">
+<div class="wrap" style="max-width:860px">
+<p class="eyebrow cu" id="ty-eyebrow">Case study</p>
+<h1 id="ty-title" style="font-size:clamp(32px,4.4vw,48px)">Thank you.</h1>
+<p class="lead" id="ty-text">We will send you the case study as soon as it is ready.</p>
+<div class="btns" id="ty-actions"><a class="btn" href="/work/">Back to our work</a><a class="arrow" href="/assessment/">Explore the Architecture Assessment →</a></div>
+</div>
+</section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display: flex; gap: 20px"><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+  var NAMES={"vymo": "Vymo", "netscore": "Netscore"}, PDFS={};
+  var q=new URLSearchParams(location.search), cs=q.get('cs')||'', r=q.get('r')||'ok', name=NAMES[cs]||'';
+  var T=document.getElementById('ty-title'), X=document.getElementById('ty-text'), E=document.getElementById('ty-eyebrow'), A=document.getElementById('ty-actions');
+  if(name) E.textContent='Case study · '+name;
+  var back=cs?'/work/'+cs+'/':'/work/';
+  var M={
+    email:['Please check your email address','That email address does not look right. Please go back and try again.'],
+    invalid:['Please check the company name','Please use plain text for the company name, without links.'],
+    check:['We could not confirm the request','Our spam check did not go through. Please go back and try again, or email us directly.'],
+    limit:['Please try again later','We have received several requests from your connection in the last hour. Please try again a little later, or email us directly.'],
+    error:['Something went wrong on our side','Please try again later, or email us directly.']
+  };
+  if(M[r]){ T.textContent=M[r][0]; X.textContent=M[r][1]; A.innerHTML='<a class="btn" href="'+back+'#full">Go back</a><a class="arrow js-mail-case" data-subject="Case study request'+(name?': '+name:'')+'" href="#">Email us instead →</a>'; }
+  else if(PDFS[cs]){ T.textContent='Thank you — here is your copy.'; X.textContent='The '+name+' case study is ready to download.'; A.innerHTML='<a class="btn" href="'+PDFS[cs]+'" download>Download the case study (PDF)</a><a class="arrow" href="'+back+'">Back to the case study</a>'; }
+  else { T.textContent='Thank you.'; X.textContent=name?('The '+name+' case study is being finalised. We will email it to you as soon as it is ready.'):'We will be in touch shortly.'; }
+})();
+</script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

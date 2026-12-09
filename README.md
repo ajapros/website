@@ -13,6 +13,7 @@ Static HTML, served by GitHub Pages at [ajapros.com](https://ajapros.com) (see `
 | `/work/vymo/` | Vymo case study |
 | `/work/netscore/` | Netscore case study |
 | `/assessment/` | Architecture Assessment |
+| `/thanks/` | Thank-you page after a case-study request (not indexed) |
 
 Shared files live in `assets/`: `css/site.css` (menu and shared rules), `css/case.css` (case-study pages), `js/site.js` (contact details and the phone menu), and `img/`.
 
@@ -45,3 +46,7 @@ Then open http://localhost:8000.
 ## Images
 
 `assets/img/assessment-layers.jpg` and `assets/img/reveal-light.jpg` were generated with Google Gemini and cropped for the site.
+
+## Case-study request form
+
+The sign-up box on the case-study pages posts to a small PHP handler at `forms.ajapros.com` (HostPapa). Its code and setup guide live in the private `ajapros-growth` repository under `forms/`. Until it is set up, the box falls back to an email link.

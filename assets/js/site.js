@@ -9,6 +9,9 @@
   bind('.js-mail','mailto:'+e); bind('.js-mail-subject','mailto:'+e+s); bind('.js-tel',t); document.querySelectorAll('.js-mail-case').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();window.location.href='mailto:'+e+'?subject='+encodeURIComponent(a.getAttribute('data-subject')||'Case study request');});});
   bind('.js-mail-assess','mailto:'+e+'?subject=Architecture%20Assessment');
 
+  // Case-study form: record when the page was opened (spam check)
+  document.querySelectorAll('form.notify input[name=t]').forEach(function(i){i.value=String(Date.now());});
+
   // Menu button on phones
   var h=document.querySelector('header'), b=document.querySelector('.menu-btn');
   if(h&&b){
