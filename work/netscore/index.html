@@ -48,24 +48,12 @@
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="full">
 <div class="wrap split">
-<div><p class="eyebrow">01 / The context</p><h2>When the connection is a single point of failure</h2></div>
-<div class="prose"><p>Netscore helps businesses get the most out of Oracle NetSuite. Its point of sale serves as their front end to NetSuite — in several cases since before NetSuite offered a POS of its own.</p><p>Its retailers, in the USA, South Africa and elsewhere, kept asking for the same thing: <strong>a POS that keeps selling when the connection or the power goes down</strong>, sometimes for hours. That meant more than caching. The POS had to stand on its own, with its own data for orders, payments and inventory, and stay in step with NetSuite — products and prices flowing down, orders flowing back, and both directions catching up after an outage.</p></div>
+<div><p class="eyebrow">In short</p><h2>The store keeps selling</h2></div>
+<div class="prose"><p>Netscore’s retailers needed a point of sale that keeps selling through internet and power outages. A three-person Ajapro team built it on Chenile and Finito — the same services in the cloud and in the store, with matching order IDs everywhere — and handed it over to Netscore’s own team.</p></div>
 </div>
-</section>
-
-<section class="sec alt">
-<div class="wrap split r">
-<div class="prose"><p class="eyebrow cu">02 / Entry point</p><h2 style="margin-bottom:20px">The hardest problem first: offline</h2><p>After working sessions with NetSuite experts, we designed item, inventory and order management — then went straight at offline, the problem most likely to sink the project.</p><ul class="dots"><li><strong>What we offered:</strong> two strategies, cloud-first and edge-first. Netscore chose cloud-first, and we built it.</li><li><strong>What we built:</strong> the same services running in the cloud and in the store, with Chenile’s Cloud–Edge Switch choosing between them — plus an app-only option for retailers who did not want servers in their stores.</li><li><strong>Same order, same ID:</strong> each store keeps a local ledger whose IDs match the cloud’s, so syncing can never create duplicates.</li></ul></div>
-<aside class="principle rv"><p class="eyebrow cu">Principle in practice</p><blockquote>“Offline is an architecture decision, not a feature: decide early whether the cloud or the store is the primary.”</blockquote><p class="by">— From the Netscore engagement</p></aside>
-</div>
-</section>
-
-<section class="sec">
-<div class="wrap">
-<div class="head"><p class="eyebrow">03 / The shift</p><h2>One set of services, two places to run</h2><p class="lead" style="font-size:17.5px;margin-top:16px">Instead of a store POS that needs the cloud for every sale, the same POS services run in the cloud and in the store — and the store keeps selling when the cloud is out of reach.</p></div>
-<figure class="fig"><div class="scroll"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nt nd">
+<div class="wrap"><figure class="fig"><div class="scroll"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nt nd">
   <title id="nt">Netscore before and after: a POS that needed the connection versus an offline-first POS on Chenile</title>
   <desc id="nd">Before: the store POS depended on cloud services and NetSuite, so an internet or power outage stopped sales. After: the same POS services run in the cloud and in the store; Chenile's Cloud–Edge Switch calls the cloud when it is reachable and the store when it is not. The store keeps a local ledger whose IDs match the cloud's, because Chenile derives IDs from the request ID, so orders sync back without duplicates when the connection returns. NetSuite sends products, prices and subsidiary data to the POS and receives orders, asynchronously and in near real time. Stores without servers can use an app-only option that keeps orders on the device.</desc>
   <defs>
@@ -154,28 +142,14 @@
 
   <text x="880" y="560" text-anchor="middle" class="cap">The store keeps selling; NetSuite catches up in near real time.</text>
 </svg>
-</div><figcaption><span class="hint">Swipe sideways to see the whole diagram. </span>Before: every sale depended on reaching the cloud. After: the same services run in the cloud and in the store, the Cloud–Edge Switch picks whichever is reachable, and the store’s local ledger syncs back with matching IDs.</figcaption></figure>
-<div class="trio"><div class="t rv"><p class="eyebrow cu">01 · Design</p><h3>Same services, cloud and store</h3><p>When the cloud is reachable, the POS calls the cloud service; when it is not, it calls the same service in the store. The store syncs back when the connection returns.</p></div><div class="t rv"><p class="eyebrow cu">02 · Design</p><h3>An option for stores without servers</h3><p>Some retailers did not want servers in their stores, so a second option keeps orders on the mobile device itself and syncs them later.</p></div><div class="t rv"><p class="eyebrow cu">03 · Lesson</p><h3>Transport that survives the field</h3><p>MQTT, our first choice for edge-to-cloud sync, gave trouble in the field. We moved to Kafka at the edge, then to a purpose-built mechanism for moving orders from store to cloud.</p></div></div>
-</div>
+</div><figcaption><span class="hint">Swipe sideways to see the whole diagram. </span>Before: every sale depended on reaching the cloud. After: the same services run in the cloud and in the store, the Cloud–Edge Switch picks whichever is reachable, and the store’s local ledger syncs back with matching IDs.</figcaption></figure></div>
 </section>
-
 <section class="sec alt">
-<div class="wrap">
-<div class="head"><p class="eyebrow cu">04 / The architecture</p><h2>Chenile as the accelerator</h2><p class="lead" style="font-size:17.5px;margin-top:16px">Chenile let a three-person team move fast without cutting corners: the team spent its time on point-of-sale behaviour, not plumbing.</p></div>
-<div class="cards"><div class="card rv"><p class="eyebrow cu">01 / Cloud–Edge Switch</p><h3>Offline mode from the framework</h3><p>The switch that sends each call to the cloud or to the store is part of Chenile’s open-source messaging modules.</p></div><div class="card rv"><p class="eyebrow cu">02 / Request-derived IDs</p><h3>Same order, same ID, on every machine</h3><p>Chenile derives entity IDs from the request ID instead of a random UUID. Replay the same request on another POS, the store server or the cloud, and it creates the order with the same ID — so the local ledger and the cloud always agree, and sync never duplicates.</p></div><div class="card rv"><p class="eyebrow cu">03 / Finito state machines</p><h3>Orders, returns and payments as state machines</h3><p>Finito, Chenile’s state-machine engine, runs the entire order, return and payment lifecycles. With Chenile’s behaviour-driven test conventions, every API shipped with behavioural tests from the start.</p></div></div>
-</div>
+<div class="wrap"><div class="notify-box rv">
+<div><p class="eyebrow cu">The full case study</p><h2>Being finalised with Netscore</h2><p class="lead" style="font-size:17px;margin-top:14px">How we found the hardest problem, the root cause, the architecture and the outcome — in detail. Email us and we will send it to you as soon as it is ready.</p></div>
+<div><div class="btns"><a class="btn js-mail-case" data-subject="Case study request: Netscore" href="#full">Ask for the case study</a></div></div>
+</div></div>
 </section>
-
-<section class="sec">
-<div class="wrap">
-<div class="outcome rv">
-<p class="eyebrow cu">05 / The outcome</p><h2>A point of sale that keeps selling — owned by Netscore</h2>
-<div class="grid"><div><h3>Zero downtime for taking orders</h3><p>The store’s order management keeps taking orders while the internet is down; NetSuite catches up when the connection returns.</p></div><div><h3>Built in under four months</h3><p>Two back-end consultants and one front-end consultant delivered sophisticated POS APIs, including NetSuite integration.</p></div><div><h3>Live, and owned by Netscore</h3><p>Retailers run on the POS today. After specialists set up DevOps and test automation, Netscore’s team of four took over the back end, browser front end and mobile apps, with our support.</p></div></div>
-<div class="lessons prose"><p class="eyebrow">What other technology leaders can take from this</p><ul class="dots"><li>Offline is an architecture decision, not a feature: decide early whether the cloud or the store is the primary.</li><li>Give customers who cannot run in-store servers a device-level option; one design rarely fits every retailer.</li><li>Be ready to change transport when the field disagrees with the whiteboard.</li><li>Bring in specialists where it makes sense, and plan from day one for the client to own the capability.</li></ul></div>
-</div>
-</div>
-</section>
-
 <section class="cta">
 <div class="wrap">
 <div class="row">
