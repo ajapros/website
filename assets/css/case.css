@@ -103,3 +103,4 @@ h2{font-size:clamp(25px,3vw,34px);font-weight:600;line-height:1.2;margin-top:12p
 .start .who .ln{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:16px}
 @media(max-width:900px){.as-hero .grid,.start{grid-template-columns:1fr}.as-hero .art img{max-width:420px;margin:0 auto}.signals,.tracks,.note{grid-template-columns:1fr}.phases{grid-template-columns:1fr;gap:26px}.phases li{padding:0 0 0 64px}.phases li:before{position:absolute;left:0;top:0}.phases li:after{left:22px;right:auto;top:44px;bottom:-26px;width:1px;height:auto;background:#2a3138}.phases h3{margin-top:10px}}
 .start .who .ln a{color:#d9a272;text-decoration:none}.start .who .ln a:hover{color:#f2bf8a}
+.cta p.nda{display:flex;align-items:center;gap:9px;color:#d9a272;font-size:15px;margin-top:14px}
