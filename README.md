@@ -49,4 +49,4 @@ Then open http://localhost:8000.
 
 ## Case-study request form
 
-The sign-up box on the case-study pages posts to a small PHP handler at `forms.ajapros.com` (HostPapa). Its code and setup guide live in the private `ajapros-growth` repository under `forms/`. Until it is set up, the box falls back to an email link.
+The sign-up box on the case-study pages posts to a small PHP handler at `forms.thekollurus.com` (HostPapa). Its code and setup guide live in the private `ajapros-growth` repository under `forms/`. Until it is set up, the box falls back to an email link.
