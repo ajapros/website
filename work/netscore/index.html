@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netscore case study: an offline-first point of sale on Chenile — Ajapro</title>
+<meta name="description" content="How a three-person Ajapro team built a NetSuite point of sale on Chenile that keeps selling through internet and power outages, then handed it to Netscore’s own team.">
+<link rel="canonical" href="https://ajapros.com/work/netscore/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Netscore case study: an offline-first point of sale on Chenile — Ajapro">
+<meta property="og:description" content="How a three-person Ajapro team built a NetSuite point of sale on Chenile that keeps selling through internet and power outages, then handed it to Netscore’s own team.">
+<meta property="og:url" content="https://ajapros.com/work/netscore/">
+<meta property="og:image" content="https://ajapros.com/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="/#ways" >Advise</a>
+<a class="navlink" href="/#ways" >Rescue &amp; Modernise</a>
+<a class="navlink" href="/#chenile" >Build on Chenile</a>
+<a class="navlink" href="/work/" >Our work</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap">
+<p class="crumb"><a href="/work/">← Our work</a></p>
+<p class="eyebrow cu">Case study · 02 / Netscore</p>
+<h1>An offline-first point of sale that keeps selling through outages.</h1>
+<p class="lead">How a three-person Ajapro team built a <strong>point of sale that keeps selling when the internet or power goes down</strong> — and then handed it over to Netscore’s own team.</p>
+<div class="meta"><div><div class="k">Client</div><div class="v">Netscore</div><div class="s">NetSuite solutions partner; its POS is the front end to NetSuite for retailers</div></div><div><div class="k">Engagement</div><div class="v">Architecture, build, hand-over</div><div class="s">POS back end and browser front end, offline strategy</div></div><div><div class="k">Foundation</div><div class="v">Chenile and Finito</div><div class="s">Cloud–Edge Switch, request-derived IDs, BDD tests</div></div><div><div class="k">Outcome</div><div class="v cu">Zero downtime for orders</div><div class="s">Orders keep coming in with the internet down</div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div><p class="eyebrow">01 / The context</p><h2>When the connection is a single point of failure</h2></div>
+<div class="prose"><p>Netscore helps businesses get the most out of Oracle NetSuite. Its point of sale serves as their front end to NetSuite — in several cases since before NetSuite offered a POS of its own.</p><p>Its retailers, in the USA, South Africa and elsewhere, kept asking for the same thing: <strong>a POS that keeps selling when the connection or the power goes down</strong>, sometimes for hours. That meant more than caching. The POS had to stand on its own, with its own data for orders, payments and inventory, and stay in step with NetSuite — products and prices flowing down, orders flowing back, and both directions catching up after an outage.</p></div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap split r">
+<div class="prose"><p class="eyebrow cu">02 / Entry point</p><h2 style="margin-bottom:20px">The hardest problem first: offline</h2><p>After working sessions with NetSuite experts, we designed item, inventory and order management — then went straight at offline, the problem most likely to sink the project.</p><ul class="dots"><li><strong>What we offered:</strong> two strategies, cloud-first and edge-first. Netscore chose cloud-first, and we built it.</li><li><strong>What we built:</strong> the same services running in the cloud and in the store, with Chenile’s Cloud–Edge Switch choosing between them — plus an app-only option for retailers who did not want servers in their stores.</li><li><strong>Same order, same ID:</strong> each store keeps a local ledger whose IDs match the cloud’s, so syncing can never create duplicates.</li></ul></div>
+<aside class="principle rv"><p class="eyebrow cu">Principle in practice</p><blockquote>“Offline is an architecture decision, not a feature: decide early whether the cloud or the store is the primary.”</blockquote><p class="by">— From the Netscore engagement</p></aside>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="eyebrow">03 / The shift</p><h2>One set of services, two places to run</h2><p class="lead" style="font-size:17.5px;margin-top:16px">Instead of a store POS that needs the cloud for every sale, the same POS services run in the cloud and in the store — and the store keeps selling when the cloud is out of reach.</p></div>
+<figure class="fig"><div class="scroll"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nt nd">
+  <title id="nt">Netscore before and after: a POS that needed the connection versus an offline-first POS on Chenile</title>
+  <desc id="nd">Before: the store POS depended on cloud services and NetSuite, so an internet or power outage stopped sales. After: the same POS services run in the cloud and in the store; Chenile's Cloud–Edge Switch calls the cloud when it is reachable and the store when it is not. The store keeps a local ledger whose IDs match the cloud's, because Chenile derives IDs from the request ID, so orders sync back without duplicates when the connection returns. NetSuite sends products, prices and subsidiary data to the POS and receives orders, asynchronously and in near real time. Stores without servers can use an app-only option that keeps orders on the device.</desc>
+  <defs>
+    <style>
+      .eb{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:2px;font-weight:600}
+      .ebs{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:1.5px;font-weight:600}
+      .t1{font-family:Sora,-apple-system,"Segoe UI",sans-serif;font-size:17px;font-weight:600;fill:#f2f4f8}
+      .t2{font-family:Sora,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;font-weight:500;fill:#d0d5dd}
+      .t3{font-family:"Josefin Sans",-apple-system,"Segoe UI",sans-serif;font-size:13px;fill:#8d979f}
+      .er{font-family:"Josefin Sans",-apple-system,"Segoe UI",sans-serif;font-size:13.5px;font-weight:600;fill:#c96457}
+      .cap{font-family:"Josefin Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;fill:#aeb7be}
+      .m{fill:#13171b;stroke:#2f3640;stroke-width:1.5}
+      .f{fill:#181416;stroke:#6e3b38;stroke-width:1.5}
+      .a{fill:#15120f;stroke:#d08b54;stroke-width:1.75}
+      .b{fill:#171b20;stroke:#404852;stroke-width:1.5}
+      .wb{fill:none;stroke:#8a4a44;stroke-width:1.5;stroke-dasharray:5 5}
+      .wk{fill:none;stroke:#5a636e;stroke-width:1.5}
+      .wg{fill:none;stroke:#d08b54;stroke-width:1.6}
+    </style>
+    <marker id="nk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5a636e"/></marker>
+    <marker id="ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#d08b54"/></marker>
+  </defs>
+  <rect width="1200" height="620" rx="12" fill="#0a0c0f"/>
+  <line x1="560" y1="40" x2="560" y2="580" stroke="#262c33" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- BEFORE -->
+  <text x="280" y="62" text-anchor="middle" class="eb" fill="#7f8794">BEFORE · THE POS NEEDED THE CONNECTION</text>
+  <rect x="165" y="100" width="230" height="46" rx="7" class="m"/>
+  <text x="280" y="129" text-anchor="middle" class="t1">NetSuite</text>
+  <line x1="280" y1="146" x2="280" y2="200" class="wk" marker-start="url(#nk)" marker-end="url(#nk)"/>
+  <rect x="165" y="200" width="230" height="56" rx="7" class="m"/>
+  <text x="280" y="226" text-anchor="middle" class="ebs" fill="#7f8794">CLOUD</text>
+  <text x="280" y="245" text-anchor="middle" class="t2">POS services</text>
+  <line x1="280" y1="256" x2="280" y2="360" class="wb"/>
+  <text x="300" y="300" class="er">✕ internet or power down</text>
+  <text x="300" y="320" class="t3">every call crosses the network</text>
+  <rect x="165" y="360" width="230" height="70" rx="8" class="f"/>
+  <text x="280" y="390" text-anchor="middle" class="ebs" fill="#9a6a64">STORE</text>
+  <text x="280" y="412" text-anchor="middle" class="t1">Point of sale</text>
+  <text x="280" y="472" text-anchor="middle" class="er">No connection, no sale</text>
+  <text x="280" y="548" text-anchor="middle" class="cap">Every sale depended on reaching the cloud.</text>
+
+  <!-- AFTER -->
+  <text x="880" y="62" text-anchor="middle" class="eb" fill="#d9a272">AFTER · OFFLINE-FIRST ON CHENILE</text>
+
+  <rect x="905" y="92" width="245" height="44" rx="7" class="b"/>
+  <text x="1027" y="120" text-anchor="middle" class="t1">NetSuite</text>
+  <line x1="990" y1="136" x2="990" y2="176" class="wk" marker-end="url(#nk)"/>
+  <line x1="1064" y1="176" x2="1064" y2="136" class="wk" marker-end="url(#nk)"/>
+  <text x="980" y="162" text-anchor="end" class="t3">products · prices</text>
+  <text x="1074" y="162" class="t3">orders</text>
+
+  <rect x="905" y="176" width="245" height="58" rx="8" class="a"/>
+  <text x="925" y="200" class="ebs" fill="#d9a272">CLOUD</text>
+  <text x="925" y="221" class="t2">POS services</text>
+
+  <rect x="905" y="330" width="245" height="58" rx="8" class="a"/>
+  <text x="925" y="354" class="ebs" fill="#d9a272">STORE</text>
+  <text x="925" y="375" class="t2">Same services + local ledger</text>
+
+  <line x1="1120" y1="330" x2="1120" y2="234" class="wg" marker-end="url(#ng)"/>
+  <text x="1108" y="278" text-anchor="end" class="t3">orders sync back,</text>
+  <text x="1108" y="296" text-anchor="end" class="t3">same IDs</text>
+
+  <rect x="610" y="252" width="110" height="64" rx="8" class="m"/>
+  <text x="665" y="280" text-anchor="middle" class="ebs" fill="#7f8794">STORE</text>
+  <text x="665" y="300" text-anchor="middle" class="t2">Point of sale</text>
+  <line x1="720" y1="284" x2="748" y2="284" class="wk" marker-end="url(#nk)"/>
+
+  <rect x="750" y="256" width="128" height="56" rx="8" class="b"/>
+  <text x="814" y="280" text-anchor="middle" class="t2">Cloud–Edge</text>
+  <text x="814" y="298" text-anchor="middle" class="t2">Switch</text>
+
+  <path d="M878 272 C892 262 890 212 903 206" class="wk" marker-end="url(#nk)"/>
+  <path d="M878 296 C892 306 890 352 903 358" class="wk" marker-end="url(#nk)"/>
+  <text x="852" y="226" text-anchor="middle" class="t3">reachable</text>
+  <text x="852" y="348" text-anchor="middle" class="t3">offline</text>
+
+  <rect x="610" y="414" width="540" height="48" rx="7" class="b"/>
+  <text x="632" y="443" class="t2">App-only option</text>
+  <text x="762" y="443" class="t3">for stores without servers: orders kept on the device, synced later</text>
+
+  <rect x="610" y="478" width="540" height="50" rx="8" class="b"/>
+  <text x="880" y="500" text-anchor="middle" class="t1" letter-spacing=".5">CHENILE</text>
+  <text x="880" y="519" text-anchor="middle" class="t3">Finito · request-derived IDs · BDD tests · Cloud–Edge Switch</text>
+
+  <text x="880" y="560" text-anchor="middle" class="cap">The store keeps selling; NetSuite catches up in near real time.</text>
+</svg>
+</div><figcaption><span class="hint">Swipe sideways to see the whole diagram. </span>Before: every sale depended on reaching the cloud. After: the same services run in the cloud and in the store, the Cloud–Edge Switch picks whichever is reachable, and the store’s local ledger syncs back with matching IDs.</figcaption></figure>
+<div class="trio"><div class="t rv"><p class="eyebrow cu">01 · Design</p><h3>Same services, cloud and store</h3><p>When the cloud is reachable, the POS calls the cloud service; when it is not, it calls the same service in the store. The store syncs back when the connection returns.</p></div><div class="t rv"><p class="eyebrow cu">02 · Design</p><h3>An option for stores without servers</h3><p>Some retailers did not want servers in their stores, so a second option keeps orders on the mobile device itself and syncs them later.</p></div><div class="t rv"><p class="eyebrow cu">03 · Lesson</p><h3>Transport that survives the field</h3><p>MQTT, our first choice for edge-to-cloud sync, gave trouble in the field. We moved to Kafka at the edge, then to a purpose-built mechanism for moving orders from store to cloud.</p></div></div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap">
+<div class="head"><p class="eyebrow cu">04 / The architecture</p><h2>Chenile as the accelerator</h2><p class="lead" style="font-size:17.5px;margin-top:16px">Chenile let a three-person team move fast without cutting corners: the team spent its time on point-of-sale behaviour, not plumbing.</p></div>
+<div class="cards"><div class="card rv"><p class="eyebrow cu">01 / Cloud–Edge Switch</p><h3>Offline mode from the framework</h3><p>The switch that sends each call to the cloud or to the store is part of Chenile’s open-source messaging modules.</p></div><div class="card rv"><p class="eyebrow cu">02 / Request-derived IDs</p><h3>Same order, same ID, on every machine</h3><p>Chenile derives entity IDs from the request ID instead of a random UUID. Replay the same request on another POS, the store server or the cloud, and it creates the order with the same ID — so the local ledger and the cloud always agree, and sync never duplicates.</p></div><div class="card rv"><p class="eyebrow cu">03 / Finito state machines</p><h3>Orders, returns and payments as state machines</h3><p>Finito, Chenile’s state-machine engine, runs the entire order, return and payment lifecycles. With Chenile’s behaviour-driven test conventions, every API shipped with behavioural tests from the start.</p></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="outcome rv">
+<p class="eyebrow cu">05 / The outcome</p><h2>A point of sale that keeps selling — owned by Netscore</h2>
+<div class="grid"><div><h3>Zero downtime for taking orders</h3><p>The store’s order management keeps taking orders while the internet is down; NetSuite catches up when the connection returns.</p></div><div><h3>Built in under four months</h3><p>Two back-end consultants and one front-end consultant delivered sophisticated POS APIs, including NetSuite integration.</p></div><div><h3>Live, and owned by Netscore</h3><p>Retailers run on the POS today. After specialists set up DevOps and test automation, Netscore’s team of four took over the back end, browser front end and mobile apps, with our support.</p></div></div>
+<div class="lessons prose"><p class="eyebrow">What other technology leaders can take from this</p><ul class="dots"><li>Offline is an architecture decision, not a feature: decide early whether the cloud or the store is the primary.</li><li>Give customers who cannot run in-store servers a device-level option; one design rarely fits every retailer.</li><li>Be ready to change transport when the field disagrees with the whiteboard.</li><li>Bring in specialists where it makes sense, and plan from day one for the client to own the capability.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<div class="row">
+<div><h2>Building something that cannot depend on the network?</h2><p>Start with an Architecture Assessment: we find the hardest problem first, and give you a roadmap your team can own.</p></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px"><a class="btn" href="/#contact">Discuss a technology challenge</a><a class="arrow" href="/#assessment">Explore the Architecture Assessment →</a></div>
+</div>
+<nav class="casenav" aria-label="Case studies"><a href="/work/vymo/">← Previous: Vymo’s domain rewiring</a><a href="/work/">All our work →</a></nav>
+</div>
+</section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display: flex; gap: 20px"><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

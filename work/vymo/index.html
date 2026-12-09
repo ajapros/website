@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vymo case study: rewiring a SaaS platform around its domain — Ajapro</title>
+<meta name="description" content="How Ajapro traced a ten-year-old platform’s delivery friction to one root cause and guided Vymo’s team as they built Revyre on Chenile, now live in production.">
+<link rel="canonical" href="https://ajapros.com/work/vymo/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Vymo case study: rewiring a SaaS platform around its domain — Ajapro">
+<meta property="og:description" content="How Ajapro traced a ten-year-old platform’s delivery friction to one root cause and guided Vymo’s team as they built Revyre on Chenile, now live in production.">
+<meta property="og:url" content="https://ajapros.com/work/vymo/">
+<meta property="og:image" content="https://ajapros.com/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="/#ways" >Advise</a>
+<a class="navlink" href="/#ways" >Rescue &amp; Modernise</a>
+<a class="navlink" href="/#chenile" >Build on Chenile</a>
+<a class="navlink" href="/work/" >Our work</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap">
+<p class="crumb"><a href="/work/">← Our work</a></p>
+<p class="eyebrow cu">Case study · 01 / Vymo</p>
+<h1>Rewiring a ten-year-old SaaS platform around its domain.</h1>
+<p class="lead">How we earned trust on a hard rules-parsing problem, traced years of delivery friction to one root cause, and guided Vymo’s team as they built <strong>Revyre</strong> — now live in production.</p>
+<div class="meta"><div><div class="k">Client</div><div class="v">Vymo</div><div class="s">Sales and collections SaaS for banks, lenders and insurers</div></div><div><div class="k">Engagement</div><div class="v">Diagnosis → build assistance</div><div class="s">Architecture, code and proofs of concept as Vymo built Revyre</div></div><div><div class="k">Foundation</div><div class="v">Chenile and Finito</div><div class="s">Java, Spring Boot, cconfig, managed Azure services</div></div><div><div class="k">Outcome</div><div class="v cu">Live in production</div><div class="s">Revyre is live with lending clients</div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div><p class="eyebrow">01 / The context</p><h2>When configuration replaces domain identity</h2></div>
+<div class="prose"><p>Vymo had a strong team, a solid track record and deep knowledge of how banks sell and collect. Its platform was built in its early years, before the company had settled on a target market. To serve very different customers it used a highly generic, task-based workflow engine: <strong>every lead, loan, insurance application and collection case was the same generic object</strong>, shaped by configuration for each client.</p><p>That flexibility let Vymo explore many markets. Once it knew its market — financial services — the same flexibility became the constraint. Configuration grew into the real program: large, hard to set up, hard to understand, and a frequent source of instability. Each new deployment needed a team, and older clients could not benefit from newer code.</p></div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap split r">
+<div class="prose"><p class="eyebrow cu">02 / Entry point</p><h2 style="margin-bottom:20px">Solve the hardest problem first</h2><p>Before making any recommendation, we took on a problem a generic model handles badly: <strong>insurance licensing rules from NIPR</strong>, written for people rather than machines.</p><ul class="dots"><li><strong>What we built:</strong> a grammar for the rules (with ANTLR) and a proper object model, so they could be parsed, understood and applied programmatically.</li><li><strong>Why it mattered:</strong> solving it first earned the right to make bigger recommendations. We then spent time inside Vymo until those recommendations were grounded in how it really worked.</li></ul></div>
+<aside class="principle rv"><p class="eyebrow cu">Principle in practice</p><blockquote>“Earn the right to recommend by solving a hard problem first.”</blockquote><p class="by">— From the Vymo engagement</p></aside>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="eyebrow">03 / The diagnosis</p><h2>Five symptoms, one root cause</h2><p class="lead" style="font-size:17.5px;margin-top:16px">Like Hercule Poirot, we asked the questions nobody else in the room thought to ask — and insisted on knowing why things were the way they were. Why a schemaless database? Why such heavy configuration? Why couldn’t older clients benefit from new code? Every answer led to the same place.</p></div>
+<figure class="fig"><div class="scroll"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Vymo before and after: one generic object versus Revyre's domain model</title>
+  <desc id="d">Before: every loan, lead and case was one generic VymoObject, given meaning by per-client configuration that held the schema, rules and relationships. After: Revyre has explicit domain code for loans, leads, cases and customers, Finito state-machine workflows advanced by people, RPA bots or AI agents, modular capabilities, and Chenile underneath for security, tenancy and messaging.</desc>
+  <defs>
+    <style>
+      .eb{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:2px;font-weight:600}
+      .t1{font-family:Sora,-apple-system,"Segoe UI",sans-serif;font-size:18px;font-weight:600;fill:#f2f4f8}
+      .t2{font-family:Sora,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:500;fill:#d0d5dd}
+      .t3{font-family:"Josefin Sans",-apple-system,"Segoe UI",sans-serif;font-size:13px;fill:#8d979f}
+      .cap{font-family:"Josefin Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;fill:#aeb7be}
+      .m{fill:#13171b;stroke:#2f3640;stroke-width:1.5}
+      .a{fill:#15120f;stroke:#d08b54;stroke-width:1.75}
+      .b{fill:#171b20;stroke:#404852;stroke-width:1.5}
+      .wc{fill:none;stroke:#3a414b;stroke-width:1.25}
+      .wa{fill:none;stroke:#b85d4b;stroke-width:1.35}
+      .wk{fill:none;stroke:#5a636e;stroke-width:1.5}
+    </style>
+    <marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5a636e"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#b85d4b"/></marker>
+  </defs>
+  <rect width="1200" height="620" rx="12" fill="#0a0c0f"/>
+  <line x1="560" y1="40" x2="560" y2="580" stroke="#262c33" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- BEFORE -->
+  <text x="280" y="62" text-anchor="middle" class="eb" fill="#7f8794">BEFORE · ONE GENERIC OBJECT</text>
+  <path d="M140 190C215 140 265 170 270 250" class="wc" marker-end="url(#ak)"/>
+  <path d="M400 170C375 210 345 220 320 250" class="wa" marker-end="url(#aa)"/>
+  <path d="M470 248C440 268 415 280 386 290" class="wc" marker-end="url(#ak)"/>
+  <path d="M112 348C145 345 160 330 175 318" class="wc" marker-end="url(#ak)"/>
+  <path d="M195 440C208 395 225 375 240 350" class="wa" marker-end="url(#aa)"/>
+  <path d="M340 470C318 420 302 392 292 350" class="wc" marker-end="url(#ak)"/>
+  <path d="M440 410C395 395 365 375 348 350" class="wa" marker-end="url(#aa)"/>
+  <path d="M140 190C80 255 90 390 195 440" class="wc"/>
+  <path d="M400 170C485 205 495 360 440 410" class="wc"/>
+  <path d="M112 348C180 420 262 475 340 470" class="wc"/>
+
+  <rect x="170" y="250" width="220" height="100" rx="8" class="m"/>
+  <text x="280" y="292" text-anchor="middle" class="t1">VymoObject</text>
+  <text x="280" y="317" text-anchor="middle" class="t3">loan · lead · case · application</text>
+
+  <rect x="70" y="172" width="140" height="34" rx="5" class="m"/><text x="140" y="194" text-anchor="middle" class="t2">Client A config</text>
+  <rect x="330" y="152" width="140" height="34" rx="5" class="m"/><text x="400" y="174" text-anchor="middle" class="t2">Client B config</text>
+  <rect x="410" y="230" width="135" height="34" rx="5" class="m"/><text x="477" y="252" text-anchor="middle" class="t2">Rules in config</text>
+  <rect x="25" y="331" width="150" height="34" rx="5" class="m"/><text x="100" y="353" text-anchor="middle" class="t2">Schema in config</text>
+  <rect x="100" y="438" width="190" height="34" rx="5" class="m"/><text x="195" y="460" text-anchor="middle" class="t2">Relationships in config</text>
+  <rect x="265" y="470" width="160" height="34" rx="5" class="m"/><text x="345" y="492" text-anchor="middle" class="t2">MongoDB · schemaless</text>
+  <rect x="370" y="393" width="182" height="34" rx="5" class="m"/><text x="461" y="415" text-anchor="middle" class="t2">Config server · 533 classes</text>
+
+  <text x="280" y="548" text-anchor="middle" class="cap">Meaning lived in per-client configuration; the code was generic.</text>
+
+  <!-- AFTER -->
+  <text x="880" y="62" text-anchor="middle" class="eb" fill="#d9a272">AFTER · REVYRE · DOMAIN IN THE CODE</text>
+
+  <rect x="610" y="100" width="540" height="58" rx="8" class="b"/>
+  <text x="632" y="125" class="eb" fill="#d9a272" style="font-size:11px">FINITO WORKFLOWS</text>
+  <text x="632" y="146" class="t3">advanced by actors: field agent · RPA bot · AI agent</text>
+
+  <line x1="672" y1="158" x2="672" y2="200" class="wk" marker-end="url(#ak)"/>
+  <line x1="810" y1="158" x2="810" y2="200" class="wk" marker-end="url(#ak)"/>
+  <line x1="948" y1="158" x2="948" y2="200" class="wk" marker-end="url(#ak)"/>
+  <line x1="1086" y1="158" x2="1086" y2="200" class="wk" marker-end="url(#ak)"/>
+
+  <rect x="610" y="204" width="124" height="120" rx="8" class="a"/>
+  <text x="672" y="246" text-anchor="middle" class="t1">LOAN</text>
+  <text x="672" y="274" text-anchor="middle" class="t3">long-lived</text>
+  <text x="672" y="293" text-anchor="middle" class="t3">business object</text>
+  <rect x="748" y="204" width="124" height="120" rx="8" class="a"/>
+  <text x="810" y="246" text-anchor="middle" class="t1">LEAD</text>
+  <text x="810" y="274" text-anchor="middle" class="t3">sales</text>
+  <rect x="886" y="204" width="124" height="120" rx="8" class="a"/>
+  <text x="948" y="246" text-anchor="middle" class="t1">CASE</text>
+  <text x="948" y="274" text-anchor="middle" class="t3">collections,</text>
+  <text x="948" y="293" text-anchor="middle" class="t3">short-lived</text>
+  <rect x="1024" y="204" width="124" height="120" rx="8" class="a"/>
+  <text x="1086" y="246" text-anchor="middle" class="t1">CUSTOMER</text>
+  <text x="1086" y="274" text-anchor="middle" class="t3">relationships</text>
+
+  <rect x="610" y="342" width="538" height="50" rx="7" class="b"/>
+  <text x="879" y="372" text-anchor="middle" class="t2">Modular capabilities · e.g. allocation core + product adapters</text>
+
+  <line x1="879" y1="392" x2="879" y2="420" class="wk"/>
+
+  <rect x="610" y="420" width="538" height="66" rx="8" class="b"/>
+  <text x="879" y="447" text-anchor="middle" class="t1" letter-spacing=".5">CHENILE</text>
+  <text x="879" y="470" text-anchor="middle" class="t3">security (role + relationship) · tenancy · messaging · cconfig</text>
+  <text x="879" y="512" text-anchor="middle" class="t3">Azure-hosted PostgreSQL · Azure Event Hubs</text>
+
+  <text x="880" y="548" text-anchor="middle" class="cap">Explicit domain code; configuration is configuration again.</text>
+</svg>
+</div><figcaption><span class="hint">Swipe sideways to see the whole diagram. </span>Before: every business object was one generic object, given meaning by per-client configuration. After: explicit domain code, state-machine workflows, and Chenile underneath.</figcaption></figure>
+<div class="trio"><div class="t rv"><p class="eyebrow cu">01 · Root cause</p><h3>An entity without a name</h3><p>The core entity had no domain identity. A loan, a collection case and a sales lead were all one “VymoObject”, given meaning only by configuration — long-lived business objects and short-lived workflows modelled the same way.</p></div><div class="t rv"><p class="eyebrow cu">02 · Consequence</p><h3>Configuration became the program</h3><p>The schema, business rules, relationships and treatments all lived in configuration. Unusually, the configuration had a schema and the code did not.</p></div><div class="t rv"><p class="eyebrow cu">03 · Consequence</p><h3>Customisation that could not be upgraded</h3><p>Configuration was really code without tests, copied between clients and drifting apart — so customising needed ever-larger teams, and older clients were stuck.</p></div></div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap">
+<div class="head"><p class="eyebrow cu">04 / The architecture</p><h2>Put the domain back into the code</h2><p class="lead" style="font-size:17.5px;margin-top:16px">We recommended domain-driven design. <strong>Vymo’s team built Revyre</strong> on Java, Spring Boot and Chenile, with architecture, code and proof-of-concept help from Ajapro — including on performance, allocation, security and multi-tenancy.</p></div>
+<div class="cards"><div class="card rv"><p class="eyebrow cu">01 / Domain in the code</p><h3>Explicit domain modules</h3><p>Leads, loans, cases and customers are written as domain-specific code instead of generic code tuned by configuration, so Vymo’s domain expertise lives directly in the software.</p></div><div class="card rv"><p class="eyebrow cu">02 / Self-propelling workflows</p><h3>Finito state machines</h3><p>Workflows are explicit state machines advanced by actors. An actor can be a field agent, an RPA bot or an AI agent; the workflow does not need to know which.</p></div><div class="card rv"><p class="eyebrow cu">03 / Policies in the platform</p><h3>Chenile underneath</h3><p>Security that respects both roles and relationships, multi-tenancy by design and consistent messaging come from Chenile, with cconfig for configuration and managed Azure services underneath.</p></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="outcome rv">
+<p class="eyebrow cu">05 / The outcome</p><h2>A domain core in place of ten years of configuration</h2>
+<div class="grid"><div><h3>Live in production</h3><p>Revyre is live with lending clients, and replaced a platform built over ten years.</p></div><div><h3>Ready for AI</h3><p>Because workflows treat people, bots and AI agents alike, Revyre gives Vymo a foundation for adopting AI.</p></div><div><h3>Built and owned by Vymo</h3><p>Vymo’s engineers built Revyre, learning Spring and Chenile on the ground. Chenile grew too: process management, the trigger service and Azure Event Hubs messaging were built for Vymo’s needs.</p></div></div>
+<div class="lessons prose"><p class="eyebrow">What other technology leaders can take from this</p><ul class="dots"><li>A generic platform is a sensible way to search for a market. Once you have found it, the generic model starts to cost more than it returns.</li><li>When configuration has a schema and code does not, the program has moved into the configuration.</li><li>Ask why past decisions were made before recommending new ones; one root cause often explains many symptoms.</li><li>Earn the right to recommend by solving a hard problem first.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<div class="row">
+<div><h2>Facing similar friction in a growing platform?</h2><p>Start with an Architecture Assessment: a clear diagnosis, and a roadmap your own team can carry out.</p></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px"><a class="btn" href="/#contact">Discuss a technology challenge</a><a class="arrow" href="/#assessment">Explore the Architecture Assessment →</a></div>
+</div>
+<nav class="casenav" aria-label="Case studies"><a href="/work/">← All our work</a><a href="/work/netscore/">Next: Netscore’s offline-first point of sale →</a></nav>
+</div>
+</section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display: flex; gap: 20px"><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

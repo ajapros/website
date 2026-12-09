@@ -1,0 +1,41 @@
+# ajapros.com
+
+The website of **Ajapro Software Private Limited** — architecture-led engineering, and creators of the open-source [Chenile](https://chenile.org) framework.
+
+Static HTML, served by GitHub Pages at [ajapros.com](https://ajapros.com) (see `CNAME`). No build step on GitHub: `.nojekyll` tells Pages to serve the files as they are.
+
+## Pages
+
+| Path | Page |
+|---|---|
+| `/` | Homepage |
+| `/work/` | Our work |
+| `/work/vymo/` | Vymo case study |
+| `/work/netscore/` | Netscore case study |
+
+Shared files live in `assets/`: `css/site.css` (menu and shared rules), `css/case.css` (case-study pages), `js/site.js` (contact details and the phone menu), and `img/`.
+
+## Editing
+
+The pages are generated from the design sources in the private `ajapros/ajapros-growth` repository (`collateral/`). Change the design there, then rebuild:
+
+```bash
+# from ajapros-growth
+node collateral/build-site.js collateral ../ajapros-website          # homepage and Our work
+python3 collateral/build-case-pages.py ../ajapros-website customers  # case-study pages
+cp collateral/case.css ../ajapros-website/assets/css/case.css
+```
+
+Small text fixes can be made directly in the HTML, but they will be overwritten by the next rebuild unless the design source is changed too.
+
+## Contact details
+
+The email address and phone number never appear in the page source. `assets/js/site.js` assembles them in the browser, so keep any new contact links in the same form (`class="js-mail"`, `js-email-text`, `js-tel`, `js-phone-text`).
+
+## Preview locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.

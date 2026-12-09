@@ -1,0 +1,15 @@
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:24px}
+a:focus-visible,button:focus-visible{outline:2px solid #d9a272;outline-offset:3px;border-radius:4px}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #2a3138;border-radius:8px;background:transparent;color:#e8ecef;cursor:pointer;padding:0}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x{display:none}
+@media(max-width:820px){
+  .menu-btn{display:inline-flex}
+  header nav{display:none!important}
+  header.open nav{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:18px!important;width:100%;padding:12px 0 8px;border-top:1px solid #1c2228}
+  header.open .navlink{display:block!important;font-size:17px}
+  header.open .menu-btn .x{display:block}
+  header.open .menu-btn .bars{display:none}
+}
