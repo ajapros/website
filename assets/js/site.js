@@ -1,6 +1,6 @@
 // Contact details are assembled at view time, so the address and number never appear in the page source.
 (function(){
-  var u=['ra','ja'].join(''), d=['ajapros','com'].join('.'), e=u+'@'+d;
+  var u=['in','fo'].join(''), d=['ajapros','com'].join('.'), e=u+'@'+d;
   var p=['+91','99808','04943'], t='tel:'+p.join('');
   var s='?subject=Discuss%20a%20technology%20challenge';
   document.querySelectorAll('.js-email-text').forEach(function(n){n.textContent=e;});
