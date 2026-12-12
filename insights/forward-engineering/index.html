@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy the domain model first: why forward engineering makes forward deployment work — Ajapro</title>
+<meta name="description" content="Forward deployed engineers only help if they know what they are building. Why forward engineering, moving from a clear domain model to working code, is the missing half of the trend.">
+<link rel="canonical" href="https://ajapros.com/insights/forward-engineering/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Deploy the domain model first: why forward engineering makes forward deployment work — Ajapro">
+<meta property="og:description" content="Forward deployed engineers only help if they know what they are building. Why forward engineering, moving from a clear domain model to working code, is the missing half of the trend.">
+<meta property="og:url" content="https://ajapros.com/insights/forward-engineering/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-forward-engineering.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="/assessment/" style="color:#f2bf8a">Assessment</a>
+<a class="navlink" href="/#ways" >Rescue &amp; Modernise</a>
+<a class="navlink" href="/#chenile" >Build on Chenile</a>
+<a class="navlink" href="/work/" >Our work</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu">Insights · Domain-driven design</p>
+<h1>Deploy the domain model first: why forward engineering makes forward deployment work</h1>
+<p class="lead">Deploying engineers forward only helps if they know what they are building.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>12 December 2026</span><span>7 min read</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<p>LinkedIn is suddenly full of forward deployed engineers. Job postings for the role grew more than tenfold between January and August 2026, compared with the same months a year earlier, according to Lightcast data <a href="#r1">reported by Fortune</a>. Nearly every software consultancy seems to be renaming its delivery teams to match, and Gartner has <a href="#r2">a name for the relabelling</a>: “FDE-washing”.</p>
+<p>I had a chuckle, because at Ajapro we have worked this way all along, without the badge. At Vymo and Netscore, our engineers worked inside the client’s systems, sat alongside their domain experts, and handed over platforms that their own teams run today.</p>
+<p>But I think the trend misses something important: <strong>deploying engineers forward only helps if they know what they are building.</strong></p>
+
+<h2>The real bottleneck is rarely execution</h2>
+<p>In 1986, Fred Brooks drew a line in <a href="#r4"><em>No Silver Bullet</em></a> between <strong>essential complexity</strong>, the rules and logic inherent in the business problem, and <strong>accidental complexity</strong>, the friction we add through unclear abstractions, tangled code and premature infrastructure.</p>
+<p>Most struggling platforms I see are not short of engineering hours or cloud tools. They are short of a domain model. Embed fast, capable engineers in a codebase before the domain is clear, and the essential complexity does not go away. You simply produce accidental complexity faster.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="fe1t fe1d" font-family="Josefin Sans, sans-serif">
+<title id="fe1t">Forward deployment without a model, compared with forward engineering first</title>
+<desc id="fe1d">Left: engineers placed in a client system without a domain model produce tangled, uncertain services and accidental complexity. Right: forward engineering moves from domain model to boundaries to lifecycles, then engineers build and hand over a platform the client's team owns.</desc>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker>
+<marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d666e"/></marker>
+</defs>
+<rect width="1200" height="560" fill="#0a0c0f"/>
+<line x1="560" y1="40" x2="560" y2="520" stroke="#20272e" stroke-width="1.5"/>
+<text x="40" y="62" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">FORWARD DEPLOYMENT, NO MODEL</text>
+<text x="600" y="62" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">FORWARD ENGINEERING FIRST</text>
+<!-- left: engineers -->
+<g fill="none" stroke="#9aa3ab" stroke-width="2">
+<circle cx="78" cy="196" r="10"/><path d="M60 230c3-14 33-14 36 0"/>
+<circle cx="78" cy="276" r="10"/><path d="M60 310c3-14 33-14 36 0"/>
+<circle cx="78" cy="356" r="10"/><path d="M60 390c3-14 33-14 36 0"/>
+</g>
+<text x="78" y="425" fill="#8d979f" font-size="15" text-anchor="middle">Engineers</text>
+<!-- tangle -->
+<g stroke="#5d666e" stroke-width="1.6" fill="none">
+<path d="M104 215C190 160 230 300 300 180" marker-end="url(#fg)"/>
+<path d="M104 215C200 260 250 120 330 300" marker-end="url(#fg)"/>
+<path d="M104 295C180 330 270 150 420 150" marker-end="url(#fg)"/>
+<path d="M104 295C210 200 260 380 410 360" marker-end="url(#fg)"/>
+<path d="M104 375C200 420 300 250 300 196"/>
+<path d="M104 375C220 320 330 420 470 260" marker-end="url(#fg)"/>
+<path d="M330 316C380 280 400 200 420 166"/>
+<path d="M440 170C470 220 480 300 430 352"/>
+<path d="M300 196C350 240 420 260 470 260"/>
+</g>
+<g font-size="15" fill="#c9d0d6" text-anchor="middle">
+<rect x="258" y="160" width="96" height="40" rx="7" fill="#101418" stroke="#4a535b" stroke-width="1.5"/><text x="306" y="186">Service ?</text>
+<rect x="380" y="128" width="96" height="40" rx="7" fill="#101418" stroke="#4a535b" stroke-width="1.5"/><text x="428" y="154">Feature</text>
+<rect x="290" y="296" width="96" height="40" rx="7" fill="#101418" stroke="#4a535b" stroke-width="1.5"/><text x="338" y="322">Service ?</text>
+<rect x="430" y="240" width="96" height="40" rx="7" fill="#101418" stroke="#4a535b" stroke-width="1.5"/><text x="478" y="266">Config</text>
+<rect x="370" y="340" width="110" height="40" rx="7" fill="#101418" stroke="#4a535b" stroke-width="1.5"/><text x="425" y="366">Database ?</text>
+</g>
+<g fill="#d08b54" font-family="Sora, sans-serif" font-size="20" font-weight="600"><text x="235" y="250">?</text><text x="500" y="200">?</text><text x="250" y="380">?</text></g>
+<rect x="150" y="450" width="330" height="46" rx="8" fill="#1a1410" stroke="#5a3d22"/>
+<text x="315" y="479" fill="#f2bf8a" font-size="16" text-anchor="middle">Accidental complexity, built faster</text>
+<!-- right: chain -->
+<g font-size="15" text-anchor="middle">
+<rect x="600" y="130" width="120" height="250" rx="10" fill="#101418" stroke="#d08b54" stroke-width="1.8"/>
+<text x="660" y="160" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13">01</text>
+<text x="660" y="184" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Domain</text>
+<text x="660" y="204" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">model</text>
+<g fill="none" stroke="#9aa3ab" stroke-width="1.6"><circle cx="640" cy="250" r="14"/><circle cx="684" cy="276" r="14"/><circle cx="640" cy="310" r="14"/><path d="M652 258L671 270M676 288L652 302"/></g>
+<text x="660" y="356" fill="#8d979f" font-size="13">named concepts</text>
+
+<rect x="748" y="130" width="120" height="250" rx="10" fill="#101418" stroke="#d08b54" stroke-width="1.8"/>
+<text x="808" y="160" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13">02</text>
+<text x="808" y="184" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Clear</text>
+<text x="808" y="204" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">boundaries</text>
+<g fill="none" stroke="#9aa3ab" stroke-width="1.6" stroke-dasharray="5 4"><rect x="768" y="232" width="80" height="30" rx="6"/><rect x="768" y="270" width="80" height="30" rx="6"/><rect x="768" y="308" width="80" height="30" rx="6"/></g>
+<text x="808" y="356" fill="#8d979f" font-size="13">bounded contexts</text>
+
+<rect x="896" y="130" width="120" height="250" rx="10" fill="#101418" stroke="#d08b54" stroke-width="1.8"/>
+<text x="956" y="160" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13">03</text>
+<text x="956" y="184" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Explicit</text>
+<text x="956" y="204" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">lifecycles</text>
+<g fill="none" stroke="#9aa3ab" stroke-width="1.6"><circle cx="926" cy="250" r="11"/><circle cx="986" cy="250" r="11"/><circle cx="956" cy="306" r="11"/><path d="M937 250H975M982 260L962 296M950 296L930 260"/></g>
+<text x="956" y="356" fill="#8d979f" font-size="13">state machines</text>
+
+<rect x="1044" y="130" width="120" height="250" rx="10" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/>
+<text x="1104" y="160" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13">04</text>
+<text x="1104" y="184" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Engineers</text>
+<text x="1104" y="204" fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="600">build it</text>
+<g fill="none" stroke="#9aa3ab" stroke-width="1.8"><circle cx="1084" cy="248" r="9"/><path d="M1068 278c3-12 29-12 32 0"/><circle cx="1124" cy="248" r="9"/><path d="M1108 278c3-12 29-12 32 0"/></g>
+<rect x="1072" y="296" width="64" height="30" rx="5" fill="none" stroke="#d08b54" stroke-width="1.6"/>
+<text x="1104" y="356" fill="#8d979f" font-size="13">and hand over</text>
+</g>
+<g stroke="#d08b54" stroke-width="2" fill="none"><path d="M722 255H744" marker-end="url(#fa)"/><path d="M870 255H892" marker-end="url(#fa)"/><path d="M1018 255H1040" marker-end="url(#fa)"/></g>
+<rect x="690" y="450" width="384" height="46" rx="8" fill="#101418" stroke="#4a535b"/>
+<text x="882" y="479" fill="#fff" font-size="16" text-anchor="middle">A platform the client's own team owns</text>
+<path d="M1104 384V430H882V446" fill="none" stroke="#5d666e" stroke-width="1.6" marker-end="url(#fg)"/>
+</svg>
+</div><figcaption>Proximity without a model speeds up accidental complexity. Forward engineering puts the model, the boundaries and the lifecycles in place first, and then the engineers build.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2>Two builds that started with the domain</h2>
+<p><strong>Revyre, Vymo’s new platform.</strong> When we redesigned Vymo’s platform as Revyre, we began by getting the domain model clear, before writing a single new service. The business concepts got explicit names, clear boundaries and a shared vocabulary that Vymo’s product people and engineers both use: what Eric Evans calls a <a href="#r5">ubiquitous language</a>. With that in place, the architecture followed naturally. Revyre is built on Chenile and is now live with lending clients. <a href="/work/vymo/">Read the Vymo story →</a></p>
+<p><strong>Netscore’s cloud-and-store point of sale.</strong> Rather than starting with microservices or database schemas, we modelled orders, returns and payments as explicit state machines before writing a single service. Because the lifecycle rules lived in the domain model, offline-first fell out of the design: the same services run in the cloud and in the store, and the store keeps selling when the internet goes down. <a href="/work/netscore/">Read the Netscore story →</a></p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="lc1t lc1d" font-family="Josefin Sans, sans-serif">
+<title id="lc1t">Order, return and payment lifecycles modelled as state machines</title>
+<desc id="lc1d">A simplified, illustrative model with three state machines. Order: placed, paid, fulfilled, closed. Return: requested, received, refunded. Payment: authorised, captured, refunded. A fulfilled order can start a return, and a refunded return triggers a payment refund.</desc>
+<defs>
+<marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker>
+<marker id="lg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker>
+</defs>
+<rect width="1200" height="470" fill="#0a0c0f"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#d9a272">
+<text x="40" y="74">ORDER</text><text x="40" y="224">RETURN</text><text x="40" y="374">PAYMENT</text>
+</g>
+<g font-size="16" fill="#fff" text-anchor="middle">
+<rect x="180" y="46" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="255" y="75">Placed</text>
+<rect x="400" y="46" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="475" y="75">Paid</text>
+<rect x="620" y="46" width="150" height="46" rx="23" fill="#101418" stroke="#d08b54" stroke-width="1.8"/><text x="695" y="75">Fulfilled</text>
+<rect x="840" y="46" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="915" y="75">Closed</text>
+
+<rect x="620" y="196" width="150" height="46" rx="23" fill="#101418" stroke="#d08b54" stroke-width="1.8"/><text x="695" y="225">Requested</text>
+<rect x="840" y="196" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="915" y="225">Received</text>
+<rect x="1010" y="196" width="150" height="46" rx="23" fill="#101418" stroke="#d08b54" stroke-width="1.8"/><text x="1085" y="225">Refunded</text>
+
+<rect x="180" y="346" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="255" y="375">Authorised</text>
+<rect x="400" y="346" width="150" height="46" rx="23" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="475" y="375">Captured</text>
+<rect x="1010" y="346" width="150" height="46" rx="23" fill="#101418" stroke="#d08b54" stroke-width="1.8"/><text x="1085" y="375">Refunded</text>
+</g>
+<g stroke="#8d979f" stroke-width="1.8" fill="none">
+<path d="M332 69H396" marker-end="url(#lg)"/><path d="M552 69H616" marker-end="url(#lg)"/><path d="M772 69H836" marker-end="url(#lg)"/>
+<path d="M772 219H836" marker-end="url(#lg)"/><path d="M992 219H1006" marker-end="url(#lg)"/>
+<path d="M332 369H396" marker-end="url(#lg)"/><path d="M552 369H1006" marker-end="url(#lg)"/>
+</g>
+<g stroke="#d08b54" stroke-width="2" fill="none" stroke-dasharray="6 5">
+<path d="M695 94V192" marker-end="url(#la)"/>
+<path d="M1085 244V342" marker-end="url(#la)"/>
+<path d="M475 344V96" marker-end="url(#la)"/>
+</g>
+<g font-size="13.5" fill="#aeb7be">
+<text x="708" y="150">a fulfilled order</text><text x="708" y="167">can start a return</text>
+<text x="1072" y="290" text-anchor="end">a refunded return</text><text x="1072" y="307" text-anchor="end">refunds the payment</text>
+<text x="488" y="292">capture marks</text><text x="488" y="309">the order paid</text>
+</g>
+<text x="40" y="446" fill="#8d979f" font-size="14">Simplified and illustrative. Each lifecycle is explicit, so the same services can run in the cloud or in the store.</text>
+</svg>
+</div><figcaption>Lifecycles as explicit state machines (simplified, not Netscore’s actual state names). When the rules live in the model, where the code runs becomes a deployment choice.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2>Conway’s law punishes model-free deployment</h2>
+<p>There is an organisational trap too. In 1968, Melvin Conway <a href="#r6">observed</a> that organisations design systems that copy their own communication structures. Drop forward deployed engineers into a fragmented organisation without first agreeing the bounded contexts and service boundaries, and they will faithfully reproduce that fragmentation in brand-new code. Agreeing the boundaries first is how you choose the structure on purpose, instead of inheriting it.</p>
+
+<h2>The quiet discipline of forward engineering</h2>
+<p>So our version inverts the popular sequence.</p>
+<p class="pull">We deploy the domain model first, <span>and the engineers follow it.</span></p>
+<p>Computer science already has an older, quieter name for this. In their 1990 taxonomy in <em>IEEE Software</em>, Elliot Chikofsky and James Cross <a href="#r3">defined</a> forward engineering as:</p>
+<blockquote class="q">“the traditional process of moving from high-level abstractions and logical, implementation-independent designs to the physical implementation of a system.”</blockquote>
+<p>I believe forward engineering is the missing half of forward deployment. In practice it means three things:</p>
+</div>
+<ol class="steps">
+<li><strong>Amplify the details that matter.</strong> Examine the founders’ vision and the operational edge cases closely, until the implicit domain model becomes explicit. (It is why our logo has a big eye.)</li>
+<li><strong>Model lifecycles and boundaries first.</strong> Define the core entities, their state transitions and the service boundaries before committing to infrastructure or scaling the team.</li>
+<li><strong>Put the domain in testable code.</strong> Express the business rules in explicit, modular code, so the client’s own engineers can understand, own and evolve the system long after we step back.</li>
+</ol>
+<div class="prose">
+<p>Forward deployment gets engineers close to the problem. Forward engineering makes sure they solve it at the root.</p>
+</div>
+
+<div class="cta-box">
+<h3>Starting a new product, or can’t agree where one service ends and the next begins?</h3>
+<p>That is what our fixed-scope Reveal sprint is for: mapping your domain, service boundaries and key lifecycles, and proving them in a working slice of code, before you commit heavy engineering effort.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/#ways" style="align-self:center;font-weight:600">See the three ways to work with us →</a></div>
+</div>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://www.fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/">Fortune (September 2026) — Forward-deployed engineers: Silicon Valley’s fast-growing six-figure job</a></div><div class="why"><b>Why it fits:</b> the source of the job-postings figure. Using Lightcast data, it reports that forward deployed postings rose more than 1,000% between January and August 2026 compared with the same period of 2025.</div></li>
+<li id="r2"><div class="t"><a href="https://www.gartner.com/en/documents/8113897">Gartner (July 2026) — From “FDE-Washing” to Consulting-Led Services That Drive Complete, Continuous Results</a></div><div class="why"><b>Why it fits:</b> industry analysts noting that many consulting-led firms are relabelling, and overselling, existing capabilities as forward deployed engineering.</div></li>
+<li id="r3"><div class="t"><a href="https://doi.org/10.1109/52.43044">Chikofsky &amp; Cross (1990) — Reverse Engineering and Design Recovery: A Taxonomy, <em>IEEE Software</em> 7(1)</a></div><div class="why"><b>Why it fits:</b> the foundational paper that defined forward engineering alongside reverse engineering, redocumentation, design recovery, restructuring and reengineering. It shows the distinction is established software-engineering vocabulary, not wordplay.</div></li>
+<li id="r4"><div class="t"><a href="https://doi.org/10.1109/MC.1987.1663532">Frederick P. Brooks Jr. (1986) — No Silver Bullet: Essence and Accidents of Software Engineering</a></div><div class="why"><b>Why it fits:</b> the distinction between essential complexity, inherent in the problem, and accidental complexity, created by our tools and designs. Engineers without a domain model mostly add to the second.</div></li>
+<li id="r5"><div class="t"><a href="https://www.domainlanguage.com/ddd/">Eric Evans (2003) — Domain-Driven Design: Tackling Complexity in the Heart of Software</a></div><div class="why"><b>Why it fits:</b> the source of ubiquitous language and bounded contexts, the shared vocabulary and explicit boundaries we begin every engagement with, as we did at Vymo.</div></li>
+<li id="r6"><div class="t"><a href="https://www.melconway.com/Home/Committees_Paper.html">Melvin E. Conway (1968) — How Do Committees Invent?, <em>Datamation</em> 14(4)</a></div><div class="why"><b>Why it fits:</b> the origin of Conway’s law. Systems copy the communication structure of the organisations that build them, so boundaries left undecided are decided by the org chart.</div></li>
+</ol>
+</div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/work/">Our work →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

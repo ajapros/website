@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://ajapros.com/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://ajapros.com/work/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://ajapros.com/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://ajapros.com/work/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://ajapros.com/work/vymo/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://ajapros.com/work/netscore/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://ajapros.com/assessment/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://ajapros.com/insights/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://ajapros.com/insights/forward-engineering/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
