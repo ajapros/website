@@ -14,3 +14,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #d9a272;outline-offset:3p
   header.open .menu-btn .bars{display:none}
 }
 .navlink[aria-current="page"]{color:#ffffff!important;box-shadow:inset 0 -2px 0 #d08b54;padding-bottom:4px}
+
+/* Offerings dropdown in the main menu */
+.navdrop{position:relative}
+.navtop{background:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.navtop svg{width:12px;height:12px;transition:transform .15s}
+.navmenu{display:none;position:absolute;top:100%;left:-16px;padding-top:16px;z-index:60;width:360px}
+.navmenu .inner{background:#0f1317;border:1px solid #2a3138;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.5);padding:8px}
+.navmenu a{display:block;padding:11px 12px;border-radius:7px;text-decoration:none}
+.navmenu a:hover,.navmenu a:focus-visible{background:#161c21}
+.navmenu .t{display:block;color:#e8ecef;font-weight:600;font-size:15px}
+.navmenu .d{display:block;color:#8d979f;font-size:13.5px;font-weight:400;line-height:1.45;margin-top:3px}
+.navmenu a.all{margin-top:4px;padding-top:12px;border-top:1px solid #20272e;border-radius:0 0 7px 7px;color:#d9a272;font-size:14px;font-weight:600}
+.navmenu a[aria-current="page"] .t{color:#f2bf8a}
+.navdrop.open .navmenu{display:block}
+.navdrop.open .navtop svg{transform:rotate(180deg)}
+@media(hover:hover) and (min-width:961px){.navdrop:hover .navmenu{display:block}.navdrop:hover .navtop svg{transform:rotate(180deg)}}
+.navdrop:has(a[aria-current="page"]) .navtop{color:#ffffff!important;box-shadow:inset 0 -2px 0 #d08b54;padding-bottom:4px}
+@media(max-width:960px){
+  header.open .navdrop{width:100%}
+  header.open .navtop{display:block!important;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9a272!important;cursor:default;box-shadow:none!important;padding:0}
+  header.open .navtop svg{display:none}
+  header.open .navmenu{display:block;position:static;width:auto;padding:6px 0 0}
+  header.open .navmenu .inner{background:none;border:0;box-shadow:none;padding:0}
+  header.open .navmenu a{padding:8px 0 8px 14px;border-left:1px solid #2a3138;border-radius:0}
+  header.open .navmenu .d{display:none}
+  header.open .navmenu .t{font-size:17px;font-weight:500}
+  header.open .navmenu a.all{border-top:0;margin:0;padding-top:8px}
+}

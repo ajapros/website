@@ -12,6 +12,16 @@
   // Case-study form: record when the page was opened (spam check)
   document.querySelectorAll('form.notify input[name=t]').forEach(function(i){i.value=String(Date.now());});
 
+  // Offerings dropdown: click or Enter toggles; Escape or a click elsewhere closes
+  document.querySelectorAll('.navdrop').forEach(function(d){
+    var t=d.querySelector('.navtop');
+    function set(o){d.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');}
+    t.addEventListener('click',function(ev){ev.stopPropagation();if(window.matchMedia('(max-width:960px)').matches)return;set(!d.classList.contains('open'));});
+    document.addEventListener('click',function(ev){if(!d.contains(ev.target))set(false);});
+    d.addEventListener('keydown',function(ev){if(ev.key==='Escape'){set(false);t.focus();}});
+    d.addEventListener('focusout',function(ev){if(!d.contains(ev.relatedTarget))set(false);});
+  });
+
   // Menu button on phones
   var h=document.querySelector('header'), b=document.querySelector('.menu-btn');
   if(h&&b){
