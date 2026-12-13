@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On availability and event design: the eightfold path of events — Ajapro</title>
+<meta name="description" content="Why availability pushes enterprises towards events, and eight axioms for designing events that keep systems available, owned and consistent.">
+<link rel="canonical" href="https://ajapros.com/insights/event-design/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="On availability and event design: the eightfold path of events — Ajapro">
+<meta property="og:description" content="Why availability pushes enterprises towards events, and eight axioms for designing events that keep systems available, owned and consistent.">
+<meta property="og:url" content="https://ajapros.com/insights/event-design/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-event-design.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="/assessment/" style="color:#f2bf8a">Assessment</a>
+<a class="navlink" href="/#ways" >Rescue &amp; Modernise</a>
+<a class="navlink" href="/#chenile" >Build on Chenile</a>
+<a class="navlink" href="/work/" >Our work</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu">Insights · Event-driven architecture</p>
+<h1>On availability and event design: the eightfold path of events</h1>
+<p class="lead">Events make the database consistent, eventually. Designing them well is what keeps an enterprise available.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>13 December 2026</span><span>13 min read</span><span>First published May 2020, revised</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">A launch that never came up</h2>
+<p>Let me start with the story of a big, bad software launch. A large corporation decided to break its massive monolith into a great many smaller services. Not a million, but quite a lot.</p>
+<p>Teams were formed, each responsible for its own piece. They developed their services, agreed contracts with one another, tested each piece on its own, assembled the whole and waited with bated breath as the integrated system was switched on. Nothing happened. The thing simply did not come up.</p>
+<p>Four nights of debugging (and a great deal of coffee) later, the cause became clear: too many nested calls between the services. One service called another, which called a third, and so on, until the call stack started to resemble a tower of Babel.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide photo"><img src="/assets/img/event-babel.jpg" width="1344" height="756" loading="lazy" alt="A tower of services and arrows, cracking and shedding blocks at the top, with one glowing red failure in its middle"><figcaption>A tower of Babel: when one service in a chain of synchronous calls fails, everything stacked on it fails too.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>The biggest casualty of indiscriminate call chains is <strong>availability</strong>. Every synchronous call must succeed for the request to succeed, so availability multiplies down the chain, and it falls quickly.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="ac1t ac1d" font-family="Josefin Sans, sans-serif">
+<title id="ac1t">Availability multiplies down a chain of synchronous calls</title>
+<desc id="ac1d">A request passes through five services, each available 99.9% of the time. Because every call must succeed, the chain is available about 99.5% of the time: roughly 44 hours of downtime a year instead of 9.</desc>
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker></defs>
+<rect width="1200" height="400" fill="#0a0c0f"/>
+<text x="40" y="58" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">ONE REQUEST, FIVE SYNCHRONOUS CALLS</text>
+<g fill="none" stroke="#9aa3ab" stroke-width="2"><circle cx="78" cy="152" r="11"/><path d="M58 190c3-16 37-16 40 0"/></g>
+<text x="78" y="222" fill="#8d979f" font-size="15" text-anchor="middle">Client</text>
+<g font-size="16" text-anchor="middle">
+<rect x="150" y="128" width="150" height="62" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="225" y="156" fill="#fff">Service A</text><text x="225" y="178" fill="#8d979f" font-size="14">99.9%</text>
+<rect x="350" y="128" width="150" height="62" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="425" y="156" fill="#fff">Service B</text><text x="425" y="178" fill="#8d979f" font-size="14">99.9%</text>
+<rect x="550" y="128" width="150" height="62" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="625" y="156" fill="#fff">Service C</text><text x="625" y="178" fill="#8d979f" font-size="14">99.9%</text>
+<rect x="750" y="128" width="150" height="62" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="825" y="156" fill="#fff">Service D</text><text x="825" y="178" fill="#8d979f" font-size="14">99.9%</text>
+<rect x="950" y="128" width="150" height="62" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><text x="1025" y="156" fill="#fff">Service E</text><text x="1025" y="178" fill="#8d979f" font-size="14">99.9%</text>
+</g>
+<g stroke="#8d979f" stroke-width="1.8" fill="none"><path d="M104 159H146" marker-end="url(#aa)"/><path d="M302 159H346" marker-end="url(#aa)"/><path d="M502 159H546" marker-end="url(#aa)"/><path d="M702 159H746" marker-end="url(#aa)"/><path d="M902 159H946" marker-end="url(#aa)"/></g>
+<rect x="150" y="262" width="950" height="84" rx="10" fill="#1a1410" stroke="#5a3d22"/>
+<text x="180" y="298" fill="#fff" font-family="Sora, sans-serif" font-size="20" font-weight="600">0.999 × 0.999 × 0.999 × 0.999 × 0.999 ≈ 99.5%</text>
+<text x="180" y="327" fill="#f2bf8a" font-size="16">Every call must succeed: about 44 hours of downtime a year for the chain, against 9 for any single service.</text>
+</svg>
+</div><figcaption>Five services, each available 99.9% of the time, make a chain that is available about 99.5% of the time.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2>How clients get their data</h2>
+<p>To explore availability further, take a common situation in an enterprise: a client needs data that a server owns. The server not only holds the data, it also knows how to retrieve it in the shape each client needs. Think of the product catalogue in a retailer: the search application wants products indexed by their descriptions, while the pricing application wants the very same data retrieved in an entirely different way.</p>
+<p>The classic interaction is one-to-one request and response, in one of two styles.</p>
+<p><strong>Remote procedure calls (RPC).</strong> RPC is synchronous. Client and server are coupled in time: both must be up when the call is made. If the server is down, the client needs a circuit breaker or some retry strategy until it comes back.</p>
+<p><strong>Messaging.</strong> A highly available message broker sits between client and server, so the request no longer needs the server to be up at the instant it is sent. But the client still needs the server’s answer before it can carry on. If the server is unavailable for twenty minutes, then for all practical purposes so is the product catalogue. Messaging removes the need for circuit breakers; it does not remove the availability problem.</p>
+
+<h2>Bring the data closer to the client</h2>
+<p>The way out is <strong>redundancy</strong>: a second copy of the data that can serve the client even when the server cannot. That buys a great deal of freedom. The copy can be structured around how the client reads it, so we gain performance as well as availability.</p>
+<p>We could go overboard and give every client its own copy, cluttering the enterprise with the same data everywhere. Or we can designate a few read sources, and anyone who needs the data taps into the one that suits them best. This is the idea behind <strong><a href="#r4" style="color:inherit">CQRS</a></strong>, command and query responsibility segregation, a pattern first described by Greg Young: writes go to a single master, the command database, while reads are served by one or more query databases shaped for the way they are read.</p>
+<p>Data proximity adds another dimension. If I am automating the stores of a large retailer, each store must keep working when its connection to the rest of the enterprise is down. So the product catalogue must be replicated into every store: as many copies as there are stores.</p>
+<div class="chen"><span class="k">In Chenile</span>Commands write through JPA, while <a href="https://chenile.org/concepts/11-chenile-query/">Chenile Query</a> serves reads from views shaped for reading, CQRS by default. Events travel through one <a href="https://chenile.org/concepts/07-messaging-abstraction/">messaging interface</a> over Kafka, MQTT, Azure or in-JVM, and the <a href="https://chenile.org/developer/messaging-transports/">cloud-edge switch</a> routes the same messages between stores and the cloud.</div>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="cq1t cq1d" font-family="Josefin Sans, sans-serif">
+<title id="cq1t">One source of truth, many read copies kept current by events</title>
+<desc id="cq1d">Writes go to the command database, the single master for the product catalogue. Each change is published as an event, which updates read databases shaped for search and for pricing in the cloud, and a replica in every store so the tills keep working when the store is offline.</desc>
+<defs><marker id="qa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker></defs>
+<rect width="1200" height="560" fill="#0a0c0f"/>
+<rect x="30" y="30" width="1140" height="290" rx="14" fill="none" stroke="#20272e"/>
+<text x="56" y="64" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">ENTERPRISE CLOUD</text>
+<rect x="30" y="350" width="550" height="180" rx="14" fill="none" stroke="#20272e"/>
+<text x="56" y="384" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">STORE 1</text>
+<rect x="620" y="350" width="550" height="180" rx="14" fill="none" stroke="#20272e"/>
+<text x="646" y="384" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">STORE 2</text>
+<!-- command -->
+<g text-anchor="middle">
+<path d="M80 120v70c0 12 50 20 110 20s110-8 110-20v-70" fill="#1a1410" stroke="#d08b54" stroke-width="2"/>
+<ellipse cx="190" cy="120" rx="110" ry="20" fill="#1a1410" stroke="#d08b54" stroke-width="2"/>
+<text x="190" y="170" fill="#fff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Command DB</text>
+<text x="190" y="194" fill="#f2bf8a" font-size="14">the one master</text>
+<text x="190" y="252" fill="#8d979f" font-size="14">writes go here</text>
+</g>
+<!-- event bus -->
+<rect x="360" y="132" width="150" height="54" rx="27" fill="#101418" stroke="#d08b54" stroke-width="2"/>
+<text x="435" y="165" fill="#fff" font-size="16" text-anchor="middle">ProductChanged</text>
+<path d="M302 159H356" stroke="#d08b54" stroke-width="2" fill="none" marker-end="url(#qa)"/>
+<path d="M512 159H560V440" stroke="#d08b54" stroke-width="2" fill="none"/>
+<path d="M560 100H700" stroke="#d08b54" stroke-width="2" fill="none" marker-end="url(#qa)"/>
+<path d="M560 159V100" stroke="#d08b54" stroke-width="2" fill="none"/>
+<path d="M560 230H700" stroke="#d08b54" stroke-width="2" fill="none" marker-end="url(#qa)"/>
+<path d="M560 440H520" stroke="#d08b54" stroke-width="2" fill="none" marker-end="url(#qa)"/>
+<path d="M560 440H760" stroke="#d08b54" stroke-width="2" fill="none" marker-end="url(#qa)"/>
+<!-- query dbs cloud -->
+<g text-anchor="middle">
+<path d="M710 80v40c0 10 45 16 95 16s95-6 95-16v-40" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><ellipse cx="805" cy="80" rx="95" ry="16" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="805" y="118" fill="#fff" font-size="16">Search read DB</text>
+<path d="M710 210v40c0 10 45 16 95 16s95-6 95-16v-40" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><ellipse cx="805" cy="210" rx="95" ry="16" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="805" y="248" fill="#fff" font-size="16">Pricing read DB</text>
+</g>
+<text x="930" y="92" fill="#8d979f" font-size="14">indexed by description</text>
+<text x="930" y="222" fill="#8d979f" font-size="14">shaped for price lookups</text>
+<!-- store replicas -->
+<g text-anchor="middle">
+<path d="M330 420v40c0 10 45 16 95 16s95-6 95-16v-40" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><ellipse cx="425" cy="420" rx="95" ry="16" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="425" y="458" fill="#fff" font-size="16">Store replica</text>
+<path d="M770 420v40c0 10 45 16 95 16s95-6 95-16v-40" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/><ellipse cx="865" cy="420" rx="95" ry="16" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="865" y="458" fill="#fff" font-size="16">Store replica</text>
+</g>
+<g fill="none" stroke="#9aa3ab" stroke-width="1.6">
+<rect x="70" y="420" width="60" height="40" rx="5"/><path d="M90 460v12M110 460v12M80 472h40"/>
+<rect x="160" y="420" width="60" height="40" rx="5"/><path d="M180 460v12M200 460v12M170 472h40"/>
+<rect x="1000" y="420" width="60" height="40" rx="5"/><path d="M1020 460v12M1040 460v12M1010 472h40"/>
+<rect x="1090" y="420" width="60" height="40" rx="5"/><path d="M1110 460v12M1130 460v12M1100 472h40"/>
+</g>
+<text x="145" y="500" fill="#8d979f" font-size="14" text-anchor="middle">tills keep selling offline</text>
+<text x="1075" y="500" fill="#8d979f" font-size="14" text-anchor="middle">tills keep selling offline</text>
+</svg>
+</div><figcaption>One master, many read copies. Events carry every change from the command database to the copies in the cloud and in each store.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2>Events, and consistency that arrives eventually</h2>
+<p>How do changes reach all those copies? One way is to update every copy within the same transaction, so that a write succeeds only when every replica has changed. That gives us perfect consistency at a ruinous price: it sacrifices the very availability we set out to gain.</p>
+<p>So the industry has settled on a slightly less strict but far better option: <strong>events</strong>. Every change to the data is published as an event, and each copy applies the event to itself. When a new product enters the catalogue, every replica creates it. We gain a great deal of availability for a small loss of immediate consistency: <em>eventual consistency</em>. If I may be excused the pun:</p>
+</div>
+<blockquote class="q">Events make the database consistent, eventually.</blockquote>
+<div class="prose">
+<h2>What exactly is an event?</h2>
+<p>Eventing went mainstream with Kafka and microservices, and event-driven data propagation is now everywhere. But events are not always easy to get right. Designing canonical events in a large enterprise cuts across organisational boundaries, many stakeholders, diverse technology stacks and conflicting priorities.</p>
+<p>In the many companies we have done this with, I keep meeting the same confusion. How is an event different from a message? (Events can be messages, but not every message is an event.) If an enterprise sends ETL feeds everywhere, should those feeds become events? Is that just incremental ETL? What is the difference between a feed and an event?</p>
+<p>To answer these questions I use what I call the <strong>eightfold path of events</strong>: eight axioms of event design.</p>
+
+</div></div></div>
+<div class="wrap"><figure class="fig figwide wheel"><div class="wpane"><img src="/assets/img/event-wheel.jpg" width="1344" height="756" loading="lazy" alt="An eight-spoked wheel, the dharmachakra, drawn as a circuit, with one node for each of the eight axioms"><a class="lb" href="#axiom-1" style="left:53.9%;top:10.6%"><b>1</b>Immutable</a><a class="lb" href="#axiom-2" style="left:69.3%;top:22.8%"><b>2</b>Sent on a change</a><a class="lb" href="#axiom-3" style="left:75.4%;top:49.7%"><b>3</b>One aggregate</a><a class="lb" href="#axiom-4" style="left:69.3%;top:76.7%"><b>4</b>Thick or thin</a><a class="lb" href="#axiom-5" style="left:53.9%;top:88.4%"><b>5</b>One owner</a><a class="lb" href="#axiom-6" style="right:69.4%;top:76.7%"><b>6</b>Authorised receivers</a><a class="lb" href="#axiom-7" style="right:76.2%;top:49.7%"><b>7</b>Explicit references</a><a class="lb" href="#axiom-8" style="right:69.4%;top:22.8%"><b>8</b>Self-contained</a></div><ol class="mob"><li><a href="#axiom-1"><b>1</b>Immutable</a></li><li><a href="#axiom-2"><b>2</b>Sent on a change</a></li><li><a href="#axiom-3"><b>3</b>One aggregate</a></li><li><a href="#axiom-4"><b>4</b>Thick or thin</a></li><li><a href="#axiom-5"><b>5</b>One owner</a></li><li><a href="#axiom-6"><b>6</b>Authorised receivers</a></li><li><a href="#axiom-7"><b>7</b>Explicit references</a></li><li><a href="#axiom-8"><b>8</b>Self-contained</a></li></ol><figcaption>The eightfold path of events. Each spoke is one axiom; select one to jump to it.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2 id="axiom-1">Axiom 1 · Events are immutable</h2>
+</div>
+<blockquote class="q">An event, once sent, never changes.</blockquote>
+<div class="prose">
+<p>Once a consumer has processed an event, its effect never needs to be undone. A later event may reverse the effect of an earlier one, but the earlier event stays processed.</p>
+<p>Suppose every transaction on a savings account is sent downstream as an event, and a debit of ₹100 has gone out. Later we find it should have been ₹120. We do not alter the first event. We send two new ones: a credit of ₹100 to reverse it, then a debit of ₹120.</p>
+<p>Two corollaries follow. Because events are immutable, they leave a traceable log. And the only way to reverse an erroneous event is a <strong>compensating event</strong>.</p>
+<p>One practical addition, which matters more today than when I first wrote this: most brokers deliver at least once, so a consumer may see the same event twice. Give every event a unique, stable ID, and make consumers <strong>idempotent</strong>, so that processing an event a second time changes nothing. Pat Helland makes the same point about all <a href="#r3">data on the outside</a> of a service: it must be immutable and identifiable.</p>
+<div class="chen"><span class="k">In Chenile</span>Entity ids can be <a href="https://chenile.org/how-it-works/persistence/">derived from the request id</a>, so a replayed request makes the same ids rather than duplicates. The <a href="https://chenile.org/concepts/20-outbox/">durable outbox</a> gives every row a unique idempotency key and its receivers deduplicate, and every <a href="https://chenile.org/concepts/17-events/">event source</a> carries an idempotency key of its own.</div>
+
+<h2 id="axiom-2">Axiom 2 · When is an event sent?</h2>
+</div>
+<blockquote class="q">An event is sent when a change takes place in a bounded context.</blockquote>
+<div class="prose">
+<p>A <a href="https://www.infoq.com/news/2019/06/bounded-context-eric-evans/">bounded context</a> is a subdomain with interesting entities in it. A product bounded context has products, and as things happen to a product, the product subdomain emits events. The flip side matters just as much: if nothing has changed in the bounded context, no event is sent. That sounds obvious, but we will see why it is important.</p>
+<div class="chen"><span class="k">In Chenile</span>A <a href="https://chenile.org/concepts/18-workflows/">Finito workflow</a> makes the change explicit: an entity moves from one state to another, and a post-save hook runs only after the new state is stored. And with the <a href="https://chenile.org/concepts/20-outbox/">durable outbox</a>, a state change and the event it must raise commit in the same local transaction, so you never get a change without its event, or an event without its change.</div>
+
+<h2 id="axiom-3">Axiom 3 · What changed?</h2>
+</div>
+<blockquote class="q">An event represents the change to exactly one entity, or <a href="https://martinfowler.com/bliki/DDD_Aggregate.html" style="color:#f2bf8a">aggregate</a>, in one bounded context.</blockquote>
+<div class="prose">
+<p>The corollary: an event cannot be shared across bounded contexts.</p>
+<p>Return to the product catalogue. Products have attributes such as name and description, and they also have prices. But price and the other attributes change along different axes: prices change far more often, and the people who care about a price change are not the ones who care about a new product. So most retailers have two bounded contexts, Product and Price, each with its own axis of change. Price emits its own events (PriceChanged, say) and Product emits its own.</p>
+<p>What if a client wants to know whenever anything about a product changes, attributes or price? Then someone has to build a consolidating bounded context that brings product and price together into one entity and emits its own events. That is possible, and sometimes desirable, but the axiom makes clear that it is real work, with an owner.</p>
+
+<h2 id="axiom-4">Axiom 4 · What is sent?</h2>
+<p>One school of thought sends a <strong>thick event</strong>: the new snapshot of the entity, every time. When a product is created, the event carries the product; when it changes, the event carries the whole changed product. Consumers need not be clever: they simply replace their copy with the new one.</p>
+<p>The alternative is the <strong>thin event</strong>. The first event (product created) carries the whole entity, but every later event carries only what changed. Messages are smaller, but every consumer must know how to apply each change to its copy, in order.</p>
+<div class="chen"><span class="k">In Chenile</span><a href="https://chenile.org/concepts/18-workflows/">Finito</a> treats an entity the same way: it is created whole, then changed by small events, each with its own typed payload, and every call returns the entity as it now stands.</div>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="th1t th1d" font-family="Josefin Sans, sans-serif">
+<title id="th1t">Thick and thin events</title>
+<desc id="th1d">Top: thick events carry the whole entity every time, so a consumer simply replaces its copy. Bottom: thin events carry the whole entity once, then only the changes, so the consumer must apply each change to its copy in order.</desc>
+<defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker></defs>
+<rect width="1200" height="420" fill="#0a0c0f"/>
+<text x="40" y="58" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">THICK EVENTS: SEND THE WHOLE SNAPSHOT</text>
+<text x="40" y="248" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">THIN EVENTS: SEND THE WHOLE ONCE, THEN ONLY CHANGES</text>
+<g font-size="14" fill="#8d979f" text-anchor="middle">
+<!-- thick row -->
+<rect x="60" y="84" width="140" height="70" rx="8" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/><text x="130" y="178">Created</text>
+<rect x="320" y="84" width="140" height="70" rx="8" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/><rect x="320" y="124" width="140" height="30" fill="#2a2016"/><text x="390" y="178">Changed (full copy)</text>
+<rect x="580" y="84" width="140" height="70" rx="8" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/><rect x="580" y="124" width="70" height="30" fill="#2a2016"/><rect x="650" y="124" width="70" height="30" fill="#3a2a1c"/><text x="650" y="178">Changed (full copy)</text>
+<!-- thin row -->
+<rect x="60" y="274" width="140" height="70" rx="8" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/><text x="130" y="368">Created (full)</text>
+<rect x="355" y="294" width="70" height="30" rx="5" fill="#2a2016" stroke="#d08b54" stroke-width="1.6"/><text x="390" y="368">Change 1 only</text>
+<rect x="615" y="294" width="70" height="30" rx="5" fill="#3a2a1c" stroke="#d08b54" stroke-width="1.6"/><text x="650" y="368">Change 2 only</text>
+</g>
+<g stroke="#8d979f" stroke-width="1.6" fill="none" stroke-dasharray="5 5"><path d="M204 119H316" marker-end="url(#ta)"/><path d="M464 119H576" marker-end="url(#ta)"/><path d="M204 309H351" marker-end="url(#ta)"/><path d="M429 309H611" marker-end="url(#ta)"/></g>
+<g font-size="16">
+<rect x="800" y="84" width="360" height="70" rx="10" fill="#101418" stroke="#4a535b"/><text x="822" y="114" fill="#fff">Consumer replaces its copy.</text><text x="822" y="138" fill="#8d979f" font-size="14">Simple consumers, bigger messages.</text>
+<rect x="800" y="274" width="360" height="70" rx="10" fill="#101418" stroke="#4a535b"/><text x="822" y="304" fill="#fff">Consumer applies each change.</text><text x="822" y="328" fill="#8d979f" font-size="14">Small messages, smarter consumers.</text>
+</g>
+</svg>
+</div><figcaption>Thick events trade message size for simple consumers; thin events trade simple consumers for small messages.</figcaption></figure></div>
+<div class="wrap"><div class="art">
+<blockquote class="q">The thinner the event, the more intelligent the consumer needs to be.</blockquote>
+<div class="prose">
+<h2 id="axiom-5">Axiom 5 · Who sends the event?</h2>
+</div>
+<blockquote class="q">Each event type is sent by one, and only one, bounded context.</blockquote>
+<div class="prose">
+<p>If more than one bounded context sends the same event, then the entity behind it is owned by more than one bounded context, which violates the first principles of domain-driven design.</p>
+
+<h2 id="axiom-6">Axiom 6 · Who receives the event?</h2>
+</div>
+<blockquote class="q">An event must reach only consumers authorised to receive it, both in what they see and when they see it.</blockquote>
+<div class="prose">
+<p><strong>What they see (projection).</strong> Some fields are restricted. Product cost, for example, may be visible only to teams responsible for profit and loss, such as finance. Events are not consumer-aware, since the same event goes to everyone, so the only way to restrict a field is to separate the events: a product cost event that only finance subscribes to, apart from the product attribute event everyone else receives.</p>
+<p><strong>When they see it (timing).</strong> Imagine a system emitting events about a stock market listing. News of an impending IPO may be restricted by regulation until it can be made public, yet some departments need to know in advance to prepare. The timing differs by consumer, and the answer is again a separate event type, emitted only when the public may know.</p>
+<div class="chen"><span class="k">In Chenile</span>The same <a href="https://chenile.org/concepts/03-service-policies/">service policies</a> that guard HTTP calls (security, multi-tenancy, logging) <a href="https://chenile.org/concepts/07-messaging-abstraction/">apply to events</a>, and a caller cannot raise an <a href="https://chenile.org/concepts/17-events/">event</a> for another tenant. On the read side, every named query in <a href="https://chenile.org/concepts/11-chenile-query/">Chenile Query</a> has its own acls.</div>
+
+<h2 id="axiom-7">Axiom 7 · Implicit versus explicit events</h2>
+</div>
+<blockquote class="q">Do not expand aggregates that belong to other bounded contexts into your events.</blockquote>
+<div class="prose">
+<p>Take a Christmas sale that applies to two products. Rather than manage many individual products, the Product domain lets us define product groups, so we create a group PG1 containing product 1 and product 2. The sale is set up against PG1 in the Promotion bounded context.</p>
+<p>When Promotion announces the sale, it could expand PG1 into its products and send an event naming product 1 and product 2. But that expansion is true only at the moment the event is sent. If the Product domain later adds product 3 to PG1, consumers will not hear about it unless Promotion sends another sale event, even though the actual change happened in the Product domain, not in Promotion. That breaks Axiom 2.</p>
+<p>Had Promotion sent the event against PG1 without expanding it, the problem would not arise. And if sale events are genuinely needed per product, that is the job of a new subdomain that owns exactly that.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="ex1t ex1d" font-family="Josefin Sans, sans-serif">
+<title id="ex1t">Why the Promotion context should not expand a product group into its products</title>
+<desc id="ex1d">The Product context owns product group PG1, which holds product 1 and product 2; product 3 is added later. The Promotion context sets up a Christmas sale on PG1. If its event expands PG1 into product 1 and product 2, consumers never learn that product 3 is on sale. If the event refers to PG1, consumers resolve the group from Product's own events and product 3 is included.</desc>
+<defs>
+<marker id="xa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker>
+<marker id="xc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker>
+</defs>
+<rect width="1200" height="520" fill="#0a0c0f"/>
+<!-- product context -->
+<rect x="40" y="40" width="340" height="250" rx="14" fill="none" stroke="#4a535b"/>
+<text x="64" y="74" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">PRODUCT CONTEXT</text>
+<rect x="70" y="96" width="280" height="168" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="90" y="126" fill="#fff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Product group PG1</text>
+<g font-size="15" fill="#fff"><rect x="90" y="144" width="110" height="36" rx="6" fill="#0a0c0f" stroke="#4a535b"/><text x="145" y="168" text-anchor="middle">Product 1</text>
+<rect x="220" y="144" width="110" height="36" rx="6" fill="#0a0c0f" stroke="#4a535b"/><text x="275" y="168" text-anchor="middle">Product 2</text>
+<rect x="90" y="196" width="110" height="36" rx="6" fill="#1a1410" stroke="#d08b54" stroke-dasharray="5 4"/><text x="145" y="220" text-anchor="middle" fill="#f2bf8a">Product 3</text></g>
+<text x="214" y="220" fill="#d9a272" font-size="14">added later</text>
+<!-- promotion context -->
+<rect x="40" y="320" width="340" height="160" rx="14" fill="none" stroke="#4a535b"/>
+<text x="64" y="354" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">PROMOTION CONTEXT</text>
+<rect x="70" y="376" width="280" height="76" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="90" y="406" fill="#fff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Christmas sale</text>
+<text x="90" y="432" fill="#aeb7be" font-size="15">applies to PG1</text>
+<!-- wrong -->
+<text x="470" y="74" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">✗ EXPANDED EVENT</text>
+<rect x="470" y="96" width="300" height="62" rx="31" fill="#1a1410" stroke="#5a3d22"/>
+<text x="620" y="133" fill="#fff" font-size="16" text-anchor="middle">SaleStarted: Product 1, Product 2</text>
+<path d="M352 414C420 414 420 127 466 127" fill="none" stroke="#5d666e" stroke-width="1.6" marker-end="url(#xa)"/>
+<path d="M772 127H850" fill="none" stroke="#5d666e" stroke-width="1.6" marker-end="url(#xa)"/>
+<rect x="856" y="96" width="304" height="62" rx="10" fill="#101418" stroke="#4a535b"/>
+<text x="876" y="122" fill="#fff" font-size="15">Consumer: 2 products on sale</text>
+<text x="876" y="144" fill="#f2bf8a" font-size="14">never hears about Product 3</text>
+<!-- right -->
+<text x="470" y="294" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">✓ EVENT ABOUT ITS OWN AGGREGATE</text>
+<rect x="470" y="316" width="300" height="62" rx="31" fill="#101418" stroke="#d08b54" stroke-width="1.8"/>
+<text x="620" y="353" fill="#fff" font-size="16" text-anchor="middle">SaleStarted: PG1</text>
+<path d="M352 414C420 414 420 347 466 347" fill="none" stroke="#d08b54" stroke-width="2" marker-end="url(#xc)"/>
+<path d="M772 347H850" fill="none" stroke="#d08b54" stroke-width="2" marker-end="url(#xc)"/>
+<path d="M352 230C600 230 800 230 1000 230V312" fill="none" stroke="#d08b54" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#xc)"/>
+<text x="560" y="220" fill="#aeb7be" font-size="14">Product’s own events: PG1 now includes Product 3</text>
+<rect x="856" y="316" width="304" height="62" rx="10" fill="#1a1410" stroke="#d08b54" stroke-width="1.8"/>
+<text x="876" y="342" fill="#fff" font-size="15">Consumer resolves PG1 itself</text>
+<text x="876" y="364" fill="#f2bf8a" font-size="14">all 3 products on sale</text>
+<text x="470" y="440" fill="#8d979f" font-size="15">Each context speaks only about the aggregates it owns.</text>
+<text x="470" y="464" fill="#8d979f" font-size="15">Consumers combine the two streams.</text>
+</svg>
+</div><figcaption>Expanding another context’s aggregate freezes it at the moment of sending. Referring to it keeps consumers in step with the context that owns it.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2 id="axiom-8">Axiom 8 · Self-contained events</h2>
+</div>
+<blockquote class="q">An event must carry enough information to act on it without an RPC call back to the bounded context that sent it.</blockquote>
+<div class="prose">
+<p>Events exist to improve availability. If acting on an event requires a synchronous call back to its source, most of the availability problems return through the back door. Martin Fowler calls the self-contained style <a href="#r2">event-carried state transfer</a>, and warns against the opposite trap: an event used as a “passive-aggressive command”, where the receiver has to ask the sender what to do next.</p>
+<div class="chen"><span class="k">In Chenile</span>A <a href="https://chenile.org/concepts/17-events/">Chenile event</a> is an event id, a payload and headers, and the payload is converted to the subscriber’s own input type, so the subscriber has what it needs without calling back.</div>
+
+<h2>In summary</h2>
+</div>
+<ol class="steps">
+<li><strong>Availability is paramount</strong> when designing enterprise systems, and synchronous call chains erode it fast.</li>
+<li><strong>Redundancy</strong> restores it, by bringing copies of data close to the clients that read them.</li>
+<li><strong>Redundancy implies events</strong>, and with them eventual consistency.</li>
+<li><strong>Events must be designed with care</strong>: immutable, owned by one bounded context, about one aggregate, authorised, unexpanded and self-contained.</li>
+</ol>
+<div class="prose"><p>Get the bounded contexts right, and the events almost design themselves. Get them wrong, and no broker will save you.</p></div>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://www.domainlanguage.com/ddd/">Eric Evans (2003) — Domain-Driven Design: Tackling Complexity in the Heart of Software</a></div><div class="why"><b>Why it fits:</b> defines bounded contexts and aggregates, the ownership boundaries behind Axioms 2, 3, 5 and 7.</div></li>
+<li id="r2"><div class="t"><a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler (2017) — What do you mean by “Event-Driven”?</a></div><div class="why"><b>Why it fits:</b> separates event notification, event-carried state transfer, event sourcing and CQRS. Event-carried state transfer is the self-contained style of Axiom 8. Note that Fowler’s event notification (an ID and a call back) is not the same as a thin event here, which still carries the change itself.</div></li>
+<li id="r3"><div class="t"><a href="https://www.cidrdb.org/cidr2005/papers/P12.pdf">Pat Helland (2005) — Data on the Outside versus Data on the Inside, CIDR</a></div><div class="why"><b>Why it fits:</b> data inside a service can be private and transactional; data sent outside it must be immutable and identifiable. That is Axiom 1, and the reason every event needs a stable ID.</div></li>
+<li id="r4"><div class="t"><a href="https://martinfowler.com/bliki/CQRS.html">Martin Fowler (2011) — CQRS</a></div><div class="why"><b>Why it fits:</b> a concise introduction to command and query responsibility segregation, the pattern first described by Greg Young, behind the command database and its read copies.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>Untangling services that call each other into a tower of Babel?</h3>
+<p>Event design starts with the domain: who owns which entity, and where one bounded context ends and the next begins. Our Architecture Assessment reviews an existing system; our fixed-scope Reveal sprint maps the domain and its boundaries before you build.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/forward-engineering/">Deploy the domain model first →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
