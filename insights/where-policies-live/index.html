@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway, mesh or last mile: where should policies live? — Ajapro</title>
+<meta name="description" content="Security, tenancy, rate limits and the rest: which belong in the API gateway, which in the service mesh, and which in the last mile around the service, and how to apply them by configuration instead of code.">
+<link rel="canonical" href="https://ajapros.com/insights/where-policies-live/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Gateway, mesh or last mile: where should policies live? — Ajapro">
+<meta property="og:description" content="Security, tenancy, rate limits and the rest: which belong in the API gateway, which in the service mesh, and which in the last mile around the service, and how to apply them by configuration instead of code.">
+<meta property="og:url" content="https://ajapros.com/insights/where-policies-live/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-where-policies-live.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.art pre.req{background:#101418;border:1px solid #20272e;border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.75;color:#e8ecef;margin:20px 0 24px}
+.art pre.req .v{color:#f2bf8a;font-weight:700}.art pre.req .c{color:#8d979f}.art pre.req .x{color:#9aa3ab;text-decoration:line-through}
+.ofa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.ofa-bar .sp{flex:1}
+.ofa-bar button{font:600 14px "Josefin Sans",sans-serif;color:#e8ecef;background:#101418;border:1px solid #2a3138;border-radius:8px;padding:9px 16px;cursor:pointer}
+.ofa-bar button[aria-pressed="true"]{border-color:#d08b54;color:#f2bf8a;background:#1a1410}
+.ofa-bar button.pri{background:#d08b54;border-color:#d08b54;color:#120d09}
+.ofa-bar button:hover{border-color:#d08b54}
+.ofa-step{min-height:3.2em;margin:14px 4px 4px;color:#e8ecef;font-size:16.5px;line-height:1.55}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:#f2bf8a}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.topic{border:1px solid #20272e;background:#101418;border-radius:14px;padding:28px 28px 18px;display:flex;flex-direction:column}
+.topic .th{display:flex;gap:18px;align-items:flex-start}
+.topic .th svg{flex:0 0 64px;width:64px;height:64px}
+.topic .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272}
+.topic h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:6px 0 0;color:#fff}
+.topic .blurb{margin:14px 0 6px;color:#aeb7be;font-size:16px;line-height:1.6}
+.topic ul{list-style:none;margin:8px 0 0;padding:0}
+.topic li{border-top:1px solid #20272e}
+.topic li a{display:block;padding:16px 0;text-decoration:none}
+.topic li a:hover .at{color:#f2bf8a}
+.topic .at{display:block;color:#e8ecef;font-weight:600;font-size:17px;line-height:1.4}
+.topic .am{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:#8d979f}
+.topic .am .new{color:#d9a272;margin-left:8px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<div class="navdrop">
+<button class="navlink navtop" type="button" aria-expanded="false" aria-controls="offerings-menu">Offerings<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="navmenu" id="offerings-menu"><div class="inner">
+<a href="/assessment/"><span class="t">Architecture Assessment</span><span class="d">An independent review of your architecture, with a practical roadmap</span></a>
+<a href="/#rescue"><span class="t">Rescue &amp; Modernise</span><span class="d">Hands-on help when a platform is struggling or has to change shape</span></a>
+<a href="/#chenile"><span class="t">Build on Chenile</span><span class="d">Domain-driven, AI-ready platforms on our open-source framework</span></a>
+<a class="all" href="/#ways">All three ways to work with us →</a>
+</div></div>
+</div>
+<a class="navlink" href="/work/" >Our work</a>
+<a class="navlink" href="/insights/" aria-current="page" >Insights</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu"><a href="/insights/#governance">Insights · Governance</a></p>
+<h1>Gateway, mesh or last mile: where should policies live?</h1>
+<p class="lead">Put each policy where its knowledge lives, and where its rate of change hurts nobody else.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>14 December 2026</span><span>12 min read</span><span>Drawn from pieces first published 2008 on itmusings.com and 2024 on chenile.org, revised</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">The gateway that became a queue</h2>
+<p>Picture an organisation that moved to microservices so that every team could deploy on its own. Two years later, releases have slowed to a crawl. Every other Tuesday, forty developers from six teams sit on a bridge call, waiting for one deployment window.</p>
+<p>The culprit is not a shared database. It is the API gateway. Over those two years, well-meaning architects have pushed one rule after another to the edge: a partner’s custom rate limit, a routing override for one tenant, a permission check for one operation. Every time billing adds a tier or logistics changes a warehouse rule, the gateway has to change, and a typo in one team’s rule can take down authentication for everyone. The gateway has quietly become a monolith of other people’s business rules.</p>
+<p>If that sounds familiar, the fix is not a better gateway. It is asking, for each rule, which checkpoint actually holds the knowledge it needs.</p>
+
+<h2>Three checks at the airport</h2>
+<p>Fly out of any Indian airport and you are checked three times. At the terminal door, a guard looks at your ID and your ticket: are you allowed into the building at all? Inside, security screens every passenger and every bag in exactly the same way, whichever flight they are on. And at the boarding gate, the airline checks that you belong on <em>this</em> flight, in <em>this</em> seat.</p>
+<p>Nobody would ask the guard at the door to check seat numbers. He would need every airline’s passenger list, and he would have to be told every time a flight was changed or a seat swapped. Each check sits where its knowledge is, and where its changes disturb nobody else.</p>
+<p>A request to your services passes the same three checkpoints: the <strong>API gateway</strong> at the edge, the <strong>service mesh</strong> between services, and the <strong>last mile</strong> inside the deployable, right around the service. Deciding which policy goes where is one of the more consequential choices an architect makes, and one of the least discussed.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide photo"><img src="/assets/img/policies-airport.jpg" width="1200" height="675" loading="lazy" alt="Three airport checkpoints mapped to software. The terminal door is the API gateway at the edge: it checks ID and ticket and asks whether you are allowed in the building. Security screening is the service mesh between services: it checks every bag uniformly and applies the same rules to all traffic. The boarding gate is the last mile around the operation: it checks this flight and seat and asks whether you belong to this operation. A banner reads: put each policy where its knowledge lives, and where its rate of change hurts nobody else."><figcaption>Three checks at the airport, and the three places a policy can live. Illustration made with Google Gemini.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2>What counts as a policy</h2>
+<p>A policy is a rule applied around a service rather than inside it: authentication, authorisation, rate limits, input validation, tenancy, audit, retries, choosing which implementation handles a request. Policies are defined against a service and its operations, as configuration. The same piece of code can be published as two services with two different sets of policies.</p>
+<p>The alternative is to write them into every service, and I have seen where that leads. In 2008 I wrote about what I called the bloated facade: the class at the front of every request that, besides its own job, also handled transactions, security, logging and validation. It had to change whenever any of those concerns changed, and every team wrote its own version. The cure then, as now, is to take each concern out into a small component with one job, and to chain those components around the service. The question is only where the chain runs.</p>
+
+<h2>The gateway: early, coarse and for everyone</h2>
+<p>The gateway is the first thing that sees outside traffic, so it is the place for policies that must act early and treat everyone alike. It authenticates callers, sanitises what comes in, enforces company-wide rules, makes coarse role checks (“may this caller reach the ordering APIs at all?”) and rate-limits partners. It lives in its own network segment, and the services behind it accept traffic only from it.</p>
+<p>Its strength is leverage: one configuration protects everything behind it. Its weakness is that everything behind it depends on it. Microsoft’s guidance on <a href="#r1">gateway offloading</a> is blunt: never put business logic in the gateway, and do not use the pattern if service-specific rules would tie every backend change to a gateway change. A gateway that holds such rules becomes a queue: each team waits for the gateway team’s next release, and each release risks every service at once.</p>
+<p>Large organisations sometimes add a gateway per division, which keeps one division’s rules out of everyone else’s way. The same test applies: if a rule belongs to one service, it does not belong in a gateway that many services share.</p>
+
+<h2>The mesh: between services</h2>
+<p>Inside the company, a service mesh handles traffic between services. It gives every service an identity, so that services can verify who is calling them; it enforces rate limits per consumer; and it applies retries, timeouts and circuit breaking. Istio, for example, configures retries and timeouts per service <a href="#r2">without any change to service code</a>, and its failure recovery is invisible to the application.</p>
+<p>The mesh’s rules are about traffic, not business. It knows that the order service is calling the payment service and how often; it has no idea whether this customer may refund that order. And it is deliberately uniform: it is run for the whole company, not tailored service by service.</p>
+
+<h2>The last mile: where the context is</h2>
+<p>The last mile runs inside the deployable, in the pipeline immediately around each operation. It is the only place that knows which operation is being called, on which entity, for which tenant. So it is where these belong:</p>
+<ol class="steps">
+<li><strong>Fine-grained authorisation.</strong> Not “may this user call the order APIs?” but “may this packer pack this order?”, which is exactly the kind of rule <a href="/insights/crud-is-not-a-lifecycle/">CRUD is not a lifecycle</a> argues for.</li>
+<li><strong>Tenancy.</strong> Resolving the tenant and keeping every read and write inside it.</li>
+<li><strong>Choosing an implementation.</strong> Sending one region, one tenant or a slice of traffic to a different implementation of the same service, for an experiment or a migration.</li>
+<li><strong>Policies for one service or one division,</strong> which would only clutter a shared gateway.</li>
+<li><strong>Audit that means something,</strong> because it can record business identifiers rather than URLs.</li>
+</ol>
+<p>The last mile is also the right home for anything that changes often. A rule in the gateway that changes every fortnight means redeploying the gateway every fortnight, in front of every service. The same rule in the last mile changes with the service it belongs to.</p>
+<p>And even inside the last mile, scope matters. A policy can wrap a whole deployable, covering every service packed into one <a href="/insights/monolith-state-of-mind/">mini-monolith</a>; it can wrap a single service; or it can wrap one operation. A tenant check might apply to everything in a deployable, while a stricter authorisation rule wraps only <code>refundOrder</code>, so that changing it leaves the neighbouring operations, and the neighbouring services, untouched.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="pl1t pl1d" font-family="Josefin Sans, sans-serif">
+<title id="pl1t">Three places a policy can live</title>
+<desc id="pl1d">A request travels from outside through an API gateway, then a service mesh, then into a deployable where a last-mile pipeline runs around the service. The gateway authenticates, sanitises input, applies company-wide rules, coarse role checks and partner rate limits; it knows only the request and changes rarely. The mesh applies service-to-service identity, per-consumer rate limits, retries, timeouts and circuit breaking; it knows which service is calling and treats every service the same. The last mile applies fine-grained authorisation, tenancy, the choice of implementation, service-specific transformations and audit; it knows the operation, the entity and the tenant, and it can change as often as the service does. A mistake at the gateway can break every service behind it, a mistake in the mesh every service in the mesh, and a mistake in the last mile only one mini-monolith, one service or a single operation.</desc>
+<defs><marker id="pla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker></defs>
+<rect width="1200" height="640" fill="#0a0c0f"/>
+<!-- client -->
+<rect x="30" y="200" width="110" height="64" rx="10" fill="#101418" stroke="#6b747c" stroke-width="1.4"/>
+<text x="85" y="228" text-anchor="middle" fill="#e8ecef" font-size="15">Outside</text>
+<text x="85" y="248" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="11.5">apps · partners</text>
+<g stroke="#d08b54" stroke-width="1.8" marker-end="url(#pla)"><path d="M142 232H172"/><path d="M434 232H464"/><path d="M736 232H766"/></g>
+<!-- columns -->
+<g fill="#101418" stroke-width="1.5"><rect x="176" y="40" width="256" height="556" rx="12" stroke="#9aa3ab"/><rect x="468" y="40" width="266" height="556" rx="12" stroke="#9aa3ab"/><rect x="770" y="40" width="400" height="556" rx="12" stroke="#d08b54" fill="#140f0b"/></g>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle"><text x="304" y="74" fill="#8d979f">API GATEWAY</text><text x="601" y="74" fill="#8d979f">SERVICE MESH</text><text x="970" y="74" fill="#d9a272">LAST MILE</text></g>
+<g fill="#8d979f" font-size="14" text-anchor="middle"><text x="304" y="98">at the edge, once</text><text x="601" y="98">between services</text><text x="970" y="98">inside the deployable, around the service</text></g>
+<g font-size="14.5" fill="#e8ecef">
+<g fill="#0a0c0f" stroke="#4a535b"><rect x="196" y="124" width="216" height="30" rx="6"/><rect x="196" y="162" width="216" height="30" rx="6"/><rect x="196" y="200" width="216" height="30" rx="6"/><rect x="196" y="238" width="216" height="30" rx="6"/><rect x="196" y="276" width="216" height="30" rx="6"/></g>
+<text x="210" y="144">authenticate the caller</text><text x="210" y="182">sanitise the input</text><text x="210" y="220">company-wide rules</text><text x="210" y="258">coarse role checks</text><text x="210" y="296">partner rate limits</text>
+<g fill="#0a0c0f" stroke="#4a535b"><rect x="488" y="124" width="226" height="30" rx="6"/><rect x="488" y="162" width="226" height="30" rx="6"/><rect x="488" y="200" width="226" height="30" rx="6"/><rect x="488" y="238" width="226" height="30" rx="6"/></g>
+<text x="502" y="144">service-to-service identity</text><text x="502" y="182">per-consumer rate limits</text><text x="502" y="220">retries and timeouts</text><text x="502" y="258">circuit breaking</text>
+</g>
+<!-- last mile pipeline -->
+<g fill="#2e2014" stroke="#d08b54" stroke-width="1.2"><rect x="790" y="124" width="200" height="30" rx="6"/><rect x="790" y="162" width="200" height="30" rx="6"/><rect x="790" y="200" width="200" height="30" rx="6"/><rect x="790" y="238" width="200" height="30" rx="6"/><rect x="790" y="276" width="200" height="30" rx="6"/></g>
+<g fill="#f2bf8a" font-size="14.5"><text x="804" y="144">may they touch this?</text><text x="804" y="182">which tenant</text><text x="804" y="220">which implementation</text><text x="804" y="258">shape the payload</text><text x="804" y="296">audit with business ids</text></g>
+<g stroke="#d08b54" stroke-width="1.4" marker-end="url(#pla)"><path d="M992 215H1022"/></g>
+<rect x="1026" y="160" width="124" height="110" rx="12" fill="#101418" stroke="#e8ecef" stroke-width="1.6"/>
+<text x="1088" y="206" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Service</text>
+<text x="1088" y="230" text-anchor="middle" fill="#8d979f" font-size="13.5">business</text><text x="1088" y="248" text-anchor="middle" fill="#8d979f" font-size="13.5">logic only</text>
+<!-- knows / changes -->
+<path d="M196 338H412M488 338H714M790 338H1150" stroke="#20272e"/>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="#8d979f"><text x="196" y="366">KNOWS</text><text x="488" y="366">KNOWS</text><text x="790" y="366" fill="#d9a272">KNOWS</text>
+<text x="196" y="440">CHANGES</text><text x="488" y="440">CHANGES</text><text x="790" y="440" fill="#d9a272">CHANGES</text><text x="196" y="514">IF IT BREAKS</text><text x="488" y="514">IF IT BREAKS</text><text x="790" y="514" fill="#d9a272">IF IT BREAKS</text></g>
+<g font-size="15" fill="#c4cbd1"><text x="196" y="390">the request: identity,</text><text x="196" y="410">headers, rate</text>
+<text x="488" y="390">which service is calling,</text><text x="488" y="410">and how traffic behaves</text>
+<text x="790" y="390" fill="#f2bf8a">the operation, the entity,</text><text x="790" y="410" fill="#f2bf8a">the tenant, the business rules</text>
+<text x="196" y="464">rarely; every change</text><text x="196" y="484">touches every service</text>
+<text x="488" y="464">rarely; the same for</text><text x="488" y="484">every service</text>
+<text x="790" y="464" fill="#f2bf8a">as often as the service does,</text><text x="790" y="484" fill="#f2bf8a">without touching anyone else</text>
+<text x="196" y="538">every service behind</text><text x="196" y="558">the gateway</text>
+<text x="488" y="538">every service in</text><text x="488" y="558">the mesh</text>
+<text x="790" y="538" fill="#f2bf8a">one mini-monolith, one service</text><text x="790" y="558" fill="#f2bf8a">or a single operation</text></g>
+<text x="600" y="626" text-anchor="middle" fill="#8d979f" font-size="15">Put each policy where its knowledge lives, and where its rate of change hurts nobody else.</text>
+</svg>
+</div><figcaption>Three checkpoints. Each knows a different amount about the request, each changes at a different pace, and each breaks a different amount when it goes wrong.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2>A rule of thumb</h2>
+<p>Ask two questions of any policy. What does it need to know? And how often will it change? The second question is really about blast radius. A mistake in a gateway rule can break every service behind the gateway; a mistake in the mesh, every service in the mesh; a mistake in the last mile, one mini-monolith, one service or a single operation. The more often a rule changes, the smaller the blast radius it should have.</p>
+<ol class="steps">
+<li><strong>If it needs only the request</strong> (identity, headers, rate) <strong>and rarely changes,</strong> put it at the gateway.</li>
+<li><strong>If it is about how services talk to each other,</strong> and should be the same for all of them, put it in the mesh.</li>
+<li><strong>If it needs the operation, the entity or the tenant, or it changes often,</strong> put it in the last mile.</li>
+</ol>
+<p>Some policies belong in two places, and that is not duplication but defence in depth. Authenticate once at the edge, then authorise every operation in the last mile, because the gateway is not the only door: messages, scheduled jobs and internal callers reach services without ever passing through it.</p>
+
+<h2>One source of truth: the service registry</h2>
+<p>Wherever a policy runs, it needs facts about the service it protects: the routes it exposes and the operations behind them, the authority each operation needs, its rate limits, its version, where it is deployed. The gateway needs some of these facts, the mesh needs others, and the last mile needs all of them.</p>
+<p>The trouble starts when each checkpoint keeps its own copy. The gateway has a table of routes and roles, the mesh a file of limits, the service its own annotations, and within a few months they disagree. The gateway believes a refund needs one role, the service believes it needs another, and nobody can say which is right without reading three systems.</p>
+<p>The answer has two halves. The <strong>service owns its definition</strong>: its developers know what each operation does and what it should require, and the definition changes with the code, not on another team’s schedule. But the <strong>enterprise must know it too</strong>: gateways route by it, security reviews audit it, other teams build against it. The service registry bridges the two. Each service publishes its definition, policies included, and every checkpoint reads from the same place. Ownership stays with the service; visibility belongs to everyone.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="rh1t rh1d" font-family="Josefin Sans, sans-serif">
+<title id="rh1t">The service registry: owned by the service, known to the enterprise</title>
+<desc id="rh1d">On the left, three services each publish their own definition: operations, routes, authorisation rules, rate limits and where they are deployed. They publish it to a service registry in the middle. On the right, everything that applies or reviews policies reads from the registry: the API gateway takes routes and coarse checks, the service mesh takes identities and limits, the last mile takes the policies for each operation, and catalogues and auditors see who can do what across the enterprise.</desc>
+<defs><marker id="rha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker></defs>
+<rect width="1200" height="470" fill="#0a0c0f"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle"><text x="190" y="40" fill="#8d979f">OWNED BY THE SERVICE</text><text x="600" y="40" fill="#d9a272">BRIDGE</text><text x="1010" y="40" fill="#8d979f">KNOWN TO THE ENTERPRISE</text></g>
+<g fill="#101418" stroke="#9aa3ab" stroke-width="1.4"><rect x="40" y="70" width="300" height="100" rx="12"/><rect x="40" y="190" width="300" height="100" rx="12"/><rect x="40" y="310" width="300" height="100" rx="12"/></g>
+<g fill="#ffffff" font-family="Sora, sans-serif" font-size="15.5" font-weight="600"><text x="60" y="100">Orders</text><text x="60" y="220">Payments</text><text x="60" y="340">Catalogue</text></g>
+<g fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">
+<text x="60" y="126">operations · routes · schemas</text><text x="60" y="148">authorities · rate limits</text>
+<text x="60" y="246">operations · routes · schemas</text><text x="60" y="268">authorities · rate limits</text>
+<text x="60" y="366">operations · routes · schemas</text><text x="60" y="388">authorities · rate limits</text>
+</g>
+<g fill="none" stroke="#d08b54" stroke-width="1.6" marker-end="url(#rha)"><path d="M342 120C420 120 440 220 488 228"/><path d="M342 240H488"/><path d="M342 360C420 360 440 260 488 252"/></g>
+<text x="410" y="306" text-anchor="middle" fill="#d9a272" font-size="13.5">publish</text>
+<rect x="492" y="170" width="216" height="140" rx="14" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="600" y="222" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Service registry</text>
+<text x="600" y="250" text-anchor="middle" fill="#d9a272" font-size="14">every service’s definition</text>
+<text x="600" y="272" text-anchor="middle" fill="#d9a272" font-size="14">and its policies</text>
+<g fill="none" stroke="#d08b54" stroke-width="1.6" marker-end="url(#rha)"><path d="M710 220C760 210 780 110 836 104"/><path d="M710 232C770 232 790 196 836 196"/><path d="M710 248C770 248 790 286 836 286"/><path d="M710 260C760 270 780 370 836 378"/></g>
+<text x="770" y="330" text-anchor="middle" fill="#d9a272" font-size="13.5">read</text>
+<g fill="#101418" stroke="#9aa3ab" stroke-width="1.4"><rect x="840" y="74" width="320" height="62" rx="10"/><rect x="840" y="166" width="320" height="62" rx="10"/><rect x="840" y="256" width="320" height="62" rx="10"/><rect x="840" y="348" width="320" height="62" rx="10"/></g>
+<g fill="#e8ecef" font-size="15"><text x="860" y="100">API gateway</text><text x="860" y="192">Service mesh</text><text x="860" y="282">Last mile</text><text x="860" y="374">Catalogue and audit</text></g>
+<g fill="#8d979f" font-size="13.5"><text x="860" y="122">routes, coarse checks</text><text x="860" y="214">identities, limits</text><text x="860" y="304">each operation’s policies</text><text x="860" y="396">who can do what, everywhere</text></g>
+<text x="600" y="452" text-anchor="middle" fill="#8d979f" font-size="15">Each service owns its definition. Every checkpoint reads the same one, so nothing drifts.</text>
+</svg>
+</div><figcaption>Each service owns and publishes its definition. The gateway, the mesh, the last mile and the people who audit them all read the same one.</figcaption></figure></div>
+<div class="wrap"><div class="art">
+<div class="chen"><span class="k">In Chenile</span>In Chenile, a service declares its policy settings next to its code, as annotations. Any annotation that carries the <code>@ChenileAnnotation</code> meta-annotation, such as <code>@SecurityConfig</code> for the authorities an operation needs, is captured automatically into the service’s or the operation’s definition as name–value pairs, so a new kind of policy needs only a new annotation. Each deployable keeps these definitions in its local registry, where every interceptor can read them, and from Chenile 2.1.38 the shared <a href="https://chenile.org/concepts/09-registry-and-proxies/">service registry</a> publishes them too, as each service’s and each operation’s <code>policies</code>, alongside its operations, URLs, schemas and the mini-monolith it lives in. Proxies use the registry to route calls, and an OpenAPI document can be generated from it for every service. A service can stay private with <code>registerInServiceRegistry = false</code>.</div>
+
+<div class="prose">
+
+<h2>Doing the last mile properly</h2>
+<p>If the last mile is going to carry this much, it needs to be built for it. The usual tools, servlet filters and web-framework interceptors, fall short: they are tied to HTTP, keyed by URL rather than by operation, and see the request body only as a stream. Over the years I have settled on a short list of what a last-mile pipeline must do:</p>
+<ol class="steps">
+<li><strong>Key policies by service and operation,</strong> not by URL, so that the same rules apply however the operation is reached.</li>
+<li><strong>Carry the whole request in one object,</strong> an exchange holding headers, body, response and errors, which every step can read and enrich. This is the context object of the 2008 design.</li>
+<li><strong>Be independent of transport.</strong> HTTP calls, messages, scheduled triggers and in-process calls should all pass through the same chain.</li>
+<li><strong>Keep policies in configuration, not code.</strong> They live in a registry that can take on new kinds of policy without code changes.</li>
+<li><strong>Govern them from both ends.</strong> The company and the division set policies top-down; each service adds its own bottom-up.</li>
+<li><strong>Be able to reroute,</strong> sending a request to a different implementation of the same service.</li>
+<li><strong>Work on the client side too,</strong> so that a remote call can carry its own policies before it leaves.</li>
+<li><strong>Stay out of sight.</strong> The service should not know the policies are there.</li>
+</ol>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="lm1t lm1d" font-family="Josefin Sans, sans-serif">
+<title id="lm1t">The last-mile pipeline</title>
+<desc id="lm1d">Requests arrive over HTTP, as messages, from schedules or through in-process proxy calls. Each is turned into one exchange that carries the whole request. The exchange passes through a chain of interceptors, configured per service and operation: validate, authorise, resolve the tenant, choose the implementation and transform the payload. It then reaches the service, which contains only business logic, and the response travels back out through the same chain. If an interceptor such as authorise rejects the request, the chain stops there and the service never runs. The service knows nothing about the policies around it.</desc>
+<defs><marker id="lma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker><marker id="lmg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b747c"/></marker></defs>
+<rect width="1200" height="430" fill="#0a0c0f"/>
+<g fill="#101418" stroke="#6b747c" stroke-width="1.3"><rect x="30" y="70" width="140" height="40" rx="8"/><rect x="30" y="120" width="140" height="40" rx="8"/><rect x="30" y="170" width="140" height="40" rx="8"/><rect x="30" y="220" width="140" height="40" rx="8"/></g>
+<g fill="#e8ecef" font-size="14.5" text-anchor="middle"><text x="100" y="95">HTTP</text><text x="100" y="145">message</text><text x="100" y="195">schedule</text><text x="100" y="245">proxy call</text></g>
+<g fill="none" stroke="#6b747c" stroke-width="1.4"><path d="M172 90C200 90 205 160 232 160"/><path d="M172 140C200 140 205 160 232 160"/><path d="M172 190C200 190 205 165 232 165"/><path d="M172 240C200 240 205 165 232 165" marker-end="url(#lmg)"/></g>
+<rect x="236" y="130" width="120" height="64" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.5"/>
+<text x="296" y="158" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="15" font-weight="600">exchange</text>
+<text x="296" y="178" text-anchor="middle" fill="#8d979f" font-size="12.5">the whole request</text>
+<rect x="384" y="56" width="560" height="244" rx="14" fill="#140f0b" stroke="#5a3d22" stroke-width="1.4"/>
+<text x="664" y="84" text-anchor="middle" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="12.5" letter-spacing="1.5">INTERCEPTORS · CONFIGURED PER SERVICE AND OPERATION</text>
+<g fill="#2e2014" stroke="#d08b54" stroke-width="1.2"><rect x="402" y="132" width="96" height="60" rx="8"/><rect x="510" y="132" width="96" height="60" rx="8"/><rect x="618" y="132" width="96" height="60" rx="8"/><rect x="726" y="132" width="96" height="60" rx="8"/><rect x="834" y="132" width="96" height="60" rx="8"/></g>
+<g fill="#f2bf8a" font-size="14.5" text-anchor="middle"><text x="450" y="167">validate</text><text x="558" y="167">authorise</text><text x="666" y="167">tenant</text><text x="774" y="167">choose impl</text><text x="882" y="167">transform</text></g>
+<g stroke="#d08b54" stroke-width="1.4" marker-end="url(#lma)"><path d="M358 160H398"/><path d="M932 160H978"/></g>
+<rect x="982" y="122" width="190" height="80" rx="12" fill="#101418" stroke="#e8ecef" stroke-width="1.6"/>
+<text x="1077" y="156" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="16" font-weight="600">Service</text>
+<text x="1077" y="180" text-anchor="middle" fill="#8d979f" font-size="13.5">business logic only</text>
+<path d="M1077 204V268H296V198" fill="none" stroke="#6b747c" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#lmg)"/>
+<text x="664" y="288" text-anchor="middle" fill="#8d979f" font-size="13.5">the response travels back out through the same chain</text>
+<path d="M558 194V230H340" fill="none" stroke="#d08b54" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#lma)"/>
+<text x="566" y="222" fill="#d9a272" font-size="13.5">not allowed: rejected here, the service never runs</text>
+<g font-size="15" fill="#c4cbd1" text-anchor="middle">
+<text x="296" y="348">every entry point</text><text x="296" y="368">becomes one exchange</text>
+<text x="664" y="348">policies are configuration, set top-down</text><text x="664" y="368">by the company and bottom-up by the service</text>
+<text x="1077" y="348">it never knows the</text><text x="1077" y="368">policies are there</text>
+</g>
+<text x="600" y="414" text-anchor="middle" fill="#8d979f" font-size="15">One small chain of single-purpose commands, instead of a facade that does everything.</text>
+</svg>
+</div><figcaption>Every entry point becomes one exchange, which passes through a chain of small, single-purpose interceptors on its way to the service and back. A request that is not allowed is stopped early, and the service never runs.</figcaption></figure></div>
+<div class="wrap"><div class="art">
+<div class="chen"><span class="k">In Chenile</span>This is the core of Chenile. Every entry point, whether HTTP, a message, a schedule or a proxy call, becomes a <code>ChenileExchange</code> that runs through the same interceptor chain, built on Chenile’s small orchestration engine, <a href="https://chenile.org/concepts/10-owiz/">Owiz</a>, a direct descendant of the 2008 design. <a href="https://chenile.org/concepts/03-service-policies/">Service policies</a> are attached by configuration, per service and per operation, and the same abstraction can run in a gateway or in the last mile (see <a href="https://chenile.org/concepts/04-policy-placement/">where policies live</a>). <a href="https://chenile.org/concepts/14-trajectories/">Trajectories</a> choose an implementation per request.</div>
+
+<div class="prose">
+
+<h2>In summary</h2>
+<ol class="steps">
+<li><strong>A policy belongs where its knowledge lives.</strong> The gateway knows the request, the mesh knows the traffic, the last mile knows the business.</li>
+<li><strong>It also belongs where its changes hurt nobody else.</strong> Volatile and service-specific rules stay out of shared infrastructure, scoped to a deployable, a service or a single operation.</li>
+<li><strong>Authenticate at the edge, authorise at the last mile.</strong> The gateway is not the only way in.</li>
+<li><strong>Let each service own its policy definitions, and publish them to a registry</strong> so every checkpoint reads the same facts.</li>
+<li><strong>Build the last mile as a pipeline of small commands,</strong> keyed by operation, independent of transport, configured rather than coded.</li>
+</ol>
+<p>Which rule in your gateway changes most often, and how many teams have to wait when it does? I would love to hear.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading">Microsoft Azure Architecture Center — Gateway Offloading pattern</a></div><div class="why"><b>Why it fits:</b> what to offload to a gateway, and why business logic and service-specific rules should stay out of it.</div></li>
+<li id="r2"><div class="t"><a href="https://istio.io/latest/docs/concepts/traffic-management/">Istio — Traffic management</a></div><div class="why"><b>Why it fits:</b> retries, timeouts and circuit breaking configured in the mesh, without changing service code.</div></li>
+<li id="r3"><div class="t"><a href="https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern">Chain-of-responsibility pattern</a></div><div class="why"><b>Why it fits:</b> the design pattern behind a pipeline of small, single-purpose handlers around a request.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>Is your gateway carrying rules that belong to your services?</h3>
+<p>Our Architecture Assessment maps where your security, tenancy and other policies live today, what each one depends on and how often it changes, and where moving it would make releases faster and safer.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/deployment-is-not-a-release/">A deployment is not a release →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
