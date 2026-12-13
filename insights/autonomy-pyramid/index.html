@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The autonomy pyramid: what teams should own, and what they should share — Ajapro</title>
+<meta name="description" content="Autonomous teams move fast, but an enterprise still has to work as one system. The autonomy pyramid shows where team independence pays off and where it tips into chaos.">
+<link rel="canonical" href="https://ajapros.com/insights/autonomy-pyramid/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="The autonomy pyramid: what teams should own, and what they should share — Ajapro">
+<meta property="og:description" content="Autonomous teams move fast, but an enterprise still has to work as one system. The autonomy pyramid shows where team independence pays off and where it tips into chaos.">
+<meta property="og:url" content="https://ajapros.com/insights/autonomy-pyramid/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-autonomy-pyramid.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:#f2bf8a}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.topic{border:1px solid #20272e;background:#101418;border-radius:14px;padding:28px 28px 18px;display:flex;flex-direction:column}
+.topic .th{display:flex;gap:18px;align-items:flex-start}
+.topic .th svg{flex:0 0 64px;width:64px;height:64px}
+.topic .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272}
+.topic h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:6px 0 0;color:#fff}
+.topic .blurb{margin:14px 0 6px;color:#aeb7be;font-size:16px;line-height:1.6}
+.topic ul{list-style:none;margin:8px 0 0;padding:0}
+.topic li{border-top:1px solid #20272e}
+.topic li a{display:block;padding:16px 0;text-decoration:none}
+.topic li a:hover .at{color:#f2bf8a}
+.topic .at{display:block;color:#e8ecef;font-weight:600;font-size:17px;line-height:1.4}
+.topic .am{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:#8d979f}
+.topic .am .new{color:#d9a272;margin-left:8px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<div class="navdrop">
+<button class="navlink navtop" type="button" aria-expanded="false" aria-controls="offerings-menu">Offerings<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="navmenu" id="offerings-menu"><div class="inner">
+<a href="/assessment/"><span class="t">Architecture Assessment</span><span class="d">An independent review of your architecture, with a practical roadmap</span></a>
+<a href="/#rescue"><span class="t">Rescue &amp; Modernise</span><span class="d">Hands-on help when a platform is struggling or has to change shape</span></a>
+<a href="/#chenile"><span class="t">Build on Chenile</span><span class="d">Domain-driven, AI-ready platforms on our open-source framework</span></a>
+<a class="all" href="/#ways">All three ways to work with us →</a>
+</div></div>
+</div>
+<a class="navlink" href="/work/" >Our work</a>
+<a class="navlink" href="/insights/" aria-current="page" >Insights</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu"><a href="/insights/#modular-architecture">Insights · Modular architecture</a></p>
+<h1>The autonomy pyramid: what teams should own, and what they should share</h1>
+<p class="lead">Give teams independence where it makes them faster. Share what makes the enterprise one system.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>13 December 2026</span><span>10 min read</span><span>First published April 2024 on chenile.org, revised</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">Autonomy, and the two forces that pull against it</h2>
+<p>Microservices promised us autonomous teams. Each team knows its own domain, builds its own services, and the teams together assemble an ecosystem that does complex things with aplomb. In more than three decades of building software for companies of every size, I have seen that promise kept, and I have seen it go badly wrong. The difference is rarely the technology. It is how much autonomy a team is given, and over what.</p>
+<p>Decoupling is an agile mantra for good reason. Self-organising teams need real autonomy: they have to be able to run like small companies in their own right. Domain-driven design gives us the vocabulary for this. It divides a complex enterprise into <strong>bounded contexts</strong>, and it helps to think of every company, from a large enterprise to a startup, as a federation of small companies, one for each bounded context. Each publishes clear contracts that the others consume. A bounded context can even outgrow its parent: what began as Amazon's internal infrastructure became AWS, a platform the whole world uses. Autonomy is what makes that possible.</p>
+<p>But an enterprise is not a collection of unrelated companies. Two forces have to hold the federation together.</p>
+<p><strong>Cohesion.</strong> The bounded contexts must come together to do something larger than any of them. That needs published contracts, shared model objects and data transfer objects, so that one team can build on another's work.</p>
+<p><strong>Governance.</strong> A larger company wants the advantages of being larger: economies of scale, shared infrastructure, common architectural principles, and <strong>fungibility</strong>, the ability to move a person from one team to another without them having to learn a new world.</p>
+<p>So it is a balancing act, autonomy on one side and cohesion and governance on the other. The question is not whether teams should be autonomous, but over what.</p>
+<h2>The autonomy pyramid</h2>
+<p>The pyramid below is the answer I have arrived at. Each layer is something a team could own on its own. The lower layers are the foundation: without them a team cannot be productive at all. Every layer you climb makes the bounded context more independent, but it also makes the enterprise less cohesive and harder to govern. Climb too high and the pyramid tips into chaos and dissonance.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="ap1t ap1d" font-family="Josefin Sans, sans-serif">
+<title id="ap1t">The autonomy pyramid</title>
+<desc id="ap1d">A six-layer pyramid. From the base up: 1 Backlog, 2 Codebase, 3 Database, 4 Validation, 5 Deployment, 6 Architecture and tech stack. Each layer up gives a team more autonomy and the enterprise less cohesion and governance. Favour autonomy for layers 1 to 4, be selective about deployment, and standardise the tech stack.</desc>
+<defs>
+<marker id="apu" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker>
+<marker id="apd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa3ab"/></marker>
+<linearGradient id="apg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#22180f"/></linearGradient>
+</defs>
+<rect width="1200" height="640" fill="#0a0c0f"/>
+<!-- tiers: apex (560,60), base y=560, half-width 360 -->
+<g stroke-width="1.8">
+<polygon points="560,60 620,143.3 500,143.3" fill="#14181c" stroke="#6b747c" stroke-dasharray="5 4"/>
+<polygon points="500,143.3 620,143.3 680,226.7 440,226.7" fill="#161210" stroke="#d08b54" stroke-dasharray="7 5"/>
+<polygon points="440,226.7 680,226.7 740,310 380,310" fill="url(#apg)" stroke="#d08b54"/>
+<polygon points="380,310 740,310 800,393.3 320,393.3" fill="url(#apg)" stroke="#d08b54"/>
+<polygon points="320,393.3 800,393.3 860,476.7 260,476.7" fill="url(#apg)" stroke="#d08b54"/>
+<polygon points="260,476.7 860,476.7 920,560 200,560" fill="url(#apg)" stroke="#d08b54"/>
+</g>
+<g text-anchor="middle" font-family="Sora, sans-serif" font-weight="600">
+<text x="560" y="128" font-size="15" fill="#c4cbd1">6 · Stack</text>
+<text x="560" y="192" font-size="18" fill="#f2bf8a">5 · Deployment</text>
+<text x="560" y="275" font-size="19" fill="#ffffff">4 · Validation</text>
+<text x="560" y="358" font-size="19" fill="#ffffff">3 · Database</text>
+<text x="560" y="442" font-size="19" fill="#ffffff">2 · Codebase</text>
+<text x="560" y="525" font-size="19" fill="#ffffff">1 · Backlog</text>
+</g>
+<!-- leader lines and stances -->
+<g stroke="#4a535b" stroke-width="1.2"><path d="M600 110H930"/><path d="M660 190H930"/><path d="M720 270H930"/><path d="M780 353H930"/><path d="M840 436H930"/><path d="M900 520H930"/></g>
+<g fill="#d08b54"><circle cx="600" cy="110" r="3.5" fill="#9aa3ab"/><circle cx="660" cy="190" r="3.5"/><circle cx="720" cy="270" r="3.5"/><circle cx="780" cy="353" r="3.5"/><circle cx="840" cy="436" r="3.5"/><circle cx="900" cy="520" r="3.5"/></g>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.5" font-weight="700">
+<text x="942" y="106" fill="#c4cbd1">STANDARDISE</text>
+<text x="942" y="186" fill="#f2bf8a">BE SELECTIVE</text>
+<text x="942" y="266" fill="#d9a272">FAVOUR</text>
+<text x="942" y="349" fill="#d9a272">FAVOUR</text>
+<text x="942" y="432" fill="#d9a272">FAVOUR</text>
+<text x="942" y="516" fill="#d9a272">FAVOUR</text>
+</g>
+<g font-size="15" fill="#8d979f">
+<text x="942" y="127">One stack, shared blueprints</text>
+<text x="942" y="207">A few deployables, not one each</text>
+<text x="942" y="287">Test alone, early</text>
+<text x="942" y="370">Own writes, share reads</text>
+<text x="942" y="453">Own code, publish contracts</text>
+<text x="942" y="537">Own your priorities</text>
+</g>
+<!-- force arrows -->
+<path d="M70 560V82" stroke="#d08b54" stroke-width="2" marker-end="url(#apu)"/>
+<path d="M130 60V538" stroke="#9aa3ab" stroke-width="2" marker-end="url(#apd)"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle">
+<text transform="translate(56 320) rotate(-90)" fill="#d9a272">MORE TEAM AUTONOMY</text>
+<text transform="translate(152 300) rotate(90)" fill="#c4cbd1">MORE COHESION AND GOVERNANCE</text>
+</g>
+<!-- legend -->
+<g font-size="15" fill="#aeb7be">
+<rect x="200" y="594" width="22" height="16" rx="3" fill="url(#apg)" stroke="#d08b54" stroke-width="1.6"/><text x="232" y="607">Favour autonomy</text>
+<rect x="420" y="594" width="22" height="16" rx="3" fill="#161210" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="4 3"/><text x="452" y="607">Be selective</text>
+<rect x="600" y="594" width="22" height="16" rx="3" fill="#14181c" stroke="#6b747c" stroke-width="1.6" stroke-dasharray="4 3"/><text x="632" y="607">Standardise across the enterprise</text>
+</g>
+</svg>
+</div><figcaption>Favour autonomy at the base, be selective about deployment, and standardise the stack at the top.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>Here is what I recommend for each layer, and why.</p>
+
+<h2 id="backlog">1 · Backlog: favour autonomy</h2>
+<p>A healthy, independent backlog is the most basic form of autonomy. A team that cannot decide what to work on next is not autonomous in any useful sense; it is a resource pool. Each bounded context should own its priorities and be able to ship a feature without waiting in someone else's queue.</p>
+
+<h2 id="codebase">2 · Codebase: favour autonomy, publish the contract</h2>
+<p>Code must be modular and owned by its team. Yet it must expose the right interfaces for others to consume. The cleanest way I know to get both is to split every service into two modules: an <strong>API module</strong> that holds only the contract (the interface and its model objects), and an <strong>implementation module</strong> that holds everything else.</p>
+<p>If service 1 needs service 2, service 1's implementation depends on service 2's API module, and never on its implementation. That is the dependency inversion principle applied between teams, and it is enforced by the build: you simply cannot write code that leans on how another team built its service, because that code is not on your classpath. It also keeps testing independent, since service 1 can be tested against a mock of service 2's contract.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Every service is generated as a <code>-api</code> and a <code>-service</code> module by <a href="https://chenile.org/concepts/12-jgen/">JGen</a>, and consumers depend only on the API. Chenile calls this <a href="https://chenile.org/concepts/02-definition-vs-implementation/">separating the service definition from the implementation</a>.</div>
+
+<div class="prose">
+
+<h2 id="database">3 · Database: own the writes, share the reads</h2>
+<p>Each bounded context should own its schema and evolve it without asking permission. That works well for commands, which create, update and delete data inside one context. Queries are different. A screen often needs data from several contexts, and stitching it together service by service leads to the dreaded <strong>n+1 selects</strong>: one call for the list and one more for every row in it.</p>
+<p>The answer is to separate the two, as <a href="#r7">command and query responsibility segregation</a> (CQRS) suggests. Use a full object-relational mapper for commands, where the domain rules live, and a light mapping layer over views for queries, where the job is to read across contexts quickly. Each team still owns its writes; the enterprise gets read models that span them.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Commands use JPA through Spring repositories, and <a href="https://chenile.org/concepts/11-chenile-query/">Chenile Query</a> serves named, secured queries from MyBatis views, without needing the domain model objects at all.</div>
+
+<div class="prose">
+
+<h2 id="validation">4 · Validation: favour autonomy, and test early</h2>
+<p>A team must be able to prove its code works without waiting for other teams. If every test needs four other teams' services deployed and healthy, testing becomes fragile, slow and political, and it gets pushed to the end where it is most expensive.</p>
+<p>Two things make independent validation real. First, test the whole service as its callers see it, over HTTP with every policy in the pipeline, not just a few beans in isolation. Second, write the tests in the language of the business, with <a href="#r8">behaviour-driven development</a>, so that analysts can read them and agree that they describe the right behaviour. Consumer-driven contracts add a third: they stop every consumer from keeping its own, slightly different mock of the same service.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Generated services come with a Cucumber and Spring MVC harness, an in-memory database and Liquibase, and the same Gherkin scenarios <a href="https://chenile.org/concepts/06-bdd-testing/">run in-process and against a deployed system</a>.</div>
+
+<div class="prose">
+
+<h2 id="deployment">5 · Deployment: be selective</h2>
+<p>Deployment autonomy is the most overhyped layer of the pyramid. One deployable per service sounds like independence, but it multiplies infrastructure, pipelines, dashboards and on-call rotations, and every extra network hop is another thing to fail. For most companies, and for many large enterprises too, the scale that justifies it never arrives.</p>
+<p>The alternative is to keep services as separate modules but package several of them together into a few deployables, a <strong>modular monolith</strong> (or modulith). Shopify famously chose this path for its enormous Rails codebase, keeping one deployable but enforcing <a href="#r5">boundaries between components</a>. And when Amazon's Prime Video team <a href="#r6">consolidated a distributed monitoring service</a> into a single process, it cut that service's infrastructure cost by more than 90%. (Some, Adrian Cockcroft among them, argued this was sensible refactoring rather than a return to the monolith. That is rather the point: the deployment shape should follow the need, not the fashion.)</p>
+<p>The trick that makes this safe is to <strong>separate development from deployment</strong>. A developer writes against another service's contract and never assumes where that service runs. Whether the two end up in the same process or in different deployables is decided later, by people looking at scale and cost, and it can change without touching the business code.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="dd1t dd1d" font-family="Josefin Sans, sans-serif">
+<title id="dd1t">Develop against contracts, decide deployment later</title>
+<desc id="dd1d">Left: at compile time, service1-service depends only on service2-api, never on service2's implementation. Middle: option A deploys both services in one deployable, and the call stays inside one process. Right: option B deploys them separately, and the same call goes over the network through a proxy and a registry. The business code is the same in both options.</desc>
+<defs><marker id="dda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker></defs>
+<rect width="1200" height="470" fill="#0a0c0f"/>
+<g fill="#101418" stroke="#20272e" stroke-width="1.5"><rect x="30" y="40" width="360" height="370" rx="12"/><rect x="420" y="40" width="360" height="370" rx="12" stroke="#5a3d22"/><rect x="810" y="40" width="360" height="370" rx="12"/></g>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle">
+<text x="210" y="76" fill="#8d979f">COMPILE TIME</text>
+<text x="600" y="76" fill="#d9a272">OPTION A · ONE DEPLOYABLE</text>
+<text x="990" y="76" fill="#8d979f">OPTION B · SEPARATE DEPLOYABLES</text>
+</g>
+<!-- compile time -->
+<g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+<rect x="80" y="120" width="260" height="64" rx="8" fill="#0a0c0f" stroke="#9aa3ab" stroke-width="1.6"/><text x="210" y="158" fill="#e8ecef">service1-service</text>
+<rect x="80" y="280" width="260" height="64" rx="8" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="210" y="318" fill="#ffffff">service2-api</text>
+<rect x="80" y="362" width="260" height="30" rx="6" fill="none" stroke="#4a535b" stroke-dasharray="4 4"/><text x="210" y="382" fill="#6b747c" font-size="13">service2-service (invisible)</text>
+</g>
+<path d="M210 188V274" stroke="#d08b54" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#dda)"/>
+<text x="224" y="236" fill="#aeb7be" font-size="15">depends only on</text>
+<!-- option A -->
+<rect x="460" y="104" width="280" height="282" rx="10" fill="none" stroke="#4a535b" stroke-dasharray="6 5"/>
+<text x="600" y="128" text-anchor="middle" fill="#8d979f" font-size="14">one process</text>
+<g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+<rect x="495" y="146" width="210" height="58" rx="8" fill="#0a0c0f" stroke="#9aa3ab" stroke-width="1.6"/><text x="600" y="181" fill="#e8ecef">service1</text>
+<rect x="495" y="300" width="210" height="58" rx="8" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="600" y="335" fill="#ffffff">service2</text>
+</g>
+<path d="M600 208V294" stroke="#d08b54" stroke-width="2" marker-end="url(#dda)"/>
+<text x="614" y="250" fill="#f2bf8a" font-size="15">in-process call</text>
+<text x="614" y="270" fill="#8d979f" font-size="13">no network hop</text>
+<!-- option B -->
+<g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+<rect x="860" y="112" width="260" height="70" rx="8" fill="#0a0c0f" stroke="#9aa3ab" stroke-width="1.6"/><text x="990" y="143" fill="#e8ecef">deployable 1</text><text x="990" y="166" fill="#8d979f" font-size="14">service1 + proxy</text>
+<rect x="860" y="300" width="260" height="70" rx="8" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="990" y="331" fill="#ffffff">deployable 2</text><text x="990" y="354" fill="#d9a272" font-size="14">service2</text>
+<rect x="920" y="223" width="140" height="34" rx="17" fill="#0a0c0f" stroke="#d08b54" stroke-width="1.4"/><text x="990" y="245" fill="#f2bf8a" font-size="13">HTTP · registry</text>
+</g>
+<path d="M990 186V219" stroke="#d08b54" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#dda)"/><path d="M990 261V294" stroke="#d08b54" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#dda)"/>
+<text x="600" y="446" text-anchor="middle" fill="#aeb7be" font-size="17">Same contract, same business code: only the deployment decision changes.</text>
+</svg>
+</div><figcaption>Write against the contract. Deploy the two services together or apart; the business code does not change.</figcaption></figure></div>
+<div class="wrap"><div class="art">
+<div class="chen"><span class="k">In Chenile</span>A Chenile <em>mini-monolith</em> is a deployable that simply lists the service modules it hosts. Callers use a proxy built from the service contract, and the <a href="https://chenile.org/concepts/09-registry-and-proxies/">service registry</a> decides at run time whether the call stays in the process or goes over HTTP.</div>
+
+<div class="prose">
+
+<h2 id="stack">6 · Architecture and tech stack: standardise</h2>
+<p>At the top of the pyramid, autonomy does more harm than good. Every team choosing its own language, framework and patterns feels liberating for a year. Then the enterprise is left with a zoo it cannot staff, upgrade or secure, and with no way to share a library or move an engineer between teams. Divergence raises complexity and destroys reuse.</p>
+<p>That does not mean freezing technology. Experimentation is healthy, but it should be done deliberately, by an architecture group whose job is to turn a successful experiment into a <strong>blueprint</strong> the whole company can adopt. A small set of stacks, common patterns and consistent naming also makes it possible to write tools that understand every service, which is where much of the reuse comes from.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Versions are set once, in a shared parent POM that every service inherits, and new services are generated from <a href="https://chenile.org/concepts/15-blueprints/">blueprints</a> so they start out consistent.</div>
+
+<div class="prose">
+
+<h2>Functional teams and horizontal teams</h2>
+<p>One more distinction keeps the pyramid stable. Business functionality, such as orders or user management, belongs to the bounded contexts. But concerns that cut across every service, such as security, auditing, logging and multi-tenancy, belong to horizontal teams. If each functional team implements these for itself, you get a dozen slightly different versions of each and governance by code review. It is far better when the horizontal teams provide them once, as policies applied around every service, so the functional teams can stay focused on their domain.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Cross-cutting concerns are <a href="https://chenile.org/concepts/03-service-policies/">service policies</a>, configured as interceptors in one pipeline that every request goes through, so business code stays free of them.</div>
+
+<div class="prose">
+
+<h2>In summary</h2>
+<ol class="steps">
+<li><strong>Favour autonomy over the backlog, the code, the data a team writes, and its tests.</strong> These make teams fast without pulling the enterprise apart.</li>
+<li><strong>Be selective about deployment.</strong> Keep services modular, deploy them in a few sensible groups, and keep the decision separate from the code.</li>
+<li><strong>Standardise the stack and the cross-cutting concerns.</strong> This is what lets a federation of teams behave like one company.</li>
+</ol>
+<p>The pyramid is a conversation starter more than a rule. Where does your organisation sit on it today, and which layer is hurting the most? I would love to hear.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://www.domainlanguage.com/ddd/">Eric Evans (2003) — Domain-Driven Design: Tackling Complexity in the Heart of Software</a></div><div class="why"><b>Why it fits:</b> the source of bounded contexts, the units of autonomy that the pyramid is about.</div></li>
+<li id="r2"><div class="t"><a href="https://www.melconway.com/Home/Committees_Paper.html">Melvin E. Conway (1968) — How Do Committees Invent?</a></div><div class="why"><b>Why it fits:</b> systems mirror the communication structure of the organisations that build them, so how you grant team autonomy shapes the architecture you get.</div></li>
+<li id="r3"><div class="t"><a href="https://teamtopologies.com/book">Matthew Skelton and Manuel Pais (2019) — Team Topologies</a></div><div class="why"><b>Why it fits:</b> stream-aligned teams supported by platform teams, a close cousin of functional teams supported by horizontal ones.</div></li>
+<li id="r4"><div class="t"><a href="https://martinfowler.com/bliki/MonolithFirst.html">Martin Fowler (2015) — MonolithFirst</a></div><div class="why"><b>Why it fits:</b> most successful microservice systems started as a monolith that grew too big, which argues for keeping deployment simple until scale demands otherwise.</div></li>
+<li id="r5"><div class="t"><a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity">Kirsten Westeinde (2019) — Deconstructing the Monolith, Shopify Engineering</a></div><div class="why"><b>Why it fits:</b> a very large codebase kept as one deployable, with enforced boundaries between components: modular code, selective deployment.</div></li>
+<li id="r6"><div class="t"><a href="https://www.infoq.com/news/2023/05/prime-ec2-ecs-saves-costs/">InfoQ (2023) — Prime Video Switched from Serverless to EC2 and ECS to Save Costs</a></div><div class="why"><b>Why it fits:</b> consolidating a distributed service into one process cut its infrastructure cost by about 90%.</div></li>
+<li id="r7"><div class="t"><a href="https://martinfowler.com/bliki/CQRS.html">Martin Fowler (2011) — CQRS</a></div><div class="why"><b>Why it fits:</b> separating the command model from the query model, behind the database layer of the pyramid.</div></li>
+<li id="r8"><div class="t"><a href="https://dannorth.net/introducing-bdd/">Dan North (2006) — Introducing BDD</a></div><div class="why"><b>Why it fits:</b> tests written as behaviour that business people can read, the basis of independent validation.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>Teams moving fast, but drifting apart?</h3>
+<p>Our Architecture Assessment looks at where your teams sit on the pyramid, what that is costing you, and a practical path to the right balance of autonomy and governance.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/event-design/">The eightfold path of events →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
