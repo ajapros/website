@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customise per tenant without forking the code — Ajapro</title>
+<meta name="description" content="Every SaaS product meets its second customer. How to give each tenant its own values, behaviour and data while keeping one base product that never names a tenant.">
+<link rel="canonical" href="https://ajapros.com/insights/customise-per-tenant/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Customise per tenant without forking the code — Ajapro">
+<meta property="og:description" content="Every SaaS product meets its second customer. How to give each tenant its own values, behaviour and data while keeping one base product that never names a tenant.">
+<meta property="og:url" content="https://ajapros.com/insights/customise-per-tenant/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-customise-per-tenant.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art h3{margin:36px 0 12px;font-family:Sora,sans-serif;font-size:21px;color:#fff}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.art pre.req{background:#101418;border:1px solid #20272e;border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.75;color:#e8ecef;margin:20px 0 24px}
+.art pre.req .v{color:#f2bf8a;font-weight:700}.art pre.req .c{color:#8d979f}.art pre.req .x{color:#9aa3ab;text-decoration:line-through}
+.ofa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.ofa-bar .sp{flex:1}
+.ofa-bar button{font:600 14px "Josefin Sans",sans-serif;color:#e8ecef;background:#101418;border:1px solid #2a3138;border-radius:8px;padding:9px 16px;cursor:pointer}
+.ofa-bar button[aria-pressed="true"]{border-color:#d08b54;color:#f2bf8a;background:#1a1410}
+.ofa-bar button.pri{background:#d08b54;border-color:#d08b54;color:#120d09}
+.ofa-bar button:hover{border-color:#d08b54}
+.ofa-step{min-height:3.2em;margin:14px 4px 4px;color:#e8ecef;font-size:16.5px;line-height:1.55}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:#f2bf8a}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.topic{border:1px solid #20272e;background:#101418;border-radius:14px;padding:28px 28px 18px;display:flex;flex-direction:column}
+.topic .th{display:flex;gap:18px;align-items:flex-start}
+.topic .th svg{flex:0 0 64px;width:64px;height:64px}
+.topic .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272}
+.topic h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:6px 0 0;color:#fff}
+.topic .blurb{margin:14px 0 6px;color:#aeb7be;font-size:16px;line-height:1.6}
+.topic ul{list-style:none;margin:8px 0 0;padding:0}
+.topic li{border-top:1px solid #20272e}
+.topic li a{display:block;padding:16px 0;text-decoration:none}
+.topic li a:hover .at{color:#f2bf8a}
+.topic .at{display:block;color:#e8ecef;font-weight:600;font-size:17px;line-height:1.4}
+.topic .am{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:#8d979f}
+.topic .am .new{color:#d9a272;margin-left:8px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<div class="navdrop">
+<button class="navlink navtop" type="button" aria-expanded="false" aria-controls="offerings-menu">Offerings<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="navmenu" id="offerings-menu"><div class="inner">
+<a href="/assessment/"><span class="t">Architecture Assessment</span><span class="d">An independent review of your architecture, with a practical roadmap</span></a>
+<a href="/#rescue"><span class="t">Rescue &amp; Modernise</span><span class="d">Hands-on help when a platform is struggling or has to change shape</span></a>
+<a href="/#chenile"><span class="t">Build on Chenile</span><span class="d">Domain-driven, AI-ready platforms on our open-source framework</span></a>
+<a class="all" href="/#ways">All three ways to work with us →</a>
+</div></div>
+</div>
+<a class="navlink" href="/work/" >Our work</a>
+<a class="navlink" href="/insights/" aria-current="page" >Insights</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu"><a href="/insights/#governance">Insights · Governance</a></p>
+<h1>Customise per tenant without forking the code</h1>
+<p class="lead">Every SaaS product meets its second customer. What you do with that customer’s first special request decides whether you still have one product two years later.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>14 December 2026</span><span>10 min read</span><span>Revisits a piece first published 2009 on itmusings.com</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">The second customer</h2>
+<p>Picture a team that has just signed its second large customer. The product works, and the customer likes it, but wants three things to be different: a higher discount cap, an extra approval on large returns, and one more field on every order. The go-live date is next month.</p>
+<p>There are two quick ways to say yes. One is a branch: copy <code>main</code> to <code>acme-main</code> and change what Acme wants. The other is a condition: <code>if (tenant.equals("acme"))</code>, wherever Acme is different. Both work on the first day. By the fifth customer, the branches have become five products, each tested, patched and deployed on its own, and drifting further apart every month. The conditions have become a matrix of customer names spread through the code, which nobody can read and nobody dares to delete, because nobody knows which customer still depends on which line.</p>
+<p>Neither is a sin on day one. Both are a tax that grows with every customer you win, which is exactly the wrong way round for a SaaS business.</p>
+
+<h2>Where I started, in 2009</h2>
+<p>In 2009 I <a href="#r5">wrote about one corner of this problem</a>: dynamic database columns. The example was a product that managed student profiles for schools. School A wanted to record each student’s hobbies; school B wanted their favourite colour. I described the two usual answers: add a few spare columns to the table, which mean different things for different schools, or keep the extra values as name–value rows in an extension table and use a view to put them back into columns for reporting.</p>
+<p>A reader, Gaurav Malhotra, pointed out in the comments that storage was the easy part. The hard part was the code: the screens and the processing wanted to treat those extra fields as if they were part of the student, and they needed validating too. I replied that a router could pick a different subclass for each school, with a base class that handled only what every school shared.</p>
+<p>Reading it again, the columns are not what matters. The shape of the answer is: <strong>the base stays the same for everyone, the variation lives beside it, and something at run time chooses which variation applies.</strong> That is the <a href="#r1">open–closed principle</a>, applied to a whole product rather than a class. The product is open for extension by each tenant, and closed for modification on any tenant’s behalf.</p>
+
+<h2>Base closed, tenant code beside it</h2>
+<p>In practice that comes down to four rules:</p>
+<ol class="steps">
+<li><strong>The base never names a tenant.</strong> Search the main code for your customers’ names. Every hit is a customisation in the wrong place.</li>
+<li><strong>Each tenant’s customisation lives in its own module</strong> or configuration folder, which depends only on the base. The base never depends on it.</li>
+<li><strong>Customisations are found at run time,</strong> by name or by convention. The base has no compile-time list of tenants or their variants.</li>
+<li><strong>There is always a default.</strong> Delete a tenant’s module and that tenant gets the standard product, with nothing else to change.</li>
+</ol>
+<p>The fourth rule is the test I find most useful. If removing a customer’s customisation means a code review across the whole product, the customisation was not beside the base; it was inside it.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="fvt fvd" font-family="Josefin Sans, sans-serif">
+<title id="fvt">A fork per customer, or one base with tenant modules</title>
+<desc id="fvd">Two ways to serve several customers. Left, a fork per customer: the main line splits into acme, globex and initech branches, which drift apart; the same security fix has to be applied four times, and each fork is a separate product to test and deploy. Right, one base with tenant modules: a single base product, closed for modification, with an acme module, a globex module and per-tenant configuration plugged in beside it. Each module depends only on the base. Delete a module and that customisation disappears; the base never names a tenant.</desc>
+<rect width="1200" height="470" fill="#0a0c0f"/>
+<rect x="24" y="24" width="560" height="422" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="304" y="62" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">A FORK PER CUSTOMER</text>
+<rect x="616" y="24" width="560" height="422" rx="12" fill="#2e2014" stroke="#d08b54" stroke-width="1.5" opacity="0.55"/>
+<text x="896" y="62" text-anchor="middle" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">ONE BASE, TENANT MODULES</text>
+<path d="M64 140H544" stroke="#9aa3ab" stroke-width="3"/>
+<text x="64" y="126" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="14">main</text>
+<path d="M150 140C180 140 180 205 210 205H544" stroke="#4a535b" stroke-width="2.4" fill="none"/>
+<text x="214" y="193" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">acme</text>
+<path d="M240 140C270 140 270 265 300 265H544" stroke="#4a535b" stroke-width="2.4" fill="none"/>
+<text x="304" y="253" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">globex</text>
+<path d="M330 140C360 140 360 325 390 325H544" stroke="#4a535b" stroke-width="2.4" fill="none"/>
+<text x="394" y="313" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">initech</text>
+<circle cx="470" cy="140" r="7" fill="#0a0c0f" stroke="#d08b54" stroke-width="2"/>
+<circle cx="470" cy="205" r="7" fill="#0a0c0f" stroke="#d08b54" stroke-width="2"/>
+<circle cx="470" cy="265" r="7" fill="#0a0c0f" stroke="#d08b54" stroke-width="2"/>
+<circle cx="470" cy="325" r="7" fill="#0a0c0f" stroke="#d08b54" stroke-width="2"/>
+<text x="470" y="372" text-anchor="middle" fill="#d9a272" font-size="14">the same security fix, four times</text>
+<text x="304" y="410" text-anchor="middle" fill="#9aa3ab" font-size="15">Four products to test, patch and deploy,</text>
+<text x="304" y="430" text-anchor="middle" fill="#9aa3ab" font-size="15">and they drift further apart every month.</text>
+<rect x="666" y="98" width="460" height="80" rx="12" fill="#101418" stroke="#9aa3ab" stroke-width="1.5"/>
+<text x="896" y="132" text-anchor="middle" fill="#fff" font-size="19" font-weight="600">Base product</text>
+<text x="896" y="158" text-anchor="middle" fill="#9aa3ab" font-size="14">closed for modification · names no tenant</text>
+<path d="M738 178V228" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="666" y="228" width="144" height="84" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.5"/>
+<text x="738" y="262" text-anchor="middle" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">acme</text>
+<text x="738" y="288" text-anchor="middle" fill="#c4cbd1" font-size="13.5">module + config</text>
+<path d="M896 178V228" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="824" y="228" width="144" height="84" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.5"/>
+<text x="896" y="262" text-anchor="middle" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">globex</text>
+<text x="896" y="288" text-anchor="middle" fill="#c4cbd1" font-size="13.5">config only</text>
+<path d="M1054 178V228" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="982" y="228" width="144" height="84" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.5"/>
+<text x="1054" y="262" text-anchor="middle" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">initech</text>
+<text x="1054" y="288" text-anchor="middle" fill="#c4cbd1" font-size="13.5">module + config</text>
+<text x="896" y="206" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12.5">depends on</text>
+<text x="896" y="356" text-anchor="middle" fill="#e8ecef" font-size="15">Each module depends only on the base, and is found at run time.</text>
+<text x="896" y="382" text-anchor="middle" fill="#e8ecef" font-size="15">Delete a module and that customisation disappears.</text>
+<text x="896" y="420" text-anchor="middle" fill="#f2bf8a" font-size="15.5" font-weight="600">One product to test, patch and deploy.</text>
+</svg>
+</div><figcaption>A fork per customer multiplies the product. Tenant modules beside one base keep it single.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2>Four things that vary</h2>
+<p>Almost every request for a tenant-specific change is one of four kinds: a different value, different behaviour, different data, or different isolation. They are listed from the cheapest to the most expensive, and the cheapest answer is usually the right one.</p>
+
+<h3>Values: configuration first</h3>
+<p>Most customisations are values: a limit, a rate, a flag, a template, a threshold. Acme’s higher discount cap is a number, not a code change. Keep one configuration for the base, and let each tenant hold a small file with only what it changes. Layers are applied in order and deep-merged, so the result for a request is the base with the tenant’s differences on top.</p>
+<p>The same layering lets you try a change on part of the traffic before it becomes the default. Put a variant, say <code>pricing-v2</code>, in a layer of its own, map one tenant to it while it evaluates the new pricing, and either fold it into the base or delete it afterwards. Pete Hodgson’s <a href="#r4">feature toggles</a> article is the best map I know of the different jobs such switches do, and of the clean-up they need.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="tlt tld" font-family="Josefin Sans, sans-serif">
+<title id="tlt">Configuration layered by tenant and trajectory</title>
+<desc id="tld">Four configuration files for a pricing module, applied lowest to highest and deep-merged. The base file sets currency INR, a discount cap of 10 percent and one approval. The acme tenant file changes only the discount cap, to 15. The pricing-v2 trajectory file changes only approvals, to 2. The acme plus pricing-v2 file adds free shipping. For a request from acme on pricing-v2, the merged result is currency INR, discount cap 15, two approvals and free shipping. Each file holds only what it changes.</desc>
+<rect width="1200" height="470" fill="#0a0c0f"/>
+<rect x="40" y="34" width="640" height="126" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="62" y="66" fill="#9aa3ab" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">pricing.json</text>
+<text x="658" y="66" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">BASE, FOR EVERYONE</text>
+<text x="84" y="94" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"currency": "INR",</text>
+<text x="84" y="118" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"discountCap": 10,</text>
+<text x="84" y="142" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"approvals": 1</text>
+<rect x="40" y="174" width="640" height="82" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="62" y="206" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">acme/pricing.json</text>
+<text x="658" y="206" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">TENANT</text>
+<text x="84" y="234" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"discountCap": 15</text>
+<rect x="40" y="270" width="640" height="82" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="62" y="302" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">pricing-v2/pricing.json</text>
+<text x="658" y="302" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">TRAJECTORY</text>
+<text x="84" y="330" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"approvals": 2</text>
+<rect x="40" y="366" width="640" height="82" rx="12" fill="#2e2014" stroke="#d08b54" stroke-width="1.5" opacity="0.6"/>
+<text x="62" y="398" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">acme/pricing-v2/pricing.json</text>
+<text x="658" y="398" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">TENANT + TRAJECTORY</text>
+<text x="84" y="426" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="14.5">"freeShipping": true</text>
+<path d="M700 240H770" stroke="#d08b54" stroke-width="2"/><path d="M770 240l-10-6v12z" fill="#d08b54"/>
+<text x="735" y="226" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">merge</text>
+<rect x="790" y="128" width="370" height="224" rx="12" fill="#2e2014" stroke="#d08b54" stroke-width="1.5" opacity="0.75"/>
+<text x="975" y="164" text-anchor="middle" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">ACME ON PRICING-V2</text>
+<text x="814" y="206" fill="#fff" font-family="JetBrains Mono, monospace" font-size="15">"currency": "INR",</text>
+<text x="1140" y="206" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">base</text>
+<text x="814" y="238" fill="#fff" font-family="JetBrains Mono, monospace" font-size="15">"discountCap": 15,</text>
+<text x="1140" y="238" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">acme</text>
+<text x="814" y="270" fill="#fff" font-family="JetBrains Mono, monospace" font-size="15">"approvals": 2,</text>
+<text x="1140" y="270" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">pricing-v2</text>
+<text x="814" y="302" fill="#fff" font-family="JetBrains Mono, monospace" font-size="15">"freeShipping": true</text>
+<text x="1140" y="302" text-anchor="end" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">acme + v2</text>
+<text x="975" y="404" text-anchor="middle" fill="#e8ecef" font-size="15">Later layers win.</text>
+<text x="975" y="428" text-anchor="middle" fill="#e8ecef" font-size="15">Each file holds only what it changes.</text>
+</svg>
+</div><figcaption>One module’s configuration, four layers. Acme’s file holds one value; the experiment’s file holds another.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h3>Behaviour: swap the component, not the branch</h3>
+<p>Sometimes the logic really is different. Acme wants an extra approval on returns over a threshold, and that is not a number. The answer is the classic strategy, with one condition: the base calls a <em>named</em> component, and looks for a tenant’s version of it before falling back to the default. The base never needs a factory that lists the tenants. Acme’s module simply provides a component with the expected name, and Globex, which provides nothing, gets the standard behaviour.</p>
+<p>When a tenant’s difference is not one step but a sequence of them, swap the whole sequence rather than wrapping every step in its own choice. Either way, the tenant’s code sits in the tenant’s module, and the base reads the same for everyone.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="brt brd" font-family="Josefin Sans, sans-serif">
+<title id="brt">One workflow, a different action per tenant</title>
+<desc id="brd">Two requests to approve a return, through the same URL and the same states XML. For tenant acme, the resolver tries a bean named acmeReturnsApproveAction first, finds it in the acme module, and runs it. For tenant globex, it tries globexReturnsApproveAction, finds no such bean, and falls back to the default returnsApproveAction. The tenant comes from the x-chenile-tenant-id header.</desc>
+<rect width="1200" height="440" fill="#0a0c0f"/>
+<text x="40" y="48" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">PATCH /returns/42/approve</text>
+<text x="1160" y="48" text-anchor="end" fill="#8d979f" font-size="14">same URL · same states XML</text>
+<rect x="40" y="84" width="1120" height="140" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="64" y="124" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13">x-chenile-tenant-id</text>
+<text x="64" y="154" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">acme</text>
+<path d="M250 148H300" stroke="#4a535b" stroke-width="2"/><path d="M300 148l-9-5v10z" fill="#4a535b"/>
+<rect x="310" y="112" width="370" height="72" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.5"/>
+<text x="330" y="142" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">tries first</text>
+<text x="330" y="168" fill="#fff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">acmeReturnsApproveAction</text>
+<text x="495" y="206" text-anchor="middle" fill="#d9a272" font-size="13.5">found in the acme module</text>
+<path d="M690 148H740" stroke="#4a535b" stroke-width="2"/><path d="M740 148l-9-5v10z" fill="#4a535b"/>
+<rect x="750" y="112" width="390" height="72" rx="10" fill="#0a0c0f" stroke="#20272e" stroke-width="1.5"/>
+<text x="770" y="142" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">then the default</text>
+<text x="770" y="168" fill="#6b747c" font-family="JetBrains Mono, monospace" font-size="15">returnsApproveAction</text>
+<text x="945" y="206" text-anchor="middle" fill="#6b747c" font-size="13.5">not needed</text>
+<rect x="40" y="242" width="1120" height="140" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<text x="64" y="282" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13">x-chenile-tenant-id</text>
+<text x="64" y="312" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">globex</text>
+<path d="M250 306H300" stroke="#4a535b" stroke-width="2"/><path d="M300 306l-9-5v10z" fill="#4a535b"/>
+<rect x="310" y="270" width="370" height="72" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="330" y="300" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">tries first</text>
+<text x="330" y="326" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="15">globexReturnsApproveAction</text>
+<text x="495" y="364" text-anchor="middle" fill="#8d979f" font-size="13.5">no such bean</text>
+<path d="M690 306H740" stroke="#4a535b" stroke-width="2"/><path d="M740 306l-9-5v10z" fill="#4a535b"/>
+<rect x="750" y="270" width="390" height="72" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.5"/>
+<text x="770" y="300" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12">then the default</text>
+<text x="770" y="326" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">returnsApproveAction</text>
+<text x="945" y="364" text-anchor="middle" fill="#c4cbd1" font-size="13.5">runs</text>
+<text x="600" y="426" text-anchor="middle" fill="#e8ecef" font-size="15.5">The base names no tenant. Add a bean to customise; delete it to go back to the default.</text>
+</svg>
+</div><figcaption>Same URL, same workflow definition. The tenant decides which component runs, and the default is always there.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h3>Data: the dynamic columns, again</h3>
+<p>Storage has become much easier since 2009. Most relational databases can now keep a JSON document in a column and index into it, so the name–value extension table is rarely needed. The 2009 options and their costs are compared carefully in a <a href="#r3">SIGMOD paper</a> from the same year, if you need to choose between them for a large shared database.</p>
+<p>Gaurav’s harder problems have not gone away. An extra field needs a type, a validation rule, a place on the screen and a column in the reports. So treat tenant fields as metadata the tenant owns: declared in the tenant’s configuration, validated against that declaration, and shown by screens that render whatever is declared. The moment the base code reads <code>extensions.get("hobbies")</code> by name, the tenant has leaked back into the base.</p>
+
+<h3>Isolation: where each tenant’s data lives</h3>
+<p>Isolation is a separate question from customisation, and it is worth keeping it separate. Shared tables with a tenant column, a schema per tenant and a database per tenant differ in cost, in how well one tenant is protected from another, and in how easily one tenant’s data can be moved or deleted. Microsoft’s guide to <a href="#r2">tenancy models</a> sets out the trade-offs well. Choose by isolation and by noise, not by how different a tenant’s features are, and route each request to the right store from its tenant, so that the business code never has to ask.</p>
+
+<h2>When a separate deployment is the honest answer</h2>
+<p>Some tenants should run on their own. A tenant whose load would starve everyone else, one whose data must stay in its own country, or one that insists on its own cloud account needs its own deployment. That is fine. A separate deployment is not a fork, as long as it is built from the same code and the same tenant modules as everyone else’s. Microsoft’s guidance makes the same point: avoid permanent product forks, and use a common codebase wherever possible.</p>
+<p>And if a customer wants so much changed that the base is mostly overridden, be honest about it. That is a different product, and it deserves to be planned as one, rather than grown one condition at a time.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>In Chenile, the tenant is read once from the <code>x-chenile-tenant-id</code> header into the request context, and everything else routes from there. <a href="https://chenile.org/concepts/08-configuration-management/">cconfig</a> layers each module’s configuration as base, tenant, trajectory, then tenant and trajectory. A workflow’s action resolver, given the tenant as an extra prefix, looks for <code>acmeReturnsApproveAction</code> before <code>returnsApproveAction</code>, so the states XML never changes. A <code>ServiceSelector</code> can choose a service’s implementation per request, and <a href="https://chenile.org/concepts/14-trajectories/">trajectories</a> let a tenant try a variant without a branch. <code>multi-datasource-utils</code> sends each tenant’s writes to its own database. <a href="https://chenile.org/concepts/13-multi-tenant-saas/">Multi-tenant SaaS, the Chenile way</a> walks through all of them.</div>
+
+<div class="prose">
+
+<h2>In summary</h2>
+<ol class="steps">
+<li><strong>Forks and tenant conditions are both taxes</strong> that grow with every customer.</li>
+<li><strong>Keep the base closed and put tenant code beside it:</strong> the base names no tenant, each tenant’s customisation is a module found at run time, and there is always a default.</li>
+<li><strong>Reach for configuration first.</strong> Most customisations are values, layered per tenant.</li>
+<li><strong>Swap named components for different behaviour,</strong> and whole sequences when the difference is a sequence.</li>
+<li><strong>Treat tenant fields as declared metadata,</strong> not as names the base code knows.</li>
+<li><strong>Decide isolation separately,</strong> by protection and noise, and deploy separately when you must, from the same code.</li>
+</ol>
+<p>How many of your customers’ names appear in your main branch? A search would tell you in a second. I would love to hear the number.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle">Open–closed principle</a></div><div class="why"><b>Why it fits:</b> open for extension, closed for modification, here applied to a whole product.</div></li>
+<li id="r2"><div class="t"><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models">Microsoft — Tenancy models for a multitenant solution</a></div><div class="why"><b>Why it fits:</b> the isolation trade-offs, and the advice to avoid permanent product forks.</div></li>
+<li id="r3"><div class="t"><a href="https://db.cit.tum.de/research/publications/conferences/sigmod2009-mtd.pdf">Aulbach, Jacobs, Kemper and Seibold (2009) — A Comparison of Flexible Schemas for Software as a Service, SIGMOD</a></div><div class="why"><b>Why it fits:</b> measures the ways of storing tenant-specific columns in a shared database.</div></li>
+<li id="r4"><div class="t"><a href="https://martinfowler.com/articles/feature-toggles.html">Pete Hodgson (2017) — Feature Toggles (aka Feature Flags)</a></div><div class="why"><b>Why it fits:</b> the kinds of switch a layered configuration ends up holding, and how to keep them from piling up.</div></li>
+<li id="r5"><div class="t"><a href="https://itmusings.com/saas-and-dynamic-database-columns/">Raja Shankar Kolluru (2009) — SaaS and Dynamic Database Columns, itmusings.com</a></div><div class="why"><b>Why it fits:</b> the original piece, and the comment thread that started this one.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>How many products is your product?</h3>
+<p>Our Architecture Assessment looks at where tenant-specific code lives in your system, which of it could be configuration, and how to fold forks back into one base without stopping delivery.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/events-are-not-etl/">Events are not incremental ETL →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
