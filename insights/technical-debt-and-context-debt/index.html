@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical debt, and its new cousin: context debt — Ajapro</title>
+<meta name="description" content="Technical debt is code we know we should fix. Context debt is code nobody understands well enough to know. How each builds up, what it costs, and how to pay both down.">
+<link rel="canonical" href="https://ajapros.com/insights/technical-debt-and-context-debt/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="Technical debt, and its new cousin: context debt — Ajapro">
+<meta property="og:description" content="Technical debt is code we know we should fix. Context debt is code nobody understands well enough to know. How each builds up, what it costs, and how to pay both down.">
+<meta property="og:url" content="https://ajapros.com/insights/technical-debt-and-context-debt/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-technical-debt-and-context-debt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art h3{margin:36px 0 12px;font-family:Sora,sans-serif;font-size:21px;color:#fff}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.art pre.req{background:#101418;border:1px solid #20272e;border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.75;color:#e8ecef;margin:20px 0 24px}
+.art pre.req .v{color:#f2bf8a;font-weight:700}.art pre.req .c{color:#8d979f}.art pre.req .x{color:#9aa3ab;text-decoration:line-through}
+.ofa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.ofa-bar .sp{flex:1}
+.ofa-bar button{font:600 14px "Josefin Sans",sans-serif;color:#e8ecef;background:#101418;border:1px solid #2a3138;border-radius:8px;padding:9px 16px;cursor:pointer}
+.ofa-bar button[aria-pressed="true"]{border-color:#d08b54;color:#f2bf8a;background:#1a1410}
+.ofa-bar button.pri{background:#d08b54;border-color:#d08b54;color:#120d09}
+.ofa-bar button:hover{border-color:#d08b54}
+.ofa-step{min-height:3.2em;margin:14px 4px 4px;color:#e8ecef;font-size:16.5px;line-height:1.55}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:#f2bf8a}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.topic{border:1px solid #20272e;background:#101418;border-radius:14px;padding:28px 28px 18px;display:flex;flex-direction:column}
+.topic .th{display:flex;gap:18px;align-items:flex-start}
+.topic .th svg{flex:0 0 64px;width:64px;height:64px}
+.topic .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272}
+.topic h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:6px 0 0;color:#fff}
+.topic .blurb{margin:14px 0 6px;color:#aeb7be;font-size:16px;line-height:1.6}
+.topic ul{list-style:none;margin:8px 0 0;padding:0}
+.topic li{border-top:1px solid #20272e}
+.topic li a{display:block;padding:16px 0;text-decoration:none}
+.topic li a:hover .at{color:#f2bf8a}
+.topic .at{display:block;color:#e8ecef;font-weight:600;font-size:17px;line-height:1.4}
+.topic .am{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:#8d979f}
+.topic .am .new{color:#d9a272;margin-left:8px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<div class="navdrop">
+<button class="navlink navtop" type="button" aria-expanded="false" aria-controls="offerings-menu">Offerings<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="navmenu" id="offerings-menu"><div class="inner">
+<a href="/assessment/"><span class="t">Architecture Assessment</span><span class="d">An independent review of your architecture, with a practical roadmap</span></a>
+<a href="/#rescue"><span class="t">Rescue &amp; Modernise</span><span class="d">Hands-on help when a platform is struggling or has to change shape</span></a>
+<a href="/#chenile"><span class="t">Build on Chenile</span><span class="d">Domain-driven, AI-ready platforms on our open-source framework</span></a>
+<a class="all" href="/#ways">All three ways to work with us →</a>
+</div></div>
+</div>
+<a class="navlink" href="/work/" >Our work</a>
+<a class="navlink" href="/insights/" aria-current="page" >Insights</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu"><a href="/insights/#modular-architecture">Insights · Modular architecture</a></p>
+<h1>Technical debt, and its new cousin: context debt</h1>
+<p class="lead">Technical debt is code we know we should fix. Context debt is code that nobody understands well enough to know whether it needs fixing. AI has made the second one grow faster than the first.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>14 December 2026</span><span>9 min read</span><span>Revisits a piece first published 2015 on itmusings.com</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">A backlog nobody reads</h2>
+<p>Ward Cunningham gave us the metaphor in 1992, in a report on a portfolio management system: <a href="#r1">shipping first-time code is like going into debt</a>. A little debt speeds development, as long as it is paid back promptly by rewriting.</p>
+<p>When I <a href="#r6">wrote about technical debt in 2015</a>, I put it in terms a product owner could act on. If every potential feature of a product sits in its backlog, technical debt is the part of that backlog that concerns how maintainable the product is, rather than what it does. It belongs in the same list as the features, competing for the same time. The trouble is that it rarely gets written down, so it never competes at all.</p>
+
+</div></div></div>
+<div class="wrap"><figure class="fig figwide photo"><img src="/assets/img/technical-vs-context-debt.jpg" width="1200" height="675" loading="lazy" alt="An illustration titled Technical debt versus context debt. Left, technical debt, visible and structural: engineers with a magnifying glass, a wrench and clipboards work on a cracked block full of tangled copper gears, labelled legacy code and messy refactoring, flagged by static analysis, fixable with engineering hours. Right, context debt, invisible and cognitive: a confused developer with a thought bubble showing four chunks stares at a polished glass cube containing a maze, labelled polished exterior with hidden mental complexity, generated by AI code models and abstractions, untraceable mental model and high cognitive load."><figcaption>The visible tangle and the invisible maze. Illustration made with Google Gemini.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<h2>Two kinds of technical debt</h2>
+<p>Not all of it is a mistake. I described two kinds.</p>
+<p><strong>Deferred refactoring</strong> is the honest kind. You build the simplest thing that works, because you are not going to need the general version yet, and you deliver value early. When the second and third cases arrive, the simple design needs reshaping. If the reshaping is put off, that is a sound decision, as long as it goes on the backlog and gets paid.</p>
+<p><strong>Messy code</strong> is the other kind. Sometimes a team does not know what it does not know. Sometimes it has no reason to care: a vendor whose contract ends at go-live, or a team that hands its product to someone else to maintain, never pays the interest on its own debt. Martin Fowler later drew the same line in his <a href="#r2">technical debt quadrant</a>: debt can be deliberate or inadvertent, and prudent or reckless.</p>
+<p class="pull">Debt you write down is a loan. <span>Debt you don’t is a leak.</span></p>
+
+<h2>What it costs: the cost of change</h2>
+<p>Either kind shows up as the same symptom. Each change costs a little more than the last, because the code it touches is harder to understand and riskier to move. Teams that pay down a little debt in every release keep that cost nearly flat. Teams that do not watch it curve upwards until change almost stops, and somebody proposes a rewrite.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide photo"><img src="/assets/img/debt-cost-of-change.jpg" width="1200" height="675" loading="lazy" alt="A chart titled The cost of change: paying down debt per release keeps delivery predictable; unaddressed debt compounds interest. The cost of a change per release is plotted from release 1 to release 20 and beyond. The line for debt paid down as you go rises gently. The line for debt left to grow curves steeply upward until a callout reads Change almost stops, rewrite proposed. The shaded area between the lines is labelled the interest on the debt, paid on every new change."><figcaption>The gap between the two paths is the interest on the debt, paid on every change. Chart made with Google Gemini.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2>The remedy I gave in 2015: less code</h2>
+<p>My answer then was to make the code base smaller, in the sense that matters: small, separate modules, each small enough to understand. A smaller haystack hides fewer needles. Static analysis tools can measure some of the debt inside a module, but they cannot see an architecture that has lost its shape. That has to be found and fixed by people.</p>
+<p>In 2015 I wrote that monoliths were the opposite of a modular code base. I would put that differently today. What matters is modularity, not the number of deployables. A well-modularised monolith pays down debt as easily as a set of services, and a tangle of microservices is a monolith with network calls. I wrote about that in <a href="/insights/monolith-state-of-mind/">monolith is a state of mind</a>.</p>
+
+<h2>The new cousin: context debt</h2>
+<p>Something has changed since 2015. AI coding tools now write a lot of our code, and they write it faster than anyone can read it. Earlier this year I gave the result a name on my own blog: <a href="https://vibecoder.itmusings.com/blog/four-chunks-vs-a-million-tokens/">context debt</a>, the widening gap between the code in a repository and what its engineers understand.</p>
+<p>The cause is an asymmetry. Psychologist Nelson Cowan’s research puts human working memory at about <a href="#r3">four chunks</a> at a time. Every interface, factory and wrapper between a request and its logic spends one. A model spends nothing to write another layer, and pays nothing to read it, so nothing pushes back. The code works, the tests pass, and two weeks later nobody wants to touch it.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide photo"><img src="/assets/img/four-chunk-limit.jpg" width="1200" height="675" loading="lazy" alt="An illustration titled The human working memory limit: every unnecessary wrapper or interface spends one of the four chunks a reader can hold at once. A head is connected to four slots, chunk 1 to chunk 4. Below, path A, a readable module in two hops: request, governance pipeline, business logic, using two chunks and leaving two free. Path B, an AI-generated abstraction maze of eleven files: controller, interface, factory, wrapper, adapter, helper, service, delegate, proxy, mapper, logic, with a warning that context is lost from chunk five onwards."><figcaption>Two hops leave room to think. Eleven files do not. Illustration made with Google Gemini.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>Context debt behaves differently from technical debt in three ways that matter:</p>
+<ol class="steps">
+<li><strong>Tools cannot see it.</strong> Static analysis measures code. Context debt is a gap in people’s understanding, and the code can look perfectly clean.</li>
+<li><strong>It can arrive with no mess at all.</strong> A module written in a day by an agent can be tidy, tested and still understood by nobody on the team.</li>
+<li><strong>It compounds faster.</strong> Technical debt grows as fast as people write. Context debt grows as fast as machines write, which is much faster than people read.</li>
+</ol>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="tdt tdd" font-family="Josefin Sans, sans-serif">
+<title id="tdt">Technical debt and context debt compared</title>
+<desc id="tdd">A comparison of two kinds of debt. Technical debt lives in the code: deferred refactoring and messy code. Static analysis tools can measure much of it, the team usually knows where it is, and it is paid down by recording it, refactoring and making the code base smaller. Context debt lives in people’s heads: the gap between the code in the repository and what the team understands. Tools cannot see it, the code can look clean and the tests can pass, and nobody notices until someone has to change the code. It is paid down by constraining how code is written, keeping modules small enough to read top to bottom, and making sure a person can explain every change before it merges.</desc>
+<rect width="1200" height="430" fill="#0a0c0f"/>
+<rect x="24" y="24" width="1152" height="382" rx="12" fill="#101418" stroke="#20272e" stroke-width="1.5"/>
+<rect x="740" y="40" width="420" height="350" rx="10" fill="#2e2014" opacity="0.45"/>
+<text x="330" y="74" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">TECHNICAL DEBT</text>
+<text x="760" y="74" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">CONTEXT DEBT</text>
+<path d="M48 94H1152" stroke="#20272e" stroke-width="1.5"/>
+<text x="48" y="136" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">What it is</text>
+<text x="330" y="136" fill="#e8ecef" font-size="16">code we know we should fix</text>
+<text x="760" y="136" fill="#f2bf8a" font-size="16">code nobody understands well enough</text>
+<text x="760" y="158" fill="#f2bf8a" font-size="16">to know whether it needs fixing</text>
+<path d="M48 178H1152" stroke="#20272e" stroke-width="1"/>
+<text x="48" y="198" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">Where it lives</text>
+<text x="330" y="198" fill="#e8ecef" font-size="16">in the code</text>
+<text x="760" y="198" fill="#f2bf8a" font-size="16">in people’s heads, or rather, not in them</text>
+<path d="M48 218H1152" stroke="#20272e" stroke-width="1"/>
+<text x="48" y="238" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">Who can see it</text>
+<text x="330" y="238" fill="#e8ecef" font-size="16">static analysis, and the team</text>
+<text x="760" y="238" fill="#f2bf8a" font-size="16">no tool; tests pass and the code looks clean</text>
+<path d="M48 258H1152" stroke="#20272e" stroke-width="1"/>
+<text x="48" y="278" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">When it bites</text>
+<text x="330" y="278" fill="#e8ecef" font-size="16">every change costs a little more</text>
+<text x="760" y="278" fill="#f2bf8a" font-size="16">the first time someone must change it</text>
+<path d="M48 298H1152" stroke="#20272e" stroke-width="1"/>
+<text x="48" y="318" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">What accelerates it</text>
+<text x="330" y="318" fill="#e8ecef" font-size="16">deadlines and teams that never maintain</text>
+<text x="760" y="318" fill="#f2bf8a" font-size="16">authors that write faster than people read</text>
+<path d="M48 338H1152" stroke="#20272e" stroke-width="1"/>
+<text x="48" y="358" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="14">How to pay it down</text>
+<text x="330" y="358" fill="#e8ecef" font-size="16">record it, refactor, keep modules small</text>
+<text x="760" y="358" fill="#f2bf8a" font-size="16">constrain the author, keep modules readable,</text>
+<text x="760" y="380" fill="#f2bf8a" font-size="16">explain every change before it merges</text>
+</svg>
+</div><figcaption>Technical debt is in the code. Context debt is in the gap between the code and the team.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+
+<h2>What the difference looks like</h2>
+<p>Here is a discount rule as an unguided AI tool might write it. Every class is tidy and every test passes, but a reader spends all four chunks finding the rule:</p>
+</div>
+<pre class="req"><span class="c">// before: seven hops; the rule is in the last one</span>
+<span class="c">// 1. controller</span>
+@PostMapping("/orders/{id}/discount")
+public ResponseEntity&lt;DiscountResponse&gt; apply(@PathVariable String id,
+        @RequestBody DiscountRequest req) {
+    return ResponseEntity.ok(discountOrchestrator.orchestrate(id, req));
+}
+<span class="c">// 2. orchestrator, 3. strategy factory, 4. context and response mappers</span>
+public class DiscountOrchestrator {
+    public DiscountResponse orchestrate(String id, DiscountRequest req) {
+        DiscountStrategy strategy = strategyFactory.resolve(req.type());
+        DiscountContext ctx = contextMapper.toContext(id, req);
+        return responseMapper.toResponse(strategy.execute(ctx));
+    }
+}
+<span class="c">// 5. the only implementation of DiscountStrategy, 6. a helper with one caller</span>
+public class StandardDiscountStrategy implements DiscountStrategy {
+    public DiscountResult execute(DiscountContext ctx) {
+        validationHelper.assertEligible(ctx);
+        <span class="c">// 7. at last, the rule</span>
+        return new DiscountResult(ctx.amount().multiply(new BigDecimal("0.90")));
+    }
+}</pre>
+<div class="prose">
+<p>And here is the same rule written to Chenile’s house rules. Security, tenancy and validation of the request are declared and run in the pipeline, so neither class contains them, and the reader goes from the entry point to the rule in two hops:</p>
+</div>
+<pre class="req"><span class="c">// after, hop 1: the entry point</span>
+@RestController
+@ChenileController(value = "orderService", serviceName = "_orderService_")
+public class OrderController extends ControllerSupport {
+    @PostMapping("/orders/{id}/discount")
+    @SecurityConfig(authorities = {"orders.discount"})
+    public ResponseEntity&lt;GenericResponse&lt;Order&gt;&gt; applyDiscount(
+            HttpServletRequest request, @PathVariable String id,
+            @RequestBody DiscountRequest discount) {
+        return process(request, id, discount);
+    }
+}
+
+<span class="c">// after, hop 2: the rule, in a plain class</span>
+<span class="c">// (OrderService is the published -api contract; wired with @Bean, never @Component)</span>
+public class OrderServiceImpl implements OrderService {
+    public Order applyDiscount(String id, DiscountRequest discount) {
+        Order order = orderStore.retrieve(id);
+        if (!order.isEligibleForDiscount())
+            throw new BadRequestException("1201", "Order is not eligible");
+        order.applyRate(discount.rate());
+        orderStore.store(order);
+        return order;
+    }
+}</pre>
+<div class="prose">
+<p>Neither version is wrong in the way a linter would notice. Only one of them can be read by a person in a minute.</p>
+
+<h2>Paying both down</h2>
+<p>The remedies for technical debt still hold: write it down, put it in the backlog, refactor as you go, and keep modules small. Context debt needs a few more, and most of them are about constraining the author, human or machine, before the code is written.</p>
+<ol class="steps">
+<li><strong>Write for the human reader.</strong> Make house rules explicit, and give them to your AI tools as well as your people: no helper classes with a single caller, no interfaces with a single implementation unless they mark a real boundary, and no new layer without asking first.</li>
+<li><strong>Generate structure from templates, not improvisation.</strong> When every service has the same shape, a reader only has to learn the shape once.</li>
+<li><strong>Keep modules readable top to bottom.</strong> A reader should get from a request to its business logic in two hops, not eleven files.</li>
+<li><strong>Review for understanding, not just correctness.</strong> Before a change merges, someone other than its author, human or machine, should be able to explain what it does and why. If nobody can, the debt has already been taken on. A cheap way to enforce it: every pull request opens with three plain sentences saying what changed, why, and where the logic now lives. If the author cannot write them, the change is not ready, and if a reviewer cannot follow them, the code will not be followed either.</li>
+</ol>
+<p>The full rulebook, written to drop into an AI tool’s instructions, is in <a href="https://vibecoder.itmusings.com/blog/four-chunks-vs-a-million-tokens/">the context debt article</a>. John Ousterhout’s <a href="#r4">A Philosophy of Software Design</a> explains the principle beneath it: deep modules with simple interfaces lower the load on the reader, and shallow ones raise it.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Chenile keeps business logic in plain classes and puts governance, such as security, tenancy and retries, in a configured pipeline outside them, so a reader finds the logic in one place, two hops from the request, as in the example above. JGen generates every service from the same blueprints. Our house rules for writing Chenile code, including no single-use helpers, no premature interfaces and asking before adding a layer, are published as skills for Claude and Codex in <a href="#r5">chenile-claude-plugins</a>, so the AI tools follow the same rules as the people.</div>
+
+<div class="prose">
+
+<h2>In summary</h2>
+<ol class="steps">
+<li><strong>Technical debt is a backlog item:</strong> write it down so it can compete with features.</li>
+<li><strong>Deferred refactoring is a loan; messy code is a leak.</strong> Know which one you are taking on.</li>
+<li><strong>Its price is the cost of change,</strong> paid on every release until it is paid down.</li>
+<li><strong>Small modules are still the best remedy,</strong> whatever you deploy them in.</li>
+<li><strong>Context debt is the gap between the code and the team’s understanding.</strong> Tools cannot see it, and AI makes it grow faster than technical debt ever did.</li>
+<li><strong>Pay it down before it is written:</strong> constrain the author, keep code readable, and do not merge what nobody can explain.</li>
+</ol>
+<p>Could anyone on your team explain last month’s AI-written module without opening it? The gap between that answer and “yes” is your context debt. I would love to hear how big it is.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="http://c2.com/doc/oopsla92.html">Ward Cunningham (1992) — The WyCash Portfolio Management System, OOPSLA experience report</a></div><div class="why"><b>Why it fits:</b> where the debt metaphor began.</div></li>
+<li id="r2"><div class="t"><a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html">Martin Fowler (2009) — Technical Debt Quadrant</a></div><div class="why"><b>Why it fits:</b> deliberate or inadvertent, prudent or reckless; the two kinds of debt, drawn as a grid.</div></li>
+<li id="r3"><div class="t"><a href="https://doi.org/10.1017/S0140525X01003922">Nelson Cowan (2001) — The magical number 4 in short-term memory, Behavioral and Brain Sciences</a></div><div class="why"><b>Why it fits:</b> the limit every extra layer of indirection spends against.</div></li>
+<li id="r4"><div class="t"><a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">John Ousterhout (2018) — A Philosophy of Software Design</a></div><div class="why"><b>Why it fits:</b> deep modules over shallow ones, and complexity measured by the reader.</div></li>
+<li id="r5"><div class="t"><a href="https://github.com/ajapros/chenile-claude-plugins">Ajapro — chenile-claude-plugins on GitHub</a></div><div class="why"><b>Why it fits:</b> house rules written down for AI tools as well as people.</div></li>
+<li id="r6"><div class="t"><a href="https://itmusings.com/on-technical-debt/">Raja Shankar Kolluru (2015) — On Technical Debt, itmusings.com</a></div><div class="why"><b>Why it fits:</b> the original piece: debt as a backlog item, its two kinds, and the cost of change.</div></li>
+<li id="r7"><div class="t"><a href="https://vibecoder.itmusings.com/blog/four-chunks-vs-a-million-tokens/">Raja Shankar Kolluru (2026) — Context Debt: Why Unguided AI Writes Abstractions Humans Can’t Read</a></div><div class="why"><b>Why it fits:</b> the longer case for context debt, with a rulebook for AI tools.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>How much of your code does your team understand?</h3>
+<p>Our Architecture Assessment finds where technical and context debt are concentrated in your system, which of it is costing you on every change, and how to pay it down without stopping delivery.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/test-without-an-environment/">Test early, without an environment →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
