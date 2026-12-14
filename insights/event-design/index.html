@@ -232,6 +232,7 @@
 <h2>What exactly is an event?</h2>
 <p>Eventing went mainstream with Kafka and microservices, and event-driven data propagation is now everywhere. But events are not always easy to get right. Designing canonical events in a large enterprise cuts across organisational boundaries, many stakeholders, diverse technology stacks and conflicting priorities.</p>
 <p>In the many companies we have done this with, I keep meeting the same confusion. How is an event different from a message? (Events can be messages, but not every message is an event.) If an enterprise sends ETL feeds everywhere, should those feeds become events? Is that just incremental ETL? What is the difference between a feed and an event?</p>
+<p>One thing is worth settling before the axioms: <strong>an event is a business fact, not a technology artefact.</strong> A row changed in a database, a line in a transaction log, a message on a topic: none of these is an event by itself. An event says what happened in the business, in the language of the people who own it: an order was cancelled, a price was cut. Change data capture streams the first kind; event sourcing stores the second as its record, though not every event in its store is meant for outsiders. The difference matters enough to have <a href="/insights/events-are-not-etl/">an article of its own</a>.</p>
 <p>To answer these questions I use what I call the <strong>eightfold path of events</strong>: eight axioms of event design.</p>
 
 </div></div></div>
@@ -252,6 +253,7 @@
 <blockquote class="q">An event is sent when a change takes place in a bounded context.</blockquote>
 <div class="prose">
 <p>A <a href="https://www.infoq.com/news/2019/06/bounded-context-eric-evans/">bounded context</a> is a subdomain with interesting entities in it. A product bounded context has products, and as things happen to a product, the product subdomain emits events. The flip side matters just as much: if nothing has changed in the bounded context, no event is sent. That sounds obvious, but we will see why it is important.</p>
+<p>The change has to be a change in business terms, not in storage. A data fix, a migration or a nightly recalculation can rewrite thousands of rows without anything having happened to a single product, and none of that is an event. This is the line between an event and a <a href="/insights/events-are-not-etl/">change data capture feed</a>, which reports every row that moved, whatever the reason.</p>
 <div class="chen"><span class="k">In Chenile</span>A <a href="https://chenile.org/concepts/18-workflows/">Finito workflow</a> makes the change explicit: an entity moves from one state to another, and a post-save hook runs only after the new state is stored. And with the <a href="https://chenile.org/concepts/20-outbox/">durable outbox</a>, a state change and the event it must raise commit in the same local transaction, so you never get a change without its event, or an event without its change.</div>
 
 <h2 id="axiom-3">Axiom 3 · What changed?</h2>
