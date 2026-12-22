@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUD is not a lifecycle: a small Laplace’s demon for every entity — Ajapro</title>
+<meta name="description" content="Important entities are not edited; they move from one state to the next. Why modelling them as state machines, not CRUD, keeps the business rules in one place.">
+<link rel="canonical" href="https://ajapros.com/insights/crud-is-not-a-lifecycle/">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajapro">
+<meta property="og:title" content="CRUD is not a lifecycle: a small Laplace’s demon for every entity — Ajapro">
+<meta property="og:description" content="Important entities are not edited; they move from one state to the next. Why modelling them as state machines, not CRUD, keeps the business rules in one place.">
+<meta property="og:url" content="https://ajapros.com/insights/crud-is-not-a-lifecycle/">
+<meta property="og:image" content="https://ajapros.com/assets/img/insights-crud-is-not-a-lifecycle.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Josefin+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.art{max-width:760px;margin:0 auto}
+.art .prose{max-width:none}
+.art h2{margin:52px 0 16px}
+.art h3{margin:36px 0 12px;font-family:Sora,sans-serif;font-size:21px;color:#fff}
+.discuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:40px 0 8px;padding:20px 24px;border:1px solid #d08b54;border-radius:10px;background:rgba(46,32,20,.45)}
+.discuss p{margin:0;color:#e8ecef}
+.discuss .btn{white-space:nowrap}
+.art .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#8d979f}
+.art .byline strong{color:#fff;font-weight:600}
+.art ol.steps{margin:6px 0 22px;padding-left:22px;color:#aeb7be;font-size:17.5px;line-height:1.7}
+.art ol.steps li{margin-bottom:12px}.art ol.steps li strong{color:#fff}
+.art blockquote.q{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid #d08b54;font-family:Sora,sans-serif;font-size:19px;line-height:1.55;color:#fff}
+.art .pull{margin:30px 0;font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.4;color:#fff}
+.art .pull span{color:#f2bf8a}
+.figwide{max-width:1100px;margin:40px auto}
+.figwide svg{min-width:0!important}
+@media(max-width:700px){.figwide svg{min-width:760px!important}}
+.art pre.req{background:#101418;border:1px solid #20272e;border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.75;color:#e8ecef;margin:20px 0 24px}
+.art pre.req .v{color:#f2bf8a;font-weight:700}.art pre.req .c{color:#8d979f}.art pre.req .x{color:#9aa3ab;text-decoration:line-through}
+.ofa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.ofa-bar .sp{flex:1}
+.ofa-bar button{font:600 14px "Josefin Sans",sans-serif;color:#e8ecef;background:#101418;border:1px solid #2a3138;border-radius:8px;padding:9px 16px;cursor:pointer}
+.ofa-bar button[aria-pressed="true"]{border-color:#d08b54;color:#f2bf8a;background:#1a1410}
+.ofa-bar button.pri{background:#d08b54;border-color:#d08b54;color:#120d09}
+.ofa-bar button:hover{border-color:#d08b54}
+.ofa-step{min-height:3.2em;margin:14px 4px 4px;color:#e8ecef;font-size:16.5px;line-height:1.55}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel .wpane{position:relative}
+.wheel img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #20272e}
+.wheel a.lb{position:absolute;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;white-space:nowrap;color:#e6eaed;text-decoration:none;background:rgba(10,12,15,.72);border:1px solid #2a323a;border-radius:6px;padding:4px 8px;transition:border-color .15s,color .15s}
+.wheel a.lb b{color:#d9a272;font-weight:600;margin-right:6px}
+.wheel a.lb:hover{border-color:#d08b54;color:#f2bf8a}
+.wheel a.r{right:auto}.wheel a.l{text-align:right}
+.wheel ol.mob{display:none}
+@media(max-width:780px){.wheel a.lb{display:none}.wheel ol.mob{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;margin:14px 0 0;padding:0;font-family:"JetBrains Mono",monospace;font-size:12.5px}.wheel ol.mob a{color:#e6eaed;text-decoration:none}.wheel ol.mob b{color:#d9a272;margin-right:6px}}
+.chen{margin:6px 0 26px;border:1px solid #20272e;border-left:3px solid #d08b54;background:#101418;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.chen .k{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9a272;margin-bottom:4px}
+.chen a{color:#f2bf8a}
+.refs{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:22px}
+.refs li{border-top:1px solid #20272e;padding-top:18px}
+.refs .t{font-family:Sora,sans-serif;font-size:16.5px;font-weight:600;color:#fff}
+.refs .t a{color:#fff;text-decoration:underline;text-decoration-color:#5a3d22;text-underline-offset:3px}
+.refs .why{margin-top:6px;font-size:15.5px;line-height:1.6;color:#aeb7be}
+.refs .why b{color:#d9a272;font-weight:600}
+.cta-box{margin:56px 0 0;border:1px solid rgba(208,139,84,.45);background:linear-gradient(160deg,#17120d,#101215);border-radius:12px;padding:30px}
+.cta-box h3{font-size:22px;line-height:1.3}
+.cta-box p{margin:12px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.65}
+.cta-box .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:#f2bf8a}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.topic{border:1px solid #20272e;background:#101418;border-radius:14px;padding:28px 28px 18px;display:flex;flex-direction:column}
+.topic .th{display:flex;gap:18px;align-items:flex-start}
+.topic .th svg{flex:0 0 64px;width:64px;height:64px}
+.topic .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272}
+.topic h2{font-family:Sora,sans-serif;font-size:26px;line-height:1.2;margin:6px 0 0;color:#fff}
+.topic .blurb{margin:14px 0 6px;color:#aeb7be;font-size:16px;line-height:1.6}
+.topic ul{list-style:none;margin:8px 0 0;padding:0}
+.topic li{border-top:1px solid #20272e}
+.topic li a{display:block;padding:16px 0;text-decoration:none}
+.topic li a:hover .at{color:#f2bf8a}
+.topic .at{display:block;color:#e8ecef;font-weight:600;font-size:17px;line-height:1.4}
+.topic .am{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;color:#8d979f}
+.topic .am .new{color:#d9a272;margin-left:8px}
+.list{display:grid;gap:22px;max-width:900px}
+.list a.item{display:block;text-decoration:none;border:1px solid #20272e;background:#101418;border-radius:12px;padding:26px 28px}
+.list a.item:hover{border-color:#5a3d22}
+.list .d{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:#8d979f}
+.list h2{font-size:24px;margin:10px 0 0}
+.list p{margin:10px 0 0;color:#aeb7be;font-size:16.5px;line-height:1.6}
+.list .more{display:inline-block;margin-top:14px;color:#d9a272;font-weight:600}
+</style>
+</head>
+<body>
+<div>
+<header style="border-bottom: 1px solid #1c2228; background: #0a0c0f">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="/#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:58px;width:auto"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Sora, sans-serif;font-size:26px;font-weight:600;color:#e8ecef;letter-spacing:.01em">Ajapro</span><span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9a272;margin-top:5px">Reveal the unborn</span></span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<div class="navdrop">
+<button class="navlink navtop" type="button" aria-expanded="false" aria-controls="offerings-menu">Offerings<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="navmenu" id="offerings-menu"><div class="inner">
+<a href="/assessment/"><span class="t">Architecture Assessment</span><span class="d">An independent review of your architecture, with a practical roadmap</span></a>
+<a href="/#rescue"><span class="t">Rescue &amp; Modernise</span><span class="d">Hands-on help when a platform is struggling or has to change shape</span></a>
+<a href="/#chenile"><span class="t">Build on Chenile</span><span class="d">Domain-driven, AI-ready platforms on our open-source framework</span></a>
+<a class="all" href="/#ways">All three ways to work with us →</a>
+</div></div>
+</div>
+<a class="navlink" href="/work/" >Our work</a>
+<a class="navlink" href="/insights/" aria-current="page" >Insights</a>
+<a href="/#contact" style="background: #d08b54; color: #120d09; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Talk to us</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="cs-hero">
+<div class="wrap"><div class="art">
+<p class="crumb"><a href="/insights/">← Insights</a></p>
+<p class="eyebrow cu"><a href="/insights/#domain-driven-design">Insights · Domain-driven design</a></p>
+<h1>CRUD is not a lifecycle: a small Laplace’s demon for every entity</h1>
+<p class="lead">Important entities are not edited. They move from one state to the next, and only certain events can move them.</p>
+<div class="byline"><span><strong>Raja Shankar Kolluru</strong>, Founder &amp; Chief Architect</span><span>22 December 2026</span><span>12 min read</span><span>First published 2023 on LinkedIn and 2024 on chenile.org, revised</span></div>
+</div></div>
+</section>
+<section class="sec" style="border-top:0">
+<div class="wrap"><div class="art"><div class="prose">
+<h2 style="margin-top:0">Laplace’s demon</h2>
+<p>As an ardent follower of Vedanta, I have always been interested in determinism. To what extent can the future be known, if we know the present and every law that acts on it? Nobody put it more boldly than Pierre-Simon Laplace. In 1814, in his <a href="#r1"><em>Philosophical Essay on Probabilities</em></a>, he imagined an intellect that knew every force in nature and the position of everything in it. For such an intellect, he wrote:</p>
+</div>
+<blockquote class="q">“nothing would be uncertain and the future, as the past, would be present to its eyes.”</blockquote>
+<div class="prose">
+<p>Later generations called this intellect <strong>Laplace’s demon</strong>. Thermodynamics, statistical mechanics and quantum mechanics chastened the demon considerably; nature turned out to be less tidy than Laplace hoped. But the idea behind it is still powerful, and it turns out to be very useful in software.</p>
+
+<h2>Causal chains</h2>
+<p>Suppose the world is in state S1. An event E1 happens and moves it to S2. Then E2 moves it to S3, and so on. From S1 a different event would have led somewhere else. This is a <strong>causal chain</strong>. Instead of a jumble of disparate happenings, the world becomes a sequence of becomings, each arrow pointing from one state to the next.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="cc1t cc1d" font-family="Josefin Sans, sans-serif">
+<title id="cc1t">A causal chain</title>
+<desc id="cc1d">State S1 becomes S2 when event E1 happens, and S2 becomes S3 when event E2 happens. From S1 a different event, E1 prime, would have led to a different state, S2 prime. The arrows show the direction of becoming.</desc>
+<defs><marker id="cca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker><marker id="ccg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b747c"/></marker></defs>
+<rect width="1200" height="300" fill="#0a0c0f"/>
+<g font-family="Sora, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+<circle cx="170" cy="120" r="52" fill="#2e2014" stroke="#d08b54" stroke-width="2"/><text x="170" y="128" fill="#ffffff">S1</text>
+<circle cx="560" cy="120" r="52" fill="#2e2014" stroke="#d08b54" stroke-width="2"/><text x="560" y="128" fill="#ffffff">S2</text>
+<circle cx="950" cy="120" r="52" fill="#2e2014" stroke="#d08b54" stroke-width="2"/><text x="950" y="128" fill="#ffffff">S3</text>
+<circle cx="560" cy="240" r="40" fill="#14181c" stroke="#6b747c" stroke-width="1.8" stroke-dasharray="5 4"/><text x="560" y="247" fill="#aeb7be" font-size="18">S2′</text>
+</g>
+<path d="M226 120H500" stroke="#d08b54" stroke-width="2.2" marker-end="url(#cca)"/>
+<path d="M616 120H890" stroke="#d08b54" stroke-width="2.2" marker-end="url(#cca)"/>
+<path d="M214 150Q300 240 514 240" fill="none" stroke="#6b747c" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ccg)"/>
+<g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+<text x="363" y="106" fill="#f2bf8a">event E1</text>
+<text x="753" y="106" fill="#f2bf8a">event E2</text>
+<text x="330" y="262" fill="#8d979f" font-size="14">or event E1′</text>
+</g>
+<text x="1080" y="114" fill="#8d979f" font-size="15" text-anchor="middle">…and so on</text>
+<text x="600" y="38" text-anchor="middle" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">EACH EVENT MOVES THE WORLD FROM ONE STATE TO THE NEXT</text>
+</svg>
+</div><figcaption>A causal chain: each event moves the world from one state to the next.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>Drawing this for the whole universe is hopeless. There are far too many states and events, which is why the demon was never built. But for an order, a loan application or a support ticket, it is entirely practical.</p>
+
+<h2>The mutation problem</h2>
+<p>We usually describe an entity by its CRUD operations: create, retrieve, update and delete. Create is simple. Retrieve should be separated from the rest, because what people want to read depends on who is asking and usually spans several entities; that is the job of <a href="/insights/autonomy-pyramid/#database">command and query separation</a>. Delete is rarer than we think. Most important entities are never deleted; they are made inactive.</p>
+<p>That leaves update, and update is where the trouble lives. Important entities, especially those that carry a transaction and therefore a workflow, change over time through operations that are neither idempotent nor arbitrary. You can close an open order, but not one that is already closed. You can approve an application that is awaiting approval, but not one that has been rejected. Whether an action is allowed depends on the state the entity is in.</p>
+<p>When the model only says “update”, those rules have nowhere to live. They get scattered across the services that touch the entity, each checking a few fields and hoping the others agree. The state itself is often implicit, worked out from a handful of fields (“it has a ship date but no delivery date, so…”). A rule such as “orders over a limit need manual approval” ends up as an <code>if</code> statement in three places. This is the <strong>mutation problem</strong>.</p>
+
+<h2>A small demon for every entity</h2>
+<p>The fix is to give each important entity its own causal chain: a <strong>state transition diagram</strong>, with states as nodes and events as edges, and a small state machine that enforces it. David Harel’s <a href="#r2">statecharts</a> extended these diagrams with hierarchy and concurrency, and much of today’s practice comes from there.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="ed1t ed1d" font-family="Josefin Sans, sans-serif">
+<title id="ed1t">A Laplace's demon for one entity</title>
+<desc id="ed1d">Events arrive at an order that is in the Approved state. The order's demon, its state machine, knows the present state and the laws of transition: pack leads to Packed, cancel leads to Cancelled. A pack event from the packer and a cancel event from customer service are accepted. A deliver event, or a PUT of the whole order, is refused before any business code runs. The only possible futures are Packed, from which ship is allowed next, or Cancelled, a final state. Each accepted change also raises an event, such as OrderPacked, for the items and billing.</desc>
+<defs>
+<marker id="eda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker>
+<marker id="edg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker>
+<radialGradient id="edglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#101418"/></radialGradient>
+</defs>
+<rect width="1200" height="560" fill="#0a0c0f"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle">
+<text x="170" y="56" fill="#8d979f">EVENTS ARRIVE</text>
+<text x="600" y="56" fill="#d9a272">THE ORDER’S DEMON</text>
+<text x="1030" y="56" fill="#8d979f">THE ONLY POSSIBLE FUTURES</text>
+</g>
+<!-- left: requests -->
+<g font-family="JetBrains Mono, monospace" text-anchor="middle">
+<rect x="30" y="90" width="280" height="70" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="170" y="120" fill="#ffffff" font-size="15">PATCH …/pack</text><text x="170" y="145" fill="#d9a272" font-size="13">packer · accepted</text>
+<rect x="30" y="190" width="280" height="70" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="170" y="220" fill="#ffffff" font-size="15">PATCH …/cancel</text><text x="170" y="245" fill="#aeb7be" font-size="13">customer service · accepted</text>
+<rect x="30" y="300" width="280" height="78" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="170" y="330" fill="#8d979f" font-size="15" text-decoration="line-through">PATCH …/deliver</text><text x="170" y="356" fill="#6b747c" font-size="13">or PUT { whole order }</text>
+</g>
+<path d="M314 125C370 125 380 190 420 215" fill="none" stroke="#d08b54" stroke-width="2.2" marker-end="url(#eda)"/>
+<path d="M314 225H412" fill="none" stroke="#9aa3ab" stroke-width="2" marker-end="url(#edg)"/>
+<path d="M314 339C360 339 378 320 404 300" fill="none" stroke="#4a535b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M404 300Q372 396 286 417" fill="none" stroke="#8d979f" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#edg)"/>
+<rect x="60" y="402" width="220" height="34" rx="17" fill="#14181c" stroke="#4a535b" stroke-width="1.4"/>
+<text x="170" y="424" text-anchor="middle" fill="#c4cbd1" font-family="JetBrains Mono, monospace" font-size="13">refused, before any code</text>
+<!-- centre: demon -->
+<circle cx="600" cy="270" r="178" fill="url(#edglow)" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle cx="600" cy="270" r="160" fill="none" stroke="#2a323a" stroke-width="1.2"/>
+<path d="M566 140Q600 112 634 140Q600 168 566 140Z" fill="#0a0c0f" stroke="#d08b54" stroke-width="2"/>
+<circle cx="600" cy="140" r="8" fill="#f2bf8a"/>
+<text x="600" y="194" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">PRESENT STATE</text>
+<rect x="510" y="204" width="180" height="46" rx="9" fill="#2e2014" stroke="#d08b54" stroke-width="2"/>
+<text x="600" y="234" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="19" font-weight="600">Approved</text>
+<text x="600" y="282" text-anchor="middle" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">LAWS OF TRANSITION</text>
+<rect x="490" y="292" width="220" height="70" rx="9" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.4"/>
+<text x="600" y="320" text-anchor="middle" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="15">pack   → Packed</text>
+<text x="600" y="346" text-anchor="middle" fill="#e8ecef" font-family="JetBrains Mono, monospace" font-size="15">cancel → Cancelled</text>
+<text x="600" y="392" text-anchor="middle" fill="#6b747c" font-size="13">the flow, as data</text>
+<!-- right: futures -->
+<path d="M780 210C830 190 850 140 886 132" fill="none" stroke="#d08b54" stroke-width="2.2" marker-end="url(#eda)"/>
+<path d="M782 270H884" fill="none" stroke="#9aa3ab" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#edg)"/>
+<path d="M760 350C820 380 850 400 884 404" fill="none" stroke="#5a3d22" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#eda)"/>
+<g text-anchor="middle">
+<rect x="890" y="92" width="280" height="84" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="1030" y="128" fill="#ffffff" font-family="Sora, sans-serif" font-size="19" font-weight="600">Packed</text>
+<text x="1030" y="156" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13">allowed next: ship</text>
+<rect x="890" y="232" width="280" height="76" rx="10" fill="#14181c" stroke="#6b747c" stroke-width="1.6"/><rect x="896" y="238" width="268" height="64" rx="7" fill="none" stroke="#6b747c" stroke-width="1"/>
+<text x="1030" y="268" fill="#aeb7be" font-family="Sora, sans-serif" font-size="19" font-weight="600">Cancelled</text>
+<text x="1030" y="292" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13">final state</text>
+<rect x="890" y="364" width="280" height="80" rx="10" fill="#101418" stroke="#5a3d22" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1030" y="396" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="15">event: OrderPacked</text>
+<text x="1030" y="424" fill="#8d979f" font-size="14">for the items and billing</text>
+</g>
+<line x1="60" y1="486" x2="1140" y2="486" stroke="#20272e"/>
+<text x="600" y="520" text-anchor="middle" fill="#aeb7be" font-size="17">Knowing the present state and the laws of transition, the demon decides which futures are possible.</text>
+</svg>
+</div><figcaption>A small Laplace’s demon for one order: it knows the present state and the laws of transition, so it accepts only the events that lead to a possible future.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>For an order, the full set of laws looks like this.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="ol1t ol1d" font-family="Josefin Sans, sans-serif">
+<title id="ol1t">An order's lifecycle as a state machine</title>
+<desc id="ol1d">An order is placed. An automatic state checks whether it is over the approval limit: if so it waits for approval, which has a two-day service level, and can be approved or rejected; otherwise it is approved automatically. An approved order is packed, shipped and delivered, or it can be cancelled. In each state only some events are allowed, each by its own actor: in Approved, the packer may pack and customer service may cancel. These allowed actions are returned with the order.</desc>
+<defs><marker id="ola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker><marker id="olg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker></defs>
+<rect width="1200" height="560" fill="#0a0c0f"/>
+<g font-family="Sora, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+<rect x="40" y="255" width="130" height="60" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.8"/><text x="105" y="291" fill="#e8ecef">Placed</text>
+<path d="M260 245L300 285L260 325L220 285Z" fill="#161210" stroke="#d08b54" stroke-width="1.8" stroke-dasharray="5 4"/><text x="260" y="291" fill="#f2bf8a" font-size="15">limit?</text>
+<rect x="330" y="110" width="190" height="60" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="425" y="146" fill="#ffffff">Awaiting approval</text>
+<rect x="350" y="255" width="130" height="60" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="2.4"/><text x="415" y="291" fill="#ffffff">Approved</text>
+<rect x="560" y="255" width="120" height="60" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="620" y="291" fill="#ffffff">Packed</text>
+<rect x="760" y="255" width="120" height="60" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/><text x="820" y="291" fill="#ffffff">Shipped</text>
+<rect x="960" y="255" width="140" height="60" rx="10" fill="#101418" stroke="#d08b54" stroke-width="1.8"/><rect x="965" y="260" width="130" height="50" rx="7" fill="none" stroke="#d08b54" stroke-width="1"/><text x="1030" y="291" fill="#e8ecef">Delivered</text>
+<rect x="640" y="110" width="160" height="60" rx="10" fill="#14181c" stroke="#6b747c" stroke-width="1.8"/><rect x="645" y="115" width="150" height="50" rx="7" fill="none" stroke="#6b747c" stroke-width="1"/><text x="720" y="146" fill="#aeb7be">Cancelled</text>
+</g>
+<g fill="none" stroke-width="2">
+<path d="M174 285H216" stroke="#8d979f" marker-end="url(#olg)"/>
+<path d="M260 241V140H326" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M304 285H346" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M420 174L416 251" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M484 285H556" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M684 285H756" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M884 285H956" stroke="#d08b54" marker-end="url(#ola)"/>
+<path d="M524 140H636" stroke="#8d979f" stroke-dasharray="6 5" marker-end="url(#olg)"/>
+<path d="M470 251L652 174" stroke="#8d979f" stroke-dasharray="6 5" marker-end="url(#olg)"/>
+</g>
+<g font-family="JetBrains Mono, monospace" font-size="14">
+<text x="195" y="274" text-anchor="middle" fill="#8d979f">place</text>
+<text x="248" y="196" text-anchor="end" fill="#f2bf8a">over limit</text>
+<text x="309" y="272" fill="#f2bf8a" font-size="13">within</text>
+<text x="308" y="306" fill="#8d979f" font-size="11">automatic</text>
+<text x="430" y="218" fill="#f2bf8a">approve</text>
+<text x="520" y="274" text-anchor="middle" fill="#f2bf8a">pack</text>
+<text x="720" y="274" text-anchor="middle" fill="#f2bf8a">ship</text>
+<text x="920" y="274" text-anchor="middle" fill="#f2bf8a">deliver</text>
+<text x="580" y="130" text-anchor="middle" fill="#aeb7be">reject</text>
+<text x="590" y="226" fill="#aeb7be">cancel</text>
+</g>
+<rect x="348" y="62" width="154" height="30" rx="15" fill="#0a0c0f" stroke="#d08b54" stroke-width="1.4"/>
+<text x="425" y="82" text-anchor="middle" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="13">SLA 2 days → red</text>
+<path d="M415 319V372" stroke="#5a3d22" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="300" y="372" width="560" height="112" rx="12" fill="#101418" stroke="#5a3d22" stroke-width="1.5"/>
+<text x="324" y="402" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.5">ALLOWED ACTIONS IN APPROVED, WITH WHO MAY SEND THEM</text>
+<g fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="16"><text x="324" y="432">pack · packer</text><text x="540" y="432">cancel · customer service</text></g>
+<text x="324" y="462" fill="#8d979f" font-size="14">Returned with the order. Each actor sees only their own actions: their to-do list.</text>
+<g font-size="14" fill="#aeb7be">
+<path d="M52 526L62 516L72 526L62 536Z" fill="#161210" stroke="#d08b54" stroke-width="1.4" stroke-dasharray="3 3"/><text x="82" y="531">Automatic state: decides by itself</text>
+<rect x="330" y="517" width="22" height="18" rx="3" fill="none" stroke="#d08b54" stroke-width="1.4"/><rect x="333" y="520" width="16" height="12" rx="2" fill="none" stroke="#d08b54" stroke-width="1"/><text x="362" y="531">Final state</text>
+<path d="M520 526H570" stroke="#8d979f" stroke-width="2" stroke-dasharray="6 5"/><text x="580" y="531">Ends the lifecycle early</text>
+</g>
+</svg>
+</div><figcaption>An order’s lifecycle. Every change is an event, allowed only in certain states and only to certain actors, and the allowed actions come back with the order.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>Once you see an entity this way, a few rules follow.</p>
+<ol class="steps">
+<li><strong>Create an entity in its first state, and change it only through events.</strong> There is no generic “update”. Most entities have no “delete” either; they reach a final state.</li>
+<li><strong>Allow an event only in the states that accept it.</strong> Anything else is rejected, in one place, before any business code runs.</li>
+<li><strong>Make the state explicit.</strong> Keep it in a field the state machine owns, not something derived from a dozen others.</li>
+<li><strong>Return the allowed actions with the entity.</strong> When a client reads an order, it also gets the events it may send next. This is the hypermedia idea in <a href="#r3">REST</a>, often called HATEOAS. The screen shows only those buttons and never has to repeat the rules.</li>
+<li><strong>Filter those actions by who is asking.</strong> An approver sees <em>approve</em>; a customer does not. The entities on which I can act are my task list, which gives you a task-driven interface for free. Attach service levels to states, and late items rise to the top.</li>
+<li><strong>Let some states decide for themselves.</strong> An automatic state applies a rule (over the limit or not) and moves on, so the decision sits in the diagram where everyone can see it.</li>
+<li><strong>Keep the flow as data.</strong> The diagram should be something a business analyst can read and sign off, not something recovered from code after the fact.</li>
+</ol>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Chenile’s state machine, <a href="https://thefinito.org">Finito</a>, keeps each flow in an XML file a business analyst can read, and rejects events the current state does not allow. Every response carries the allowed actions, already filtered by state and by the caller’s permissions; automatic states, service levels and mandatory activities live in the same file. See <a href="https://chenile.org/concepts/18-workflows/">Workflows: the flow is data</a>.</div>
+
+<div class="prose">
+
+<h2 id="post-patch">POST and PATCH, not POST and PUT</h2>
+<p>Once an entity is a state machine, its interface follows. Most APIs give an entity POST to create it and PUT to update it. For an entity with a lifecycle, I recommend POST to create it and <strong>PATCH to send it events</strong>.</p>
+<p><strong>POST creates, with the founding fields only.</strong> A create request should carry what is needed to bring the entity into existence, such as the customer and the items of an order, and not the whole entity. Fields such as who created it, when, and above all its state belong to the domain. The domain sets them, and sets the initial state, during POST. It is fine to accept an external reference and refuse a duplicate; it is not fine to take important fields from outside.</p>
+<p><strong>PUT hands the entity to the caller.</strong> A PUT says: here is the new version, store it. The bounded context no longer controls its own entity and becomes a persistence layer. The rules about which state may follow which end up buried in code that business analysts never see. And because a PUT looks the same whatever changed, authorisation can only be coarse: anyone allowed to update the order can change anything in it, unless someone writes code to check who may change what. That code encodes a business rule that appears nowhere in the contract.</p>
+<p><strong>PATCH sends an event.</strong> Instead of a new version of the order, the caller sends a named change, such as <code>pack</code> or <code>ship</code>. That one decision brings four things with it:</p>
+<ul>
+<li><strong>Wrong events are refused.</strong> The state machine rejects an event the current state does not accept, so you cannot ship an order that was never packed.</li>
+<li><strong>Each event has its own payload.</strong> <em>Pack</em> carries the number of packages; <em>ship</em> carries the carrier and the tracking number. The contract says exactly what each change needs.</li>
+<li><strong>Authorisation is fine-grained.</strong> Access is granted per event, so the packer may pack but not ship, and the shipping desk may ship but not approve.</li>
+<li><strong>Every actor gets a to-do list.</strong> Combine per-event access with the allowed actions for each state, and the orders waiting on each person are simply a query.</li>
+</ul>
+</div>
+</div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="pp1t pp1d" font-family="Josefin Sans, sans-serif">
+<title id="pp1t">POST, PATCH and PUT for an entity with a lifecycle</title>
+<desc id="pp1d">POST /orders carries only the founding fields (customer, items and an external reference); the domain creates the order, sets its id, its creator and its initial state, Placed, and returns the allowed actions. PATCH /orders/{id}/pack from the packer and PATCH /orders/{id}/ship from the shipping desk each carry their own payload; the state machine checks the state and the actor, and moves the order from Approved to Packed and from Packed to Shipped. PUT /orders/{id} carries the whole order; the domain is bypassed and nobody can tell who may change what.</desc>
+<defs><marker id="ppa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker><marker id="ppg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b747c"/></marker></defs>
+<rect width="1200" height="540" fill="#0a0c0f"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700">
+<text x="40" y="52" fill="#d9a272">POST · CREATE WITH FOUNDING FIELDS</text>
+<text x="40" y="196" fill="#d9a272">PATCH · SEND AN EVENT</text>
+<text x="40" y="410" fill="#8d979f">PUT · REPLACE THE WHOLE ENTITY</text>
+</g>
+<!-- POST row -->
+<rect x="40" y="70" width="430" height="84" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="62" y="102" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="16">POST /orders</text>
+<text x="62" y="132" fill="#aeb7be" font-family="JetBrains Mono, monospace" font-size="14">{ customerId, items, externalRef }</text>
+<path d="M474 112H566" stroke="#d08b54" stroke-width="2.2" marker-end="url(#ppa)"/>
+<rect x="572" y="70" width="588" height="84" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="594" y="102" fill="#ffffff" font-size="16">The domain creates the order and sets what only it may set:</text>
+<text x="594" y="132" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="14">id · createdBy · state: Placed · + allowed actions</text>
+<!-- PATCH rows -->
+<rect x="40" y="214" width="430" height="74" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="62" y="244" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="16">PATCH /orders/{id}/pack</text>
+<text x="62" y="272" fill="#aeb7be" font-family="JetBrains Mono, monospace" font-size="14">{ packageCount }   · packer</text>
+<rect x="40" y="302" width="430" height="74" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="62" y="332" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="16">PATCH /orders/{id}/ship</text>
+<text x="62" y="360" fill="#aeb7be" font-family="JetBrains Mono, monospace" font-size="14">{ carrier, trackingNumber } · shipping desk</text>
+<path d="M474 251H566M474 339H566" stroke="#d08b54" stroke-width="2.2"/>
+<path d="M474 251H566" stroke="#d08b54" stroke-width="2.2" marker-end="url(#ppa)"/><path d="M474 339H566" stroke="#d08b54" stroke-width="2.2" marker-end="url(#ppa)"/>
+<rect x="572" y="214" width="250" height="74" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="697" y="257" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Approved → Packed</text>
+<rect x="572" y="302" width="250" height="74" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="697" y="345" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="17" font-weight="600">Packed → Shipped</text>
+<rect x="852" y="214" width="308" height="162" rx="10" fill="#101418" stroke="#5a3d22" stroke-width="1.5"/>
+<g font-size="16" fill="#e8ecef"><text x="876" y="252"><tspan fill="#f2bf8a">✓</tspan>  state checked first</text><text x="876" y="284"><tspan fill="#f2bf8a">✓</tspan>  actor checked per event</text><text x="876" y="316"><tspan fill="#f2bf8a">✓</tspan>  a payload for each event</text><text x="876" y="348"><tspan fill="#f2bf8a">✓</tspan>  all of it in the contract</text></g>
+<!-- PUT row -->
+<rect x="40" y="428" width="430" height="74" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="62" y="458" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="16">PUT /orders/{id}</text>
+<text x="62" y="486" fill="#6b747c" font-family="JetBrains Mono, monospace" font-size="14">{ …the whole order… }</text>
+<path d="M474 465H566" stroke="#4a535b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ppg)"/>
+<rect x="572" y="428" width="588" height="74" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="594" y="458" fill="#c4cbd1" font-size="16">The domain is bypassed: who may change what?</text>
+<text x="594" y="486" fill="#8d979f" font-size="15">State rules and access checks leak into code nobody can see.</text>
+</svg>
+</div><figcaption>POST brings the order to life with its founding fields; PATCH sends named events, each checked against the state and the actor; PUT hands the whole order to the caller.</figcaption></figure></div>
+<div class="wrap"><div class="art">
+<div class="prose">
+<p><strong>One endpoint, or one per event?</strong> PATCH can be written as a method for each event, or as one polymorphic endpoint that takes the event’s name and works out the payload type from it. Both are valid. The polymorphic form has one big advantage: adding an event becomes a change to the flow, not a new endpoint, a new controller method and a new client call every time the workflow changes.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>The JGen workflow blueprints generate this shape: a POST that sets the initial state (the custom workflow blueprint takes a separate create payload rather than the entity), and one polymorphic <code>PATCH /{entity}/{id}/{event}</code> whose payload type comes from each event in the flow. Access rules are attached to each event, and <a href="https://chenile.org/concepts/11-chenile-query/">Chenile Query</a> returns each row with its allowed actions, ready for a to-do list. Chenile does not insist on the polymorphic form; a method per event works too.</div>
+
+<div class="prose">
+
+<h2>Events beyond the entity</h2>
+<p>An entity’s events are also how it talks to the rest of the system. When an order is cancelled, its items must be cancelled too, so the same event matters to the item entity. This is exactly when an event should be sent: <a href="/insights/event-design/#axiom-2">a change has happened inside a bounded context</a>. And none of this needs a message broker. Events between entities can be in-process and synchronous; the discipline is in the modelling, not the infrastructure.</p>
+</div></div></div>
+<div class="wrap"><figure class="fig figwide"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="eo1t eo1d" font-family="Josefin Sans, sans-serif">
+<title id="eo1t">Events beyond the entity, with a durable outbox</title>
+<desc id="eo1d">Customer service sends PATCH /orders/{id}/cancel. The state machine moves the order from Approved to Cancelled. In one local transaction the new state is stored, a post-save hook cancels the order's items in the same process, and a row for the OrderCancelled event is written to the outbox. They commit together or not at all. After the commit, a dispatcher reads the outbox and delivers the event to billing, which issues a refund, and to inventory, which releases the stock. Delivery is at least once, so receivers ignore duplicates using the event's key.</desc>
+<defs><marker id="eoa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d08b54"/></marker><marker id="eog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d979f"/></marker></defs>
+<rect width="1200" height="520" fill="#0a0c0f"/>
+<g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" font-weight="700" text-anchor="middle">
+<text x="160" y="52" fill="#8d979f">1 · THE EVENT</text>
+<text x="560" y="52" fill="#d9a272">2 · ONE LOCAL TRANSACTION</text>
+<text x="1010" y="52" fill="#8d979f">3 · AFTER THE COMMIT</text>
+</g>
+<!-- 1 -->
+<rect x="30" y="78" width="260" height="76" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="160" y="110" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15">PATCH …/cancel</text>
+<text x="160" y="136" text-anchor="middle" fill="#aeb7be" font-family="JetBrains Mono, monospace" font-size="13">customer service</text>
+<path d="M160 158V206" stroke="#d08b54" stroke-width="2.2" marker-end="url(#eoa)"/>
+<rect x="30" y="212" width="260" height="96" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.8"/>
+<text x="160" y="240" text-anchor="middle" fill="#d9a272" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">STATE MACHINE</text>
+<text x="160" y="272" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-size="18" font-weight="600">Approved → Cancelled</text>
+<text x="160" y="296" text-anchor="middle" fill="#aeb7be" font-size="14">state and actor checked</text>
+<path d="M294 260H370" stroke="#d08b54" stroke-width="2.2" marker-end="url(#eoa)"/>
+<!-- 2 -->
+<rect x="376" y="78" width="368" height="380" rx="14" fill="#101418" stroke="#d08b54" stroke-width="1.6" stroke-dasharray="8 6"/>
+<g font-size="16">
+<rect x="400" y="100" width="320" height="76" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.4"/>
+<text x="422" y="132" fill="#ffffff">Store the new state</text>
+<text x="422" y="158" fill="#8d979f" font-family="JetBrains Mono, monospace" font-size="13">order.state = Cancelled</text>
+<rect x="400" y="192" width="320" height="76" rx="10" fill="#0a0c0f" stroke="#4a535b" stroke-width="1.4"/>
+<text x="422" y="224" fill="#ffffff">Post-save hook</text>
+<text x="422" y="250" fill="#8d979f" font-size="14">cancels the order’s items, in-process</text>
+<rect x="400" y="284" width="320" height="76" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.6"/>
+<text x="422" y="316" fill="#ffffff">Write an outbox row</text>
+<text x="422" y="342" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="13">OrderCancelled · unique key</text>
+</g>
+<rect x="410" y="380" width="300" height="40" rx="20" fill="#0a0c0f" stroke="#d08b54" stroke-width="1.4"/>
+<text x="560" y="406" text-anchor="middle" fill="#f2bf8a" font-family="JetBrains Mono, monospace" font-size="13">commit together, or not at all</text>
+<!-- 3 -->
+<path d="M724 322H820" stroke="#d08b54" stroke-width="2.2" marker-end="url(#eoa)"/>
+<rect x="826" y="278" width="344" height="80" rx="10" fill="#101418" stroke="#9aa3ab" stroke-width="1.6"/>
+<text x="848" y="310" fill="#ffffff" font-size="16">Dispatcher reads the outbox</text>
+<text x="848" y="336" fill="#8d979f" font-size="14">delivers at least once</text>
+<path d="M998 274V214H1020M998 214V136H1020" fill="none" stroke="#8d979f" stroke-width="1.8"/>
+<path d="M998 214H1018" stroke="#8d979f" stroke-width="1.8" marker-end="url(#eog)"/><path d="M998 136H1018" stroke="#8d979f" stroke-width="1.8" marker-end="url(#eog)"/>
+<rect x="1024" y="102" width="146" height="68" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.6"/>
+<text x="1097" y="130" text-anchor="middle" fill="#ffffff" font-size="16">Billing</text><text x="1097" y="154" text-anchor="middle" fill="#d9a272" font-size="13">issue a refund</text>
+<rect x="1024" y="182" width="146" height="68" rx="10" fill="#2e2014" stroke="#d08b54" stroke-width="1.6"/>
+<text x="1097" y="210" text-anchor="middle" fill="#ffffff" font-size="16">Inventory</text><text x="1097" y="234" text-anchor="middle" fill="#d9a272" font-size="13">release stock</text>
+<text x="998" y="392" text-anchor="middle" fill="#8d979f" font-size="14">Receivers ignore duplicates using the key.</text>
+<line x1="40" y1="478" x2="1160" y2="478" stroke="#20272e"/>
+<text x="600" y="506" text-anchor="middle" fill="#aeb7be" font-size="16">A state change and its consequences are recorded together, so neither can happen without the other.</text>
+</svg>
+</div><figcaption>One cancellation, end to end. The state change, the in-process reaction and the outbox row commit together; other bounded contexts hear about it afterwards.</figcaption></figure></div>
+<div class="wrap"><div class="art"><div class="prose">
+<p>If you also store every event, you have <a href="#r4">event sourcing</a>: the complete history of how the entity reached its present state. You do not have to go that far to get the benefits, but a state machine makes it easy if you want it.</p>
+</div>
+<div class="chen"><span class="k">In Chenile</span>Post-save hooks run only after the new state is stored, and the <a href="https://chenile.org/concepts/20-outbox/">durable outbox</a> commits a state change and the event it must raise in the same transaction. Test cases can be generated from the transitions themselves, so every path through the diagram is covered.</div>
+
+<div class="prose">
+
+<h2>Mini demons</h2>
+<p>Laplace never got his demon. But small, well-behaved versions of it are running in companies right now, each one in charge of a single entity, knowing its present state and the laws that may change it. In our experience, drawing the state transition diagrams for the key entities is the most useful thing a team can do <a href="/insights/forward-engineering/">before writing their code</a>. Everything else follows from it.</p>
+<p>Which entity in your system would benefit most from a demon of its own? I would love to hear.</p>
+
+<div class="discuss"><p>What do you think? Join the discussion on LinkedIn, where we posted this article.</p><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7540985722707591168/" target="_blank" rel="noopener">Discuss on LinkedIn →</a></div>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="r1"><div class="t"><a href="https://www.gutenberg.org/ebooks/58881">Pierre-Simon Laplace (1814) — A Philosophical Essay on Probabilities, tr. Truscott and Emory (1902)</a></div><div class="why"><b>Why it fits:</b> the source of Laplace’s demon, an intellect that knows the present state and every law that acts on it.</div></li>
+<li id="r2"><div class="t"><a href="https://doi.org/10.1016/0167-6423(87)90035-9">David Harel (1987) — Statecharts: A Visual Formalism for Complex Systems</a></div><div class="why"><b>Why it fits:</b> extends state transition diagrams with hierarchy and concurrency; the basis of the state machines in UML and most workflow engines.</div></li>
+<li id="r3"><div class="t"><a href="https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm">Roy Fielding (2000) — Architectural Styles and the Design of Network-based Software Architectures</a></div><div class="why"><b>Why it fits:</b> defines REST, including hypermedia as the engine of application state: responses tell the client what it may do next.</div></li>
+<li id="r4"><div class="t"><a href="https://martinfowler.com/eaaDev/EventSourcing.html">Martin Fowler (2005) — Event Sourcing</a></div><div class="why"><b>Why it fits:</b> storing every event that changed an entity, so its history can be replayed.</div></li>
+<li id="r5"><div class="t"><a href="https://www.domainlanguage.com/ddd/">Eric Evans (2003) — Domain-Driven Design: Tackling Complexity in the Heart of Software</a></div><div class="why"><b>Why it fits:</b> entities and aggregates, the units whose lifecycles the state machines govern.</div></li>
+</ol>
+
+<div class="cta-box">
+<h3>Business rules scattered across your services?</h3>
+<p>Our fixed-scope Reveal sprint maps your domain, its service boundaries and the lifecycles of its key entities before you build. For an existing system, our Architecture Assessment finds where the rules have leaked and how to bring them back.</p>
+<div class="btns"><a class="btn js-mail-subject" href="/#contact">Talk to us</a><a href="/assessment/" style="align-self:center;font-weight:600">About the Architecture Assessment →</a></div>
+</div>
+</div></div></div>
+</section>
+<section style="padding:0 0 64px"><div class="wrap"><div class="art" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #20272e;padding-top:22px"><a href="/insights/">← All insights</a><a href="/insights/autonomy-pyramid/">The autonomy pyramid →</a></div></div></section>
+</main>
+<footer style="background: #07090b; color: #8d979f; font-size: 14px">
+<div class="wrap" style="padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+<span style="display:flex;align-items:center;gap:12px"><span style="background:#13171b;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none"><img src="/assets/img/ajapro-logo-copper.png" alt="" aria-hidden="true" style="height:38px;width:auto"></span>© 2026 Ajapro Software Private Limited · Ajapro — Reveal the unborn</span>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px"><a href="/#contact" class="js-mail" style="color:#d9a272;text-decoration:none"><span class="js-email-text">info [at] ajapros [dot] com</span></a><span>Bangalore, India · working worldwide</span></span>
+<span style="display: flex; gap: 20px"><a href="/insights/" style="color: #ffffff">Insights</a><a href="https://www.linkedin.com/company/ajapros/" style="color: #ffffff">LinkedIn</a><a href="https://chenile.org" style="color: #ffffff">Chenile</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
